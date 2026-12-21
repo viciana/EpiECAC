@@ -1,0 +1,22 @@
+# Todo lo que se genera a partir de las fuentes
+*.pdf
+*.pptx
+*.odp
+*.png
+T8_presentacion.tex
+T8_ficha_cuaderno.tex
+T8_guia_profesor.tex
+
+# Restos de LaTeX, Emacs, R, Python y LibreOffice
+*~
+*.aux
+*.log
+*.nav
+*.out
+*.snm
+*.toc
+*.vrb
+.Rhistory
+.venv_pptx/
+__pycache__/
+.~lock.*

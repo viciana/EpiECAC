@@ -1,0 +1,40 @@
+% Diapositiva «Validez interna: la garantiza la intercambiabilidad».
+\documentclass[11pt,tikz,border=1pt]{standalone}
+\input{T8_estilo}
+% Platillo con 2 filas de monigotes sin tratar y sus características (puntos):
+% \platillo{xc}{lista dx/dy/color}.  Mismas características en los dos platos, en
+% personas distintas: son dos poblaciones diferentes, pero equilibradas.
+\newcommand{\platillo}[2]{%
+  \draw[black!70, line width=.5pt] (#1,5.3) -- (#1-1.0,3.35) (#1,5.3) -- (#1+1.0,3.35);
+  \grupo{#1-.5}{3.72}{2}{4}{black!75}{white}{.42}
+  \foreach \dx/\dy/\c in {#2}{\fill[\c] (#1+\dx,\dy) circle (.045);}
+  \draw[black!70, fill=black!15, line width=.6pt] (#1-1.05,3.35) .. controls (#1-.7,3.02) and (#1+.7,3.02) .. (#1+1.05,3.35) -- cycle;}
+\begin{document}
+\begin{tikzpicture}[font=\footnotesize]
+  \useasboundingbox (0,-.75) rectangle (10.8,6.25);
+  % Texto
+  \node[anchor=north west, text width=4.15cm, align=flush left, inner sep=0pt, font=\scriptsize] at (0,6.15) {%
+    \textbf{\color{cajaborde}El efecto promedio:} lo que es imposible a nivel individual es posible a nivel poblacional.\par\medskip
+    \textbf{\color{cajaborde}Poblaciones intercambiables:} la diferencia de promedios (el efecto) no depende de a qué grupo asignemos el tratamiento: si intercambiáramos los grupos, la diferencia sería la misma.};
+  % Balanza
+  \fill[black!55] (6.85,2.35) -- (8.15,2.35) -- (7.85,2.55) -- (7.15,2.55) -- cycle;
+  \draw[black!55, line width=2.5pt] (7.5,2.55) -- (7.5,5.3);
+  \draw[black!70, line width=2pt, line cap=round] (5.3,5.3) -- (9.7,5.3);
+  \fill[black!70] (7.5,5.3) circle (.12);
+  \platillo{5.3}{-.5/3.78/acento, -.24/3.38/censura, .02/3.78/black, .28/3.78/censura, .02/3.38/acento, .28/3.38/black}
+  \platillo{9.7}{-.5/3.78/black, -.24/3.78/acento, .02/3.78/censura, -.5/3.38/censura, .02/3.38/black, .28/3.38/acento}
+  \node[font=\small\bfseries] at (5.3,2.8) {Grupo A};
+  \node[font=\small\bfseries] at (9.7,2.8) {Grupo B};
+  \draw[<->, thick, acento] (5.7,5.6) to[bend left=15] node[above, font=\scriptsize, inner sep=1pt] {Si intercambiara los grupos} (9.3,5.6);
+  % Intercambiabilidad: efecto contrafactual = diferencia observada
+  \node[panel, inner sep=4pt, text width=10.5cm, font=\scriptsize, align=flush left, anchor=north] (caja) at (5.4,2.3)
+       {Si los grupos fueran perfectamente intercambiables, el promedio de efectos sería el mismo
+        independientemente de qué grupo reciba el tratamiento o el placebo, y la diferencia de los efectos
+        promedio en universos contrafactuales es equivalente a la calculada como la diferencia de
+        promedios condicionada al tratamiento recibido:\par\smallskip
+        \centering\footnotesize\bfseries\color{cajaborde} Efecto promedio $= E[Y|T=1] - E[Y|T=0] = E[Y^{T=1}] - E[Y^{T=0}]$\par};
+  % Pie
+  \node[font=\scriptsize, text width=10.8cm, anchor=north] at ([yshift=-3pt]caja.south)
+       {Si los grupos son idénticos en todo excepto en el tratamiento, cualquier diferencia en el desenlace es \textbf{causalidad, no una casualidad estadística}.};
+\end{tikzpicture}
+\end{document}

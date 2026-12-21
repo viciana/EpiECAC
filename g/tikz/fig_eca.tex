@@ -1,0 +1,38 @@
+% Diapositiva «El ensayo clínico aleatorizado».
+% Las etapas se llaman igual que en el diagrama CONSORT (fig_consort.tex).
+\documentclass[11pt,tikz,border=1pt]{standalone}
+\input{T8_estilo}
+\begin{document}
+\begin{tikzpicture}[font=\footnotesize]
+  % Etapas y tiempo
+  \foreach \x/\w/\t in {0/2.55/Reclutamiento, 2.65/2.55/Asignación, 5.3/2.65/Seguimiento, 8.05/2.75/Análisis}{
+    \node[panel, minimum width=\w cm, minimum height=.5cm, anchor=south west, inner sep=0pt,
+          font=\bfseries\scriptsize, text=cajaborde] at (\x,4.95) {\t};}
+  \draw[->, thick, black!60] (2.9,4.7) -- (10.75,4.7) node[pos=.5, fill=white, font=\scriptsize, inner sep=1.5pt] {tiempo};
+  % Población y selección
+  \draw[cajaborde, fill=cajafondo, line width=.6pt] (1.2,2.55) circle (1.15);
+  \node[font=\bfseries\small] at (1.05,2.05) {Población};
+  \draw[acento, fill=white, line width=.6pt] (1.45,3.05) ellipse (.8 and .38);
+  \node[font=\scriptsize, acento] at (1.45,3.05) {Selección};
+  \node[font=\scriptsize, text width=2.3cm] at (1.2,.95) {criterios de inclusión y consentimiento};
+  % Aleatorización
+  \node[draw=acento, double, fill=white, rounded corners=3pt, line width=.6pt, font=\scriptsize,
+        inner sep=3pt] (al) at (3.4,2.55) {Aleatorización};
+  \draw[->, thick, acento] (2.2,3.05) to[bend left=20] (al.north west);
+  % Ramas
+  \node[draw=tratado, fill=tratado!15, line width=.8pt, rounded corners=2pt, text width=2.05cm,
+        inner sep=3pt] (g1) at (6.0,3.65) {Intervención\\ ($G_1$)};
+  \node[draw=control, fill=control!12, line width=.8pt, rounded corners=2pt, text width=2.05cm,
+        inner sep=3pt] (g0) at (6.0,1.45) {No intervención\\ ($G_0$)};
+  \draw[->, thick, tratado] (al.east) -- ++(.25,0) |- (g1.west);
+  \draw[->, thick, control] (al.east) -- ++(.25,0) |- (g0.west);
+  % Seguimiento y resultado
+  \foreach \g/\y/\c in {g1/3.65/tratado, g0/1.45/control}{
+    \node[diamond, draw=\c, fill=\c!40, minimum size=.42cm, inner sep=0pt] (d) at (8.35,\y) {};
+    \draw[thick, \c] (\g.east) -- (d.west);
+    \draw[thick, \c] (d.east) -- (9.05,\y+.38) node[right, font=\small, inner sep=1pt, acento] {Sí mejora};
+    \draw[thick, \c] (d.east) -- (9.05,\y-.38) node[right, font=\small, inner sep=1pt, acento!60] {No mejora};}
+  \node[font=\scriptsize, black!70, text width=1.7cm] at (7.75,2.55) {seguimiento igual en las dos ramas};
+  \node[font=\scriptsize, black!70, text width=1.8cm] at (9.85,2.55) {se comparan los resultados};
+\end{tikzpicture}
+\end{document}

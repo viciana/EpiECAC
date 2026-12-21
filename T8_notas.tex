@@ -1,0 +1,68 @@
+% Notas del orador: tamaño de letra automático y notas de las portadillas de sección.
+% Cada nota se compone a \footnotesize; si no cabe en la página de notas, se va reduciendo
+% hasta 6,3 pt.  Si ni así cabe, T8_exporta.sh avisa («NOTA LARGA»).
+\newsavebox{\cajanotas}
+\newlength{\altonotas}\setlength{\altonotas}{6.55cm}
+\newcommand{\componenotas}[1]{\begin{minipage}[t]{\dimexpr\hsize+16mm\relax}\setlength{\leftmargini}{1.1em}#1\notastexto\end{minipage}}
+\newcommand{\pruebanotas}[2]{% cuerpo e interlínea: recompone si la nota aún no cabe
+  \ifdim\dimexpr\ht\cajanotas+\dp\cajanotas\relax>\altonotas
+    \sbox{\cajanotas}{\componenotas{\fontsize{#1}{#2}\selectfont}}\fi}
+\newcommand{\ajustanotas}{%
+  \sbox{\cajanotas}{\componenotas{\footnotesize}}%
+  \pruebanotas{8.3}{9.8}\pruebanotas{7.7}{9.1}\pruebanotas{7}{8.3}\pruebanotas{6.3}{7.5}%
+  \ifdim\dimexpr\ht\cajanotas+\dp\cajanotas\relax>\altonotas
+    \typeout{NOTA LARGA: diapositiva \insertframenumber, \the\dimexpr\ht\cajanotas+\dp\cajanotas\relax}\fi
+  \noindent\hspace*{-8mm}\makebox[0pt][l]{\usebox{\cajanotas}}}
+\NewEnviron{notes}{\global\expandafter\def\expandafter\notastexto\expandafter{\BODY}\aftergroup\notasfin}
+\newcommand{\notasfin}{\note{\ajustanotas}}
+% Fondo blanco para imprimir (T8_imprime_notas.sh -b)
+\ifdefined\notasblancas
+  \setbeamercolor{note page}{bg=white,fg=black}\setbeamercolor{note title}{bg=white,fg=black}\setbeamercolor{note date}{parent=note title}
+\fi
+% Portadillas: qué viene, cuánto dura y para qué sirve
+\newcommand{\notaseccion}{%
+  \ifcase\value{section}\or
+  \gdef\notastexto{\begin{itemize}
+    \item \alert{Primera parte: 15 minutos, cinco diapositivas.}
+    \item \alert{Para qué sirve:} explicar \emph{por qué} se sortea. Si los alumnos entienden esto, el resto del seminario son consecuencias.
+    \item \alert{Hilo:} ver dos cosas juntas no prueba que una cause la otra (D5); el efecto en una persona no se puede observar (D6); en grupos sí, si son comparables (D7 y D8); la forma más segura de conseguirlo es el sorteo (D9).
+    \item \alert{Frase para empezar:} «Si un paciente mejora después de tomar un fármaco, ¿cómo sabemos que ha sido por el fármaco?».
+    \item \alert{Cuidado:} es la parte más abstracta. No te detengas en las fórmulas: lo importante es la idea de comparar grupos iguales.
+    \end{itemize}}\or
+  \gdef\notastexto{\begin{itemize}
+    \item \alert{Segunda parte: 20 minutos, siete diapositivas.}
+    \item \alert{Para qué sirve:} repasar cómo se organiza un ensayo y qué puede salir mal. Es teoría ya vista: ve deprisa en lo conocido y para en CONSORT (D13) y en los sesgos (D15).
+    \item \alert{Enlace con lo anterior:} «Ya sabemos por qué sortear. Ahora, cómo se hace un ensayo para que el sorteo sirva de algo».
+    \item \alert{Lo imprescindible:} la diferencia entre asignación oculta y ciego, y qué significa analizar por intención de tratar. Las dos cosas vuelven en los ejercicios.
+    \item \alert{Si vas con retraso:} D11, D16 y D17 se pueden dejar como lectura.
+    \end{itemize}}\or
+  \gdef\notastexto{\begin{itemize}
+    \item \alert{Tercera parte: 15 minutos, seis diapositivas.}
+    \item \alert{Para qué sirve:} ponerse de acuerdo en los nombres y las fórmulas antes de calcular. Cada profesor y cada libro usa los suyos.
+    \item \alert{Enlace:} «Ya tenemos dos grupos comparables. ¿Con qué número resumimos la diferencia?».
+    \item \alert{Lo imprescindible:} riesgo y tasa no son lo mismo (D20); si no se sigue a todos el mismo tiempo, el riesgo se obtiene a partir de la tasa (D22); y el NNT necesita un plazo (D23).
+    \item \alert{Consejo:} no lo expliques todo. Di que estas tablas son la «chuleta» de los ejercicios, y vuelve a ellas cuando haga falta.
+    \end{itemize}}\or
+  \gdef\notastexto{\begin{itemize}
+    \item \alert{Cuarta parte: 60 minutos, diecisiete diapositivas y cuatro ejercicios.}
+    \item \alert{Para qué sirve:} ver qué le pasa al resultado de un ensayo cuando los pacientes no hacen lo previsto.
+    \item \alert{Hilo:} es siempre el mismo ensayo inventado y el mismo fármaco, que reduce a la mitad el riesgo de morir. Cambia lo que ocurre durante el seguimiento: nada (1.1), cambios y pérdidas iguales en las dos ramas (1.2), desiguales (1.3) y cambios sobre todo de los más graves (1.4).
+    \item \alert{La ventaja de una simulación:} conocemos la verdad ($RR = 0{,}50$) y podemos comprobar qué análisis acierta. En un ensayo real no se puede.
+    \item \alert{Reparto:} ejercicio 1.1, 19 minutos; ensayo real y formas de analizarlo, 7; 1.2 y 1.3, 19 (media clase cada uno); 1.4, 15.
+    \item \alert{Antes de seguir:} reparte la ficha y comprueba que hay calculadora con $e^x$ (la del móvil, girándolo).
+    \end{itemize}}\or
+  \gdef\notastexto{\begin{itemize}
+    \item \alert{Quinta parte: 60 minutos, diecinueve diapositivas y tres ejercicios.}
+    \item \alert{Para qué sirve:} aprender a calcular el efecto cuando cada paciente se ha seguido un tiempo distinto, que es lo normal en los estudios de supervivencia.
+    \item \alert{Enlace:} «En Córdoba seguíamos a todos un año. Ahora, un ensayo real en el que unos pacientes llevan 5 años y otros, 9».
+    \item \alert{Hilo:} el riesgo directo deja de valer (2.1); se usa el tiempo de cada uno, con tasas año a año (2.2); con tramos muy cortos se llega a la curva de Kaplan-Meier, y de ella salen RR, RRA y NNT (2.3).
+    \item \alert{Reparto:} presentación, datos y censura, 13 minutos; 2.1, 9; 2.2, 13; Kaplan-Meier, 10; 2.3 y resumen, 15.
+    \item \alert{Si vas con retraso:} pasa rápido D45 y D49 y quita la pregunta 4 del ejercicio 2.2. No sacrifiques la curva (D57).
+    \end{itemize}}\or
+  \gdef\notastexto{\begin{itemize}
+    \item \alert{Material de ampliación: no forma parte de la clase.}
+    \item \alert{Cierre de la sesión (5 minutos), antes de llegar aquí:} vuelve a los objetivos (D3) y pide a la clase una frase para cada uno. Si no salen, las respuestas están en la guía, en «El cierre».
+    \item \alert{Cuándo usarlo:} si un grupo termina antes, o si preguntan qué se hace con las pérdidas (D65 y D66) o si se puede arreglar el análisis por protocolo (D67).
+    \end{itemize}}\fi
+  \note{\ajustanotas}}
+\AtBeginSection{\frame{\sectionpage\notaseccion}}

@@ -1,0 +1,32 @@
+% Diapositiva del anexo «Imputar las pérdidas por emparejamiento».
+\documentclass[11pt,tikz,border=2pt]{standalone}
+\input{T8_estilo}
+\newcommand{\X}{.5}   % cm por mes
+\begin{document}
+\begin{tikzpicture}[font=\scriptsize,
+    vida/.style={line width=2.4pt, draw=#1, draw opacity=.75},
+    nom/.style={anchor=east, align=right, text=#1},
+    fin/.style={font=\small\bfseries, text=#1, inner sep=0pt}]
+  \fill[tratado!9, rounded corners=2pt] (-3.9,-1.62) rectangle (12*\X+1.35,-2.28);
+  % eje
+  \foreach \m in {0,3,6,9,12} \draw[black!25] (\m*\X,.45) -- (\m*\X,-4.0) node[below, text=black!60] {\m};
+  \node[text=black!60] at (6*\X,-4.55) {meses desde el sorteo};
+  % perdido
+  \node[nom=censura] at (-.2,0) {\textbf{Paciente perdido}\\ 68 años, clase III};
+  \draw[vida=censura] (0,0) -- (6*\X,0); \node[fin=censura, anchor=west] at (6*\X+.12,0) {?};
+  % candidatos
+  \node[anchor=west, text=black!65, font=\scriptsize\itshape, fill=white, inner sep=1pt] at (-3.9,-.62) {Misma rama y tratamiento, en seguimiento en el mes 6:};
+  \foreach \y/\d/\f in {-1.2/{45 años, clase I}/12, -2.7/{80 años, clase II}/12}{
+    \node[nom=control] at (-.2,\y) {\d}; \draw[vida=control!60] (0,\y) -- (\f*\X,\y);
+    \node[anchor=west, text=control] at (12*\X+.1,\y) {vive};}
+  \node[nom=tratado] at (-.2,-1.95) {\textbf{67 años, clase III}};
+  \draw[vida=tratado] (0,-1.95) -- (10*\X,-1.95); \node[fin=tratado] at (10*\X,-1.95) {$\times$};
+  \node[anchor=west, text=tratado] at (12*\X+.1,-1.95) {muere};
+  % imputado
+  \node[nom=censura] at (-.2,-3.5) {\textbf{Paciente imputado}};
+  \draw[vida=censura] (0,-3.5) -- (6*\X,-3.5);
+  \draw[vida=tratado, dash pattern=on 3pt off 2pt] (6*\X,-3.5) -- (10*\X,-3.5); \node[fin=tratado] at (10*\X,-3.5) {$\times$};
+  \draw[->, thick, tratado] (8*\X,-2.08) -- (8*\X,-3.35);
+  \node[anchor=west, text=tratado, align=left, fill=white, inner sep=1.5pt] at (10*\X+.25,-3.5) {copia lo que\\ pasó después};
+\end{tikzpicture}
+\end{document}

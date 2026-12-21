@@ -1,0 +1,46 @@
+% Diapositiva «¿Y si cambian sobre todo los más graves?» (ejercicio 1.4).  Sin pérdidas.
+% Cada banda va partida en graves (tono oscuro) y no graves (claro), con grosor
+% proporcional a las personas (500 = 17 pt).  Cifras: T8_comprueba.R.
+\documentclass[11pt,tikz,border=2pt]{standalone}
+\input{T8_estilo}
+\input{T8_flujo}
+\begin{document}
+% \bandas{i}{color}{y inicial, pt}{nodo}{graves}{no graves}: dos bandas pegadas, la oscura arriba
+\newcommand{\bandas}[6]{%
+  \pgfmathsetmacro{\wg}{max(.9,#5*.034)}\pgfmathsetmacro{\wn}{#6*.034}
+  \pgfmathsetmacro{\ug}{\wn/2}\pgfmathsetmacro{\un}{-\wg/2}
+  \ifdim\wn pt>0pt
+    \draw[draw=#2!38, line width=\wn pt] ([yshift=#3 pt+\un pt]G#1) to[out=0,in=180] ([yshift=\un pt]#4);\fi
+  \draw[draw=#2!88!black, line width=\wg pt] ([yshift=#3 pt+\ug pt]G#1) to[out=0,in=180] ([yshift=\ug pt]#4);}
+% \grupof{ij}{i,j}{color recibido}{y}{personas}{mueren}{viven}{etiqueta}{graves}
+\newcommand{\grupof}[9]{%
+  \node[nd=#3] (N#1) at (6.9,#4) {$n_{#2}$};
+  \node[res=#3, fill=#3!22] (P#1) at (9.9,#4+.3) {$n_{#2}^{+}$};
+  \node[res=#3] (M#1) at (9.9,#4-.3) {$n_{#2}^{-}$};
+  \node[num=#3, anchor=west] at (7.27,#4) {#5};
+  \draw[fr=#3] (7.95,#4+.04) -- (P#1); \draw[fr=#3] (7.95,#4-.04) -- (M#1);
+  \node[num=#3, anchor=west, fill=none] at (10.24,#4+.3) {#6};
+  \node[num=#3, anchor=west, fill=none] at (10.24,#4-.3) {#7};
+  \node[ley=#3, align=center] at (N#1.south) {#8\\[-1pt] {\scriptsize #9 graves}};}
+\begin{tikzpicture}
+  \node[ndg=black] (n) at (0,0) {$n$};
+  \node[et, below=1pt of n] {Participantes\\ 1000};
+  \coordinate (G0) at (2.7,1.5); \coordinate (G1) at (2.7,-1.5);
+  \coordinate (a00) at (6.9,2.45); \coordinate (a01) at (6.9,.85);
+  \coordinate (a10) at (6.9,-.75); \coordinate (a11) at (6.9,-2.35);
+  \bandas{0}{control}{.17}{a00}{90}{400}
+  \bandas{0}{control}{-8.33}{a01}{10}{0}
+  \bandas{1}{tratado}{6.8}{a10}{60}{40}
+  \bandas{1}{tratado}{-1.7}{a11}{40}{360}
+  \grupof{00}{0,0}{control}{2.45}{490}{94}{396}{siguen en control}{90}
+  \grupof{01}{0,1}{tratado}{.85}{10}{3}{7}{\textbf{cruce}}{10}
+  \grupof{10}{1,0}{control}{-.75}{100}{40}{60}{\textbf{discontinuación}}{60}
+  \grupof{11}{1,1}{tratado}{-2.35}{400}{30}{370}{siguen tratados}{40}
+  \foreach \g/\c/\y/\nom in {0/control/1.5/Control, 1/tratado/-1.5/Tratamiento}{
+    \node[ndg=\c] (G\g) at (2.7,\y) {$G_\g$};
+    \node[et, text=\c, below=1pt of G\g] {\nom\\ 500 (100 graves)};
+    \draw[fl=\c] (n) -- (G\g);}
+  \foreach \x/\t in {1.35/Sorteo, 4.8/Seguimiento, 8.65/Evaluación}{
+    \node[fase] at (\x,3.2) {\t}; \draw[black!25, dashed] (\x,3.0) -- (\x,-3.3);}
+\end{tikzpicture}
+\end{document}

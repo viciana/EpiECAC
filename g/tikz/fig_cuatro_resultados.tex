@@ -1,0 +1,35 @@
+% Anexo «Los cuatro resultados del modelo contrafactual».
+\documentclass[11pt,tikz,border=1pt]{standalone}
+\input{T8_estilo}
+\newcommand{\persona}[3]{% \persona{x}{y}{color}
+  \draw[#3, line width=1pt, fill=white] (#1-.5,#2-.85) -- (#1-.5,#2-.5) arc (180:0:.5) -- (#1+.5,#2-.85);
+  \draw[#3, line width=1pt, fill=white] (#1,#2) circle (.32);}
+\begin{document}
+\begin{tikzpicture}[font=\footnotesize]
+  % Los dos mundos
+  \draw[panel] (0,3.6) rectangle (5.25,6.2);
+  \node[font=\bfseries\footnotesize, tratado] at (2.625,5.75) {Mundo factual\\ (intervención, $T=1$)};
+  \persona{2.45}{4.7}{tratado}
+  \begin{scope}[rotate around={30:(3.25,4.1)}]
+    \draw[acento, line width=.7pt, fill=white, rounded corners=1mm] (3.0,4.0) rectangle (3.5,4.2);
+    \draw[acento, line width=.7pt, fill=acento!55, rounded corners=1mm] (3.0,4.0) -- (3.25,4.0) -- (3.25,4.2) -- (3.0,4.2) -- cycle;
+  \end{scope}
+  \draw[panel] (5.55,3.6) rectangle (10.8,6.2);
+  \node[font=\bfseries\footnotesize, control] at (8.175,5.75) {Mundo contrafactual\\ (sin intervención, $T=0$)};
+  \persona{8.175}{4.7}{control}
+  % Matriz del efecto
+  \draw[panel] (0,0) rectangle (10.8,3.35);
+  \node[titpanel] at (5.4,3.08) {La matriz del efecto (comparando las 4 realidades)};
+  \foreach \i/\j/\a/\b/\res/\c/\exp in {
+      0/0/Fallece/Fallece/Inútil/control/{$T$ no influye},
+      1/0/Sobrevive/Fallece/Evita/tratado/{$T$ evita la muerte},
+      0/1/Fallece/Sobrevive/Produce/acento/{$T$ causa la muerte},
+      1/1/Sobrevive/Sobrevive/Inútil/control/{$T$ no influye}}{
+    \pgfmathsetmacro{\xo}{0.15+\i*5.3}\pgfmathsetmacro{\yo}{1.48-\j*1.38}
+    \draw[draw=cajaborde!50, fill=white, rounded corners=2pt] (\xo,\yo) rectangle ++(5.2,1.25);
+    \node[anchor=west, text width=2.6cm, align=flush left, font=\scriptsize] at (\xo+.1,\yo+.625)
+        {\textcolor{tratado}{\a\ con $T=1$}\\ \textcolor{control}{\b\ con $T=0$}};
+    \node[font=\large] at (\xo+3.1,\yo+.625) {$\to$};
+    \node[text width=1.75cm, font=\scriptsize, \c] at (\xo+4.3,\yo+.625) {\textbf{\normalsize\res}\\ (\exp)};}
+\end{tikzpicture}
+\end{document}

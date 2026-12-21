@@ -1,0 +1,47 @@
+% Diapositiva «Recorridos de los participantes en un EC. Esquema CONSORT».
+% Plantilla de CONSORT 2025 (Hopewell et al., BMJ 2025;388:e081123), en castellano.
+% Etiquetas al margen: correspondencia con los diagramas de flujo de la sección
+% del ensayo de Córdoba (Ejemplo 1).
+% Se inserta a tamaño casi natural (11,7 cm, algo más ancha que el texto): la letra (\letra) es de 6,2 pt.
+\documentclass[11pt,tikz,border=1pt]{standalone}
+\input{T8_estilo}
+\newcommand{\N}{\mbox{(n =\ \ )}}
+\newcommand{\M}{\mbox{(dar motivos) (n =\ \ )}}
+\newcommand{\letra}{\fontsize{6.2}{7.9}\selectfont}
+\begin{document}
+\begin{tikzpicture}[font=\letra,
+    caja/.style={draw=black!70, fill=white, line width=.5pt, text width=#1, align=flush left,
+                 inner sep=3.5pt},
+    caja/.default=4.3cm,
+    fila/.style={caja, anchor=north, minimum height=#1},
+    etapa/.style={panel, rotate=90, font=\bfseries\fontsize{6.2}{7}\selectfont, text=cajaborde, inner sep=1pt,
+                  minimum height=.38cm, anchor=center},
+    marg/.style={font=\letra, text width=1.65cm, align=flush left, anchor=west, inner sep=1pt},
+    linea/.style={->, thick, black!70}]
+  \node[caja=3.1cm, align=flush center, anchor=north] (ev) at (5.1,6.9) {Evaluados para selección \N};
+  \node[caja=4.2cm, anchor=north west] (ex) at (7.0,6.9) {Excluidos \N\\
+     • No cumplen criterios de selección \N\\ • Renuncian a participar \N\\ • Otras razones \N};
+  \node[caja=2.2cm, align=flush center, anchor=north] (al) at (5.1,5.75) {Aleatorizados \N};
+  \foreach \x/\c/\g/\t in {2.77/tratado/1/tratamiento, 7.43/control/0/control}{
+    \node[fila=1.4cm, draw=\c, line width=.8pt] (as\g) at (\x,4.85) {{\bfseries\color{\c}Asignados al \t\ ($G_\g$)} \N\\
+       • Recibieron la intervención asignada \N\\ • No recibieron la intervención asignada \M};
+    \node[fila=1.4cm] (se\g) at (\x,3.15) {Pérdidas de seguimiento del resultado principal \M\\[2pt]
+       Discontinúan la intervención \M};
+    \node[fila=.85cm] (an\g) at (\x,1.4) {Analizados para el resultado principal \N\\
+       • Excluidos del análisis \M};
+    \draw[linea] (as\g) -- (se\g); \draw[linea] (se\g) -- (an\g);}
+  \draw[linea] (ev) -- (al);
+  \draw[linea] (5.1,6.1) -- (6.99,6.1);
+  \draw[thick, black!70] (al.south) -- ++(0,-.17) coordinate (r);
+  \draw[linea] (r) -| (as1.north); \draw[linea] (r) -| (as0.north);
+  % Etapas
+  \node[etapa, minimum width=1.65cm] at (.2,6.07) {Reclutamiento};
+  \node[etapa, minimum width=1.4cm] at (.2,4.15) {Asignación};
+  \node[etapa, minimum width=1.4cm] at (.2,2.45) {Seguimiento};
+  \node[etapa, minimum width=.85cm] at (.2,.975) {Análisis};
+  % Correspondencia con los diagramas de flujo
+  \node[marg, tratado] at (9.8,4.0) {no la recibieron: $n_{i,j}$ con $j \neq i$};
+  \node[marg, censura] at (9.8,2.82) {pérdidas: $C_i$ (censura)};
+  \node[marg, tratado] at (9.8,2.12) {discontinúan: $n_{i,j}$ con $j \neq i$};
+\end{tikzpicture}
+\end{document}

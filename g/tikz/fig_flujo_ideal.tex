@@ -1,0 +1,27 @@
+% Diapositiva «El ensayo ideal en un esquema».  Cifras: tabla del ensayo ideal (ejercicio 1.1).
+\documentclass[11pt,tikz,border=3pt]{standalone}
+\input{T8_estilo}
+\newcommand{\cif}[1]{{\scriptsize #1}}
+\begin{document}
+\begin{tikzpicture}[
+  nodo/.style={circle, draw=#1, text=#1, fill=white, line width=1.1pt, minimum size=1.02cm, inner sep=0pt, font=\normalsize},
+  fl/.style={-{Stealth[length=2.6mm]}, draw=#1, line width=2.2pt, draw opacity=.6, shorten >=1pt, shorten <=1pt},
+  et/.style={font=\scriptsize, align=center}, fase/.style={font=\scriptsize\itshape, text=black!65, align=center}]
+  \node[nodo=black] (n) at (0,0) {$n$};
+  \node[et, below=1pt of n] {Participantes\\ \cif{1000}};
+  \foreach \g/\c/\y/\nom/\a/\b/\t in {0/control/1.75/Control/100/400/500, 1/tratado/-1.75/Tratamiento/50/450/500}{
+    \node[nodo=\c] (G\g) at (2.7,\y) {$G_\g$};
+    \node[et, text=\c, below=1pt of G\g] {\nom\\ $|G_\g| = n_\g$ \cif{$= \t$}};
+    \node[nodo=\c] (N\g) at (6.0,\y) {$n_\g$};
+    \node[et, text=\c, below=1pt of N\g] {llegan al final\\ \cif{\t}};
+    \node[nodo=\c, fill=\c!22] (P\g) at (8.9,\y+.78) {$n_\g^{+}$};
+    \node[nodo=\c] (M\g) at (8.9,\y-.78) {$n_\g^{-}$};
+    \node[et, anchor=west, align=left, text=\c] at ([xshift=2pt]P\g.east) {con el evento\\ \cif{\a}};
+    \node[et, anchor=west, align=left, text=\c] at ([xshift=2pt]M\g.east) {sin el evento\\ \cif{\b}};
+    \draw[fl=\c] (n) -- (G\g); \draw[fl=\c] (G\g) -- (N\g);
+    \draw[fl=\c] (N\g) -- (P\g); \draw[fl=\c] (N\g) -- (M\g);}
+  \foreach \x/\t in {1.35/Sorteo, 4.35/Seguimiento, 7.45/Evaluación}
+    \node[fase] at (\x,3.45) {\t};
+  \foreach \x in {1.35,4.35,7.45} \draw[black!25, dashed] (\x,3.05) -- (\x,-3.0);
+\end{tikzpicture}
+\end{document}

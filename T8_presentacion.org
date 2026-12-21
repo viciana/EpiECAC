@@ -1,0 +1,1406 @@
+#+TITLE: Estudios experimentales: ensayos clínicos aleatorizados
+#+AUTHOR:
+#+DATE: Epidemiología e Investigación en Salud. Grado en Medicina, 2026-27
+#+SETUPFILE: ./myconfbeamer.org
+#+LATEX_HEADER: \usepackage[spanish,es-tabla,es-noshorthands]{babel}
+#+LATEX_HEADER: \usepackage{array,environ}
+#+LATEX_HEADER: \input{T8_tablas}
+#+LATEX_HEADER: \setbeamertemplate{navigation symbols}{}
+#+LATEX_HEADER: \setbeamertemplate{footline}{\hfill\scriptsize\insertframenumber\hspace{2mm}\vspace{1mm}}
+#+LATEX_HEADER: \setbeamertemplate{caption}[numbered]
+#+LATEX_HEADER: \setbeamertemplate{section in toc}[sections numbered]
+#+LATEX_HEADER: \tcbset{colback=Blue!4,colframe=Blue!60!black,boxrule=.5pt,left=2mm,right=2mm,top=1mm,bottom=1mm}
+#+LATEX_HEADER: \input{T8_notas}
+#+LATEX_HEADER: \ifdefined\connotas\usepackage{pgfpages}\setbeameroption{show notes on second screen=right}\fi
+#+OPTIONS: H:2 toc:nil num:t ^:{} email:nil author:nil
+
+# Las soluciones están en
+# T8_guia_profesor.org. Cifras: T8_comprueba.R y T8_comprueba_colon.R (levamisol).
+# Figuras: T8_figuras.sh y T8_figuras_colon.R (curvas del levamisol).
+# Notas del orador: bloques notes. T8_exporta.sh genera el PDF de alumnos (sin
+# notas), el del profesor (T8_presentacion_notas.pdf). T8_editable.sh crea la versión en pptx y odp.
+
+** Contenido
+#+BEAMER: \tableofcontents[sections={1-5}]
+
+#+begin_notes
+- *2 minutos. Para qué sirve:* que la clase sepa qué va a hacer en estas 3 horas.
+- *Qué decir:* «La teoría de los ensayos ya la habéis visto. Hoy la usamos. Primero repasamos por qué se sortea, cómo se organiza un ensayo y con qué números se mide el efecto. Después, dos casos: uno inventado, donde sabemos la verdad, y otro real, de cáncer de colon».
+- *Reparto del tiempo:* 5 minutos de presentación, 50 de repaso (partes 1 a 3), 60 del ejemplo 1, 60 del ejemplo 2 y 5 de cierre. Más de la mitad es trabajo de los alumnos.
+- *Antes de empezar:* reparte la ficha (4 páginas; las dos últimas son las plantillas), forma parejas y pide que saquen calculadora o móvil. Necesitarán la tecla $e^x$.
+- *El anexo* no aparece en el índice: es material de reserva.
+- *Detalle técnico:* los títulos del índice son enlaces, útiles para volver atrás. Si se añade o quita una sección, hay que cambiar =sections={1-5}=.
+#+end_notes
+
+** Objetivos de aprendizaje
+- *Entender* las bases conceptuales de los diseños experimentales y el porqué del
+  alto grado de evidencia de sus resultados.
+- *Repasar* la nomenclatura de las medidas de frecuencia, asociación y efecto:
+  RR, razón de tasas, OR, DR, RRA, RRR, NNT...
+- *Distinguir* riesgo y tasa, y cuándo se puede usar cada uno.
+- *Distinguir* la pérdida de seguimiento (censura) de la falta de adherencia
+  (discontinuación o cruce), y entender por qué se analiza por intención de
+  tratar.
+- *Valorar* la validez interna y externa de un ensayo.
+
+#+begin_notes
+- *2 minutos. Para qué sirve:* decir qué deben saber hacer al salir. Volverás a esta diapositiva en el cierre.
+- *Qué decir, objetivo a objetivo:* (1) por qué un ensayo convence más que otros estudios; (2) entender y calcular las medidas que salen en cualquier artículo; (3) saber cuándo vale un riesgo y cuándo hace falta una tasa; (4) no confundir al paciente que *deja el tratamiento* con el que *deja de verse*; (5) saber si el resultado es cierto y si sirve para mis pacientes.
+- *Los difíciles son el 3 y el 4.* El 3 se trabaja en los ejercicios 1.1 a 1.3 y 2.1 a 2.3; el 4, en los ejercicios 1.2 a 1.4. No intentes explicarlos ahora.
+- *La idea que lo une todo:* el sorteo hace iguales a los grupos al empezar. El resto de la clase trata de cómo medir bien la diferencia final y de qué puede estropear esa igualdad por el camino.
+- *Pregunta para romper el hielo:* ¿alguien ha participado, o conoce a alguien, en un ensayo clínico? ¿Terminó el tratamiento? (Casi siempre sale un ejemplo de falta de adherencia, que se puede recuperar en D30.)
+#+end_notes
+
+* ¿Causalidad? Cómo identificarla: la aleatorización como herramienta
+
+** Asociación no implica causalidad
+#+ATTR_LATEX: :width \textwidth
+[[./g/fig_causalidad.pdf]]
+
+#+begin_notes
+- *3 minutos. Para qué sirve:* mostrar que dos cosas pueden aparecer juntas por cuatro motivos, y solo uno es que la primera cause la segunda.
+- *Cómo leer la figura:* arriba, la diferencia entre asociación (flecha doble: conocer una cambia la probabilidad de la otra) y causalidad (flecha con un solo sentido). Abajo, las cuatro situaciones, con un ejemplo cada una. $X$ e $Y$ son dos variables cualesquiera y $Z$, una tercera.
+- *Causalidad directa:* el bacilo de Koch causa la tuberculosis (TBC).
+- *Causalidad inversa:* quienes toman isoniazida tienen más tuberculosis, pero porque la enfermedad lleva al fármaco, y no al revés.
+- *Confusión:* quienes usan lentes para leer tienen más alopecia. Ninguna causa la otra: la edad causa las dos.
+- *Colisión* (la más difícil): la gastritis y la jaqueca llevan, cada una por su lado, a tomar analgésicos. Si estudiamos solo a quienes los toman, las dos parecen relacionadas sin estarlo. El problema lo crea la forma de elegir a los participantes.
+- *Pregunta para la clase:* enseña la flecha de la isoniazida y pregunta «¿el fármaco produce tuberculosis?». Deja que lo discutan antes de explicarlo.
+- *Si preguntan por la notación:* $\Pr(X|Y) \neq \Pr(X)$ se lee «la probabilidad de $X$ entre quienes tienen $Y$ es distinta de la general».
+- *Paso a la siguiente:* «¿Cómo sabríamos con seguridad que algo es la causa? Empecemos por una sola persona».
+#+end_notes
+
+** Causalidad en una intervención individual
+#+ATTR_LATEX: :width .92\textwidth
+[[./g/fig_contrafactual.pdf]]
+
+\small
+En el mundo real no podemos medir el efecto individual, porque no disponemos de
+dos versiones idénticas de la misma persona, que necesitaríamos para probar el
+«¿qué pasaría si...?».
+
+#+begin_notes
+- *3 minutos. Para qué sirve:* explicar por qué en una persona nunca se puede *ver* el efecto de un tratamiento.
+- *Qué decir:* «Me duele la cabeza, tomo ibuprofeno y se me pasa. ¿Ha sido la pastilla? Para saberlo tendría que ver qué me habría pasado, a mí y en ese mismo momento, sin tomarla. Y eso no se puede».
+- *Cómo leer la figura:* de una misma persona salen dos caminos. El A es el que ocurrió: toma la pastilla ($T = 1$) y el dolor desaparece ($Y = 0$). El B es el que *no* ocurrió, el *contrafactual*: por eso va en gris y con interrogantes.
+- *Notación:* $T$ es el tratamiento (1, lo toma; 0, no) e $Y$ el resultado (aquí 1, sigue el dolor; 0, desaparece). Si en el camino B el dolor también hubiera desaparecido, la pastilla no habría hecho nada.
+- *Pregunta para la clase:* ¿y si mañana, con otro dolor, no la tomo y comparo? (No vale: ni el dolor ni la persona son exactamente los mismos.)
+- *Error frecuente:* pensar que «mejoró después» equivale a «mejoró gracias a».
+- *Si alguien quiere saber más:* en los libros el contrafactual se escribe $Y^{T=1}$, $Y(1)$ o $Y^{a=1}$ (Hernán y Robins). Es lo mismo. En el anexo (D64) están las cuatro combinaciones posibles.
+- *Paso a la siguiente:* «En una persona es imposible. ¿Y en un grupo?».
+#+end_notes
+
+** Medición del efecto causal en poblaciones
+#+ATTR_LATEX: :width .8\textwidth
+[[./g/fig_poblaciones.pdf]]
+
+\small
+- *Lo que quisiéramos:* tener a todos los individuos tratados y no tratados, en
+  las dos realidades contrafactuales. *Efecto causal promedio* $=
+  E[Y^{T=1}] - E[Y^{T=0}]$: una diferencia de promedios.
+- *Lo que podemos tener:* dos subpoblaciones distintas. *Asociación* $=
+  E[Y|T=1] - E[Y|T=0]$.
+
+\vfill
+\tiny $E[Y]$: esperanza matemática, el valor promedio de $Y$ en la población.
+
+#+begin_notes
+- *3 minutos. Para qué sirve:* pasar de la persona al grupo. Lo que no se puede saber de cada uno sí se puede estimar de promedio.
+- *Cómo leer la figura:* arriba, una población. A la izquierda, lo que *querríamos* comparar: esa misma población con todos tratados y, en un mundo paralelo, sin tratar a nadie. A la derecha, lo que *podemos* ver: una parte tratada y otra parte, con otras personas, sin tratar.
+- *Las fórmulas, en palabras:* $E[Y]$ es el promedio de $Y$. Si $Y$ vale 1 cuando se muere y 0 cuando no, ese promedio es la proporción de muertos, es decir, el riesgo. $E[Y^{T=1}]$ es el riesgo si *todos* se trataran; $E[Y|T=1]$, el riesgo de *los que se trataron*.
+- *La diferencia es sutil pero decisiva:* la barra «|» significa «entre los que»; el superíndice, «si se hiciera a todos».
+- *Pregunta para la clase:* si se trata a los más graves y se compara con el resto, ¿qué parecerá el tratamiento? (Peligroso, aunque funcione: los grupos ya eran distintos.)
+- *Error frecuente:* creer que con muchos pacientes se arregla. Con más pacientes se mide con más precisión, pero se sigue comparando a personas distintas.
+- *Paso a la siguiente:* «¿Cuándo lo que vemos, a la derecha, coincide con lo que queremos, a la izquierda? Cuando los dos grupos son intercambiables».
+#+end_notes
+
+** Validez interna: la garantiza la intercambiabilidad
+#+ATTR_LATEX: :width \textwidth
+[[./g/fig_intercambiabilidad.pdf]]
+
+#+begin_notes
+- *3 minutos. Para qué sirve:* presentar la idea central, la *intercambiabilidad*. Es la palabra que más se repetirá hoy.
+- *Qué decir:* «Dos grupos son intercambiables si da igual a cuál de los dos le dé el tratamiento: el resultado final sería el mismo».
+- *Cómo leer la figura:* una balanza con el grupo A y el grupo B. Los puntos de colores son características (edad, gravedad, diabetes...). Hay las mismas en los dos platos, aunque en personas distintas: están equilibrados *en promedio*. Los monigotes no tienen color porque todavía no se ha tratado a nadie.
+- *Dos letras que no hay que confundir:* el *grupo* ($G$) dice quiénes son; el *tratamiento* ($T$), qué reciben.
+- *Por qué importa:* si los grupos eran iguales al empezar y solo se diferencian en el tratamiento, cualquier diferencia al final se debe al tratamiento. Eso es la *validez interna*: el resultado es cierto para esos pacientes.
+- *Ejemplo sencillo:* para comparar dos abonos hay que usar tierras iguales. Si uno se prueba en tierra buena y el otro en mala, no comparamos abonos.
+- *El recuadro* dice lo mismo con símbolos. Si no hay tiempo, lee solo la última línea de la diapositiva.
+- *Pregunta para la clase:* ¿tienen que ser idénticos, persona a persona? (No, basta con que se parezcan en conjunto.)
+- *Paso a la siguiente:* «¿Y cómo se consiguen dos grupos así?».
+#+end_notes
+
+** Intercambiabilidad y aleatorización
+- Si el tratamiento se decide *por sorteo*, no depende del pronóstico ni de las
+  preferencias de nadie.
+- Los grupos seguramente se parecerán, *en promedio*, en todo: tanto en las
+  características que podemos medir como en las que no.
+- Si los grupos son comparables, y por tanto presumiblemente
+  *intercambiables*, la diferencia de promedios mide el efecto causal:
+  \[ E[Y|T=1] - E[Y|T=0] = E[Y^{T=1}] - E[Y^{T=0}] \]
+
+#+BEGIN_tcolorbox
+El sorteo solo garantiza grupos comparables *antes de empezar el
+seguimiento*. La falta de adherencia y las pérdidas de seguimiento pueden romper
+esa comparabilidad después de un tiempo (ejercicios 1.3 y 1.4).
+#+END_tcolorbox
+
+#+begin_notes
+- *3 minutos. Para qué sirve:* responder a la pregunta de toda esta parte: se sortea para que los grupos sean intercambiables.
+- *Qué decir:* «Si decide una moneda, no deciden ni el médico ni el paciente ni la gravedad. Por eso los dos grupos acaban pareciéndose en todo, también en lo que nadie ha medido».
+- *Lo que hace único al sorteo:* con cálculos se puede corregir una diferencia de edad si hemos anotado la edad. Lo que no se ha medido (la genética, el ánimo, el apoyo familiar) solo lo equilibra el sorteo.
+- *«Seguramente» y «en promedio»* están puestos a propósito. Con pocos pacientes, el azar puede dejar grupos distintos, igual que en 10 lanzamientos pueden salir 7 caras; con 1000, eso no ocurre. Por eso los artículos traen una tabla con las características iniciales. Veremos una en D49.
+- *La fórmula, en palabras:* a la izquierda, lo que medimos (la diferencia entre los tratados y los no tratados); a la derecha, lo que queremos saber (el efecto). El sorteo permite poner el signo igual.
+- *El recuadro es el puente con los ejercicios:* el sorteo iguala los grupos el primer día. Si después unos dejan el tratamiento y a otros se les pierde la pista, pueden dejar de ser iguales.
+- *Pregunta para la clase:* ¿y si se asigna por orden de llegada, uno sí y otro no? (No es un sorteo: quien recluta sabe qué toca y puede elegir a quién incluye. Sale en D15.)
+- *Error frecuente:* decir que el sorteo «elimina el azar». Al contrario, lo usa: lo que elimina es la elección interesada.
+#+end_notes
+
+* Diseño de un ensayo clínico
+
+** Tipos de estudios experimentales
+Lo que define a un estudio epidemiológico experimental es la *manipulación
+activa de la exposición* por parte del investigador, que *asigna* de forma
+deliberada la intervención (fármaco, vacuna, medida preventiva o programa de
+salud) a los sujetos o grupos, en lugar de limitarse a observarla.
+
+\bigskip
+- *Ensayo clínico:* pacientes y tratamientos. Nuestros dos casos.
+- *Ensayo de campo:* personas sanas, una a una (p. ej., vacunas).
+- *Ensayo comunitario:* grupos o poblaciones enteras (p. ej., fluoración del
+  agua).
+
+#+begin_notes
+- *2 minutos. Es un repaso:* ve deprisa si ya lo conocen.
+- *Qué decir:* «Experimental quiere decir que el investigador *decide* quién recibe qué. En una cohorte solo mira: hay fumadores y no fumadores, y él no ha decidido quién fuma».
+- *Lo que separa los tres tipos es a quién se asigna:* a un paciente (ensayo clínico), a una persona sana (ensayo de campo) o a un grupo entero (ensayo comunitario).
+- *Un ejemplo de cada uno:* un fármaco en pacientes ingresados; una vacuna en escolares sanos; fluorar el agua en unos municipios y en otros no.
+- *Pregunta para la clase:* ¿por qué no se puede sortear el flúor persona a persona? (Porque el agua del grifo es la misma para todo el pueblo.)
+- *Para ampliar:* en el ensayo comunitario participan miles de personas, pero se sortean pocos grupos. Con seis municipios es fácil que el azar deje juntos a los tres más ricos.
+- *Paso a la siguiente:* «Nuestros dos casos son ensayos clínicos. Veamos sus etapas».
+#+end_notes
+
+** El ensayo clínico aleatorizado
+#+ATTR_LATEX: :width \textwidth
+[[./g/fig_eca.pdf]]
+
+\footnotesize
+Estudio analítico, experimental, longitudinal y prospectivo, de base
+individual. El investigador *asigna* la intervención.
+
+#+begin_notes
+- *3 minutos. Para qué sirve:* dar el esquema que se repetirá en todos los diagramas de la clase.
+- *Cómo leer la figura:* de izquierda a derecha, en el tiempo. De la población se *selecciona* a quienes cumplen los criterios y aceptan participar; el *sorteo* los reparte en dos ramas; a las dos se las *sigue* igual; y al final se *compara* cuántos mejoran en cada una.
+- *Palabras que se usan mucho:* a cada grupo se le llama *rama* o brazo. $G_1$ es la rama que recibe el tratamiento y $G_0$, el grupo control. Azul y gris son sus colores en toda la presentación.
+- *Lo que hay que subrayar:* las dos ramas se siguen igual, con las mismas revisiones y durante el mismo tiempo. Si a una se la mira más, se le encontrarán más cosas.
+- *Error frecuente:* creer que los participantes se eligen al azar. No: son voluntarios que cumplen unos criterios. Lo aleatorio es *en qué rama* caen.
+- *Los adjetivos del pie:* analítico (compara), experimental (el investigador asigna), longitudinal (sigue en el tiempo), prospectivo (primero el tratamiento y después el resultado) y de base individual (se asigna a personas).
+- *Pregunta para la clase:* ¿por qué aquí no puede haber causalidad inversa, como con la isoniazida? (Porque el tratamiento se asigna antes de que ocurra el resultado.)
+#+end_notes
+
+** @@latex:\large@@ Recorridos de los participantes en un EC. Esquema CONSORT
+#+begin_export latex
+\makebox[\textwidth][c]{\includegraphics[width=1.08\textwidth]{./g/fig_consort.pdf}}\par
+\vspace{1mm}{\fontsize{7}{8.5}\selectfont
+CONSORT: guía para publicar ensayos clínicos; 30 ítems (versión de 2025) y este diagrama.\par}
+#+end_export
+
+#+begin_notes
+- *3 minutos. Para qué sirve:* reconocer el diagrama que trae cualquier ensayo publicado y saber qué buscar en él.
+- *Qué es CONSORT:* una lista de 30 puntos (versión de 2025) que los autores deben contar al publicar un ensayo, más este diagrama. Aquí está en blanco, como plantilla.
+- *Cómo leerlo:* de arriba abajo, siguiendo a los pacientes: cuántos se evaluaron, cuántos se sortearon, qué recibió cada rama, a cuántos se perdió y a cuántos se analizó. En cada caja, «(n = )» es un recuento. *Las cuentas tienen que cuadrar* de una caja a la siguiente.
+- *Las etiquetas de colores de la derecha* unen este diagrama con los del ejemplo 1. En azul, *falta de adherencia*: pacientes que no reciben el tratamiento asignado o lo dejan, pero a los que seguimos viendo. En naranja, *pérdidas* o censuras: ya no sabemos qué les pasa.
+- *Intención de tratar (ITT):* cada paciente se cuenta en la rama que le tocó, aunque haya dejado el tratamiento o tomado el otro. *Por protocolo:* solo se cuenta a quienes cumplieron. *Según el tratamiento recibido:* se cuenta a cada uno donde acabó.
+- *Por qué se prefiere la ITT:* las otras dos deshacen el sorteo. Quien deja un fármaco suele ser distinto de quien lo tolera: más grave, más mayor, con más efectos adversos. Lo comprobarán con números en el ejercicio 1.4.
+- *Pregunta para la clase:* ¿dónde pondríais a un paciente que no llegó a tomar ni una pastilla? (En la rama que le tocó.)
+- No te pares en todas las cajas: señala las pérdidas, la discontinuación y el análisis.
+#+end_notes
+
+** Enmascaramiento (ciego)
+- *Ensayo abierto:* sin enmascaramiento; todos saben qué recibe cada paciente
+  (el ensayo del levamisol).
+- *Simple ciego:* el paciente no sabe qué recibe.
+- *Doble ciego:* tampoco lo sabe quien lo prescribe y lo atiende.
+- *Triple ciego:* tampoco quien valora el resultado (o analiza los datos).
+
+#+BEGIN_tcolorbox
+En la literatura, «doble ciego» no siempre significa lo mismo: por eso CONSORT
+pide decir *quién* estaba enmascarado.
+#+END_tcolorbox
+
+#+begin_notes
+- *2 minutos. Para qué sirve:* recordar quién no debe saber qué recibe cada paciente, y por qué.
+- *Qué decir:* «Si sé que me han dado el fármaco nuevo, me encuentro mejor. Y si el médico lo sabe, me mira con otros ojos».
+- *La lista va sumando personas:* en el simple ciego no lo sabe el paciente; en el doble, tampoco quien lo atiende; en el triple, tampoco quien valora el resultado o analiza los datos.
+- *Contra qué protege:* contra el *sesgo de información*, medir el resultado de forma distinta en cada rama.
+- *Cuándo importa más:* cuando el resultado es subjetivo (dolor, ansiedad) o hay que buscarlo (una recidiva). Si el resultado es la muerte, casi no influye.
+- *También protege el seguimiento:* quien sabe que está en el grupo control puede buscar el fármaco por su cuenta o dejar el ensayo.
+- *El placebo* es la herramienta para conseguirlo: mismo aspecto, mismo sabor y misma pauta.
+- *Pregunta que enlaza con el ejemplo 2:* un ensayo compara quimioterapia intravenosa semanal con «solo revisiones». ¿Se puede hacer ciego? (No sería razonable poner goteros falsos durante un año. Fue un ensayo abierto, pero el resultado era la muerte.)
+- *Error frecuente:* confundir el ciego con la asignación oculta. Se aclara en la diapositiva siguiente.
+#+end_notes
+
+** Sesgos en los diseños epidemiológicos experimentales
+\footnotesize
+#+ATTR_LATEX: :booktabs t :align l>{\raggedright\arraybackslash\leavevmode}p{3.8cm}>{\raggedright\arraybackslash\leavevmode}p{4cm} :placement [H]
+| Sesgo       | Lo evita                                          | Puede fallar                                  |
+|-------------+---------------------------------------------------+-----------------------------------------------|
+| Confusión   | Sorteo, a veces estratificado                     | Desequilibrios por azar en muestras pequeñas  |
+|-------------+---------------------------------------------------+-----------------------------------------------|
+| Selección   | *Al entrar:* que quien recluta no pueda prever la rama (asignación oculta). *Después:* seguimiento completo y análisis por intención de tratar (ITT) | Que se adivine la rama antes de incluir al paciente; pérdidas distintas en cada rama; excluir a quienes no cumplen el tratamiento |
+|-------------+---------------------------------------------------+-----------------------------------------------|
+| Información | Enmascaramiento (simple, doble o triple ciego) y resultados objetivos | Que se adivine la rama por los efectos adversos |
+
+#+begin_notes
+- *3 minutos. Para qué sirve:* ordenar los tres errores que pueden falsear un ensayo, qué los evita y por dónde se cuelan.
+- *Cómo leer la tabla:* una fila por sesgo: qué lo evita (columna central) y qué puede fallar aun así (columna derecha). Un *sesgo* es un error que siempre empuja hacia el mismo lado; no se arregla con más pacientes.
+- *Confusión:* los grupos ya eran distintos al empezar. La evita el sorteo. En el *sorteo estratificado* se sortea por separado en cada grupo de pronóstico, por ejemplo en graves y no graves.
+- *Selección, al entrar:* la evita la *asignación oculta*. Quien recluta no puede saber qué rama le toca al siguiente paciente. Se consigue con un sorteo por teléfono o por web, o con sobres opacos, numerados y cerrados.
+- *Ejemplo:* si el médico sabe que el siguiente irá al grupo control, quizá no incluya a ese enfermo grave que le preocupa. El sorteo sería perfecto y los grupos, distintos.
+- *Selección, después:* aparece si se excluye del análisis a quienes no cumplen o si se pierden más pacientes en una rama. Es el tema de los ejercicios 1.3 y 1.4.
+- *Información:* se mide distinto en cada rama. La evitan el ciego y los resultados objetivos.
+- *Asignación oculta y ciego no son lo mismo:* la primera actúa *antes* de sortear; el segundo, *después*. Un ensayo abierto puede y debe tener asignación oculta.
+- *Pregunta para la clase:* ¿la ITT resuelve también las pérdidas de seguimiento? (No. Si no sabemos si el paciente murió, no hay nada que contar en ninguna rama.)
+#+end_notes
+
+** Validez interna y validez externa
+- *Validez interna:* ¿el resultado mide el efecto real del tratamiento *en los
+  participantes*? Se apoya en la aleatorización, el enmascaramiento y un
+  adecuado análisis de la falta de adherencia y de las pérdidas de seguimiento.
+- *Validez externa:* ¿el resultado se puede *generalizar* a otros pacientes y
+  lugares? Depende de los criterios de selección y del muestreo de los
+  participantes, y del comportamiento del tratamiento en condiciones reales.
+- La *asignación* aleatoria da validez interna; el *muestreo* aleatorio daría
+  validez externa, pero los ensayos clínicos difícilmente pueden hacerlo.
+
+#+BEGIN_tcolorbox
+Sin validez interna no hay nada que generalizar. Los ensayos suelen tener mucha
+validez interna y una validez externa más discutible.
+#+END_tcolorbox
+
+#+begin_notes
+- *3 minutos. Para qué sirve:* separar dos preguntas: «¿es verdad?» y «¿me sirve?».
+- *Qué decir:* «Validez interna: ¿el resultado es cierto para los que participaron? Validez externa: ¿vale para el paciente que tengo delante?».
+- *Ejemplo:* un ensayo impecable en varones de 50 a 60 años dice la verdad sobre ellos, pero puede no servir para una mujer de 85 con insuficiencia renal.
+- *Los dos usos del azar:* la *asignación* al azar (a qué rama va cada uno) da validez interna. El *muestreo* al azar (a quién se invita) daría validez externa, pero casi nunca se hace, porque los participantes son voluntarios. Algunos textos llaman «muestreo» a la asignación: es un error.
+- *Quién entra en los ensayos:* personas más jóvenes, con menos enfermedades y más motivadas que los pacientes reales.
+- *Pregunta para la clase:* ¿qué preferís, un ensayo muy riguroso con pacientes poco parecidos a los vuestros, o al revés? (No hay una respuesta única. Pero sin validez interna no hay nada que generalizar.)
+- *Error frecuente:* creer que un ensayo grande es, por eso, generalizable. Depende de quiénes entraron, no de cuántos.
+- *Enlace con los ejercicios:* la falta de adherencia y las pérdidas, que ahora parecen un detalle, son lo que más amenaza la validez interna.
+#+end_notes
+
+** Límites éticos
+- Debe existir una *incertidumbre real* sobre qué opción es mejor.
+- Es obligado el *consentimiento informado*, con derecho a retirarse.
+- Precisa la aprobación de un *comité de ética* y el registro previo del ensayo.
+- Un grupo con *placebo*, solo si no se priva al paciente de un tratamiento
+  eficaz.
+- Deben preverse *análisis intermedios* durante el seguimiento, para parar a
+  tiempo si hay daño o un beneficio claro.
+
+#+begin_notes
+- *2 minutos. Para qué sirve:* recordar que no todo lo que se podría sortear se debe sortear.
+- *Qué decir:* «Si ya supiéramos que un tratamiento es mejor, sortear perjudicaría a la mitad de los pacientes. Solo es ético si de verdad no lo sabemos». Es la *incertidumbre real* (en inglés, /equipoise/).
+- *Consentimiento informado:* el paciente sabe que se sortea y puede retirarse cuando quiera. Por eso en todos los ensayos hay quien deja el tratamiento: es un derecho, no un fallo.
+- *Registro previo:* antes de empezar se publica qué se va a medir. Así no se puede cambiar el resultado principal al ver los datos, ni esconder un ensayo que salió mal.
+- *Placebo:* solo si no existe un tratamiento eficaz, o si se añade a él.
+- *Análisis intermedios:* un comité independiente mira los datos cada cierto tiempo, con reglas fijadas de antemano, y puede parar el ensayo si hay daño o un beneficio evidente. Pasó en el ensayo del ejemplo 2: se publicó antes de lo previsto porque el beneficio era claro.
+- *Pregunta para la clase:* ¿se podría hacer un ensayo sobre si el tabaco causa cáncer? (No: no se puede asignar a nadie algo que creemos dañino. Por eso hacen falta los estudios observacionales.)
+#+end_notes
+
+* Métricas: nomenclatura
+
+** Notación que usamos
+\scriptsize
+#+ATTR_LATEX: :booktabs t :align l>{\raggedright\arraybackslash\leavevmode}p{8.3cm} :placement [H]
+| Símbolo                      | Significado                                                                   |
+|------------------------------+-------------------------------------------------------------------------------|
+| $G$                          | Rama *asignada* por el sorteo (brazo; /arm/): $G_1$, tratamiento; $G_0$, control |
+|------------------------------+-------------------------------------------------------------------------------|
+| $T$                          | Tratamiento *recibido* de verdad: $T=1$, tratado; $T=0$, control              |
+|------------------------------+-------------------------------------------------------------------------------|
+| $G$ y $T$                    | Si todos cumplen, coinciden: en $G_1$ todos tienen $T=1$ y en $G_0$, $T=0$. Con falta de adherencia, no |
+|------------------------------+-------------------------------------------------------------------------------|
+| $n_{i,j}$                    | Pacientes de la rama $G_i$ que recibieron $T=j$; si $i \neq j$, falta de adherencia |
+|------------------------------+-------------------------------------------------------------------------------|
+| $C_i$                        | Pérdidas de seguimiento (censuras) de la rama $G_i$                           |
+|------------------------------+-------------------------------------------------------------------------------|
+| $Y$                          | Desenlace (p. ej., 1 = muere, 0 = sobrevive)                                  |
+|------------------------------+-------------------------------------------------------------------------------|
+| $Y^{T=1}$, $Y^{T=0}$         | Desenlace contrafactual: el que tendría cada persona con y sin tratamiento    |
+|------------------------------+-------------------------------------------------------------------------------|
+| $R$, $\lambda$, $V$          | Riesgo, tasa y odds; subíndice 1: rama $G_1$; 0: rama $G_0$                   |
+
+#+begin_notes
+- *2 minutos. Para qué sirve:* es la leyenda de todo lo que viene. No la leas entera: presenta las tres primeras filas y di que está también en la ficha.
+- *Qué decir:* «La letra $G$ es lo que dijo el sorteo; la $T$, lo que el paciente tomó de verdad. Si todos obedecen, coinciden. El ejemplo 1 trata de lo que pasa cuando no coinciden».
+- *Cómo se lee $n_{i,j}$:* el primer número es la rama que tocó y el segundo, el tratamiento recibido. Ejemplos: $n_{1,1}$, le tocó tratamiento y lo tomó; $n_{1,0}$, le tocó tratamiento y lo dejó; $n_{0,1}$, le tocó control y acabó tomando el fármaco.
+- *$C_i$* son los pacientes de cada rama a los que se deja de ver.
+- *Los subíndices de $R$, $\lambda$ y $V$* indican la rama *asignada*: $R_1$ es el riesgo en la rama de tratamiento, aunque alguno no lo tomara.
+- *La $t$ minúscula* es siempre el tiempo; no se usa para el tratamiento.
+- *Error frecuente:* leer $n_{0,1}$ al revés. Truco: «primero el sorteo, después la realidad», en el orden en que ocurren.
+- *Si preguntan por otros libros:* en demografía la tasa es $m_x$ y la probabilidad, $q_x$; Rothman escribe $I$ para la tasa. Antes del sorteo hablábamos de grupos A y B; después son las ramas $G_1$ y $G_0$.
+#+end_notes
+
+** Medidas de frecuencia de un evento incidente
+:PROPERTIES:
+:BEAMER_opt: shrink=8
+:END:
+\scriptsize
+#+ATTR_LATEX: :booktabs t :align >{\raggedright\arraybackslash\leavevmode}p{1.4cm}>{\raggedright\arraybackslash\leavevmode}p{2.6cm}>{\raggedright\arraybackslash\leavevmode}p{2.6cm}>{\raggedright\arraybackslash\leavevmode}p{3.0cm} :placement [H]
+| Medida                        | Cálculo                                        | Denominación alternativa                               | Estimación directa                       |
+|-------------------------------+------------------------------------------------+--------------------------------------------------------+------------------------------------------|
+| *Riesgo* $R(t)$               | casos nuevos / personas en riesgo al inicio, en un plazo $t$ | incidencia acumulada (IA), probabilidad de incidencia; /risk/ | Solo cuando no hay pérdidas y el seguimiento es similar en todos los participantes |
+|-------------------------------+------------------------------------------------+--------------------------------------------------------+------------------------------------------|
+| *Tasa* $\lambda(t_0,t_1)$     | casos nuevos / personas-tiempo, entre $t_0$ y $t_1$ | densidad de incidencia (DI); /incidence rate/; /hazard/ (instantánea) | Siempre, también con seguimiento variable |
+|-------------------------------+------------------------------------------------+--------------------------------------------------------+------------------------------------------|
+| *Odds* $V$                    | casos / no casos                               | ventaja                                                | Como el riesgo                           |
+
+\scriptsize
+- El riesgo es una *probabilidad* (sin unidades, entre 0 y 1) y *siempre* lleva
+  un plazo: «riesgo a 1 año», «a 5 años».
+- La tasa es una *velocidad* (casos por persona y año) y puede ser mayor que 1.
+  Siempre se calcula en un periodo, entre un inicio $t_0$ y un final $t_1$.
+- Algunas medidas epidemiológicas clásicas que se llaman /tasas/ son
+  formalmente proporciones, no tasas: la tasa de ataque es un riesgo y la de
+  analfabetismo, una prevalencia.
+
+#+begin_notes
+- *3 minutos. Para qué sirve:* distinguir riesgo, tasa y odds. Es la base de todos los cálculos.
+- *Qué decir:* «El *riesgo* dice qué parte del grupo enferma en un plazo. La *tasa*, a qué velocidad aparecen los casos. Es la diferencia entre “he hecho la mitad del camino” y “voy a 100 por hora”».
+- *Ejemplo para la pizarra:* 10 personas seguidas un año; 2 mueren, las dos a mitad de año. Riesgo: $2/10 = 20\%$ en 1 año. Personas-tiempo: 8 personas enteras y 2 medias, $8 + 1 = 9$ personas-año. Tasa: $2/9 = 0{,}22$, es decir, 22 muertes por 100 personas-año. Odds: $2/8 = 0{,}25$.
+- *Personas-tiempo:* se suma el tiempo que se ha observado a cada uno. Quien muere o se pierde solo suma hasta ese momento.
+- *La columna clave es la última:* el riesgo solo se puede calcular dividiendo si se ha seguido a todos hasta el final del plazo; la tasa, siempre. Es lo que obligará a cambiar de método en los ejercicios.
+- *Errores frecuentes:* dar un riesgo sin plazo («el riesgo es del 20 %», ¿en cuánto tiempo?) y llamar «tasa» a cualquier porcentaje. La «tasa de ataque» es un riesgo.
+- *Los odds* casi nunca interesan por sí mismos. Aparecen porque son lo que dan la regresión logística y los estudios de casos y controles.
+- *Pregunta para la clase:* ¿puede una tasa valer más que 1? (Sí: 3 catarros por persona y año. Un riesgo, nunca.)
+#+end_notes
+
+** La mortalidad: un evento claramente incidente
+\small
+- La muerte ocurre *una sola vez* y su fecha se conoce bien: es el resultado
+  más objetivo de un ensayo.
+- *Riesgo de muerte* $R(t)$: probabilidad de morir antes de $t$ unidades de
+  tiempo (p. ej., años). *Supervivencia* $S(t) = 1 - R(t)$.
+- *Tasa de mortalidad* $\lambda(t_0,t_1)$: muertes por cada 100 personas-año
+  entre $t_0$ y $t_1$.
+- Incidencia, mortalidad y letalidad pueden medirse como riesgo (probabilidad) o
+  como tasa; lo que cambia es la población de referencia: sanos, vivos o enfermos,
+  respectivamente.
+
+#+begin_notes
+- *2 minutos. Para qué sirve:* aplicar lo anterior a la muerte, que es el resultado de los dos ejemplos.
+- *Por qué la muerte es cómoda de medir:* ocurre una sola vez, se conoce la fecha y no depende de quién la valore.
+- *Supervivencia y riesgo son las dos caras de lo mismo:* si a los 5 años vive el 60 %, ha muerto el 40 %. $S(t) = 1 - R(t)$. En los estudios de cáncer se suele dar la supervivencia; para calcular RR y NNT hay que pasarla a riesgo.
+- *Incidencia, mortalidad y letalidad* no se distinguen por ser riesgo o tasa, sino por el denominador: sanos, todos los vivos o solo los enfermos.
+- *Ejemplo:* de 100 enfermos mueren 20 en un año. La letalidad a 1 año, como riesgo, es del 20 %. Si entre los 100 suman 90 personas-año, como tasa es $20/90 = 22$ por 100 personas-año. Son las proporciones del grupo control de Córdoba, que calcularán enseguida.
+- *Pregunta para la clase:* si una supervivencia es del 71 % y otra del 55 %, ¿cuál es la reducción absoluta del riesgo? (29 % y 45 % de riesgo: 16 puntos. Sale lo mismo restando supervivencias.)
+#+end_notes
+
+** Transformar tasas en riesgos (probabilidades)
+:PROPERTIES:
+:BEAMER_opt: shrink=6
+:END:
+#+BEGIN_tcolorbox
+\small
+*Censura:* dejamos de observar a una persona antes de que le ocurra el suceso
+(cierre del estudio o pérdida de seguimiento). Sabemos que *no* ha ocurrido hasta
+ese momento, pero no qué pasa después.
+#+END_tcolorbox
+
+\small
+- Con *censura* no se puede calcular el riesgo directamente: el denominador ya
+  no es «todos seguidos el plazo completo».
+- La tasa, en cambio, solo usa el tiempo realmente observado de cada persona.
+- El riesgo se *deriva* a partir de la tasa promedio del periodo analizado. Si la
+  tasa $\lambda$ es constante entre 0 y $t$:
+  \[ R(t) = 1 - e^{-\lambda t} \qquad \text{y si } \lambda t \text{ es pequeño, } R(t) \approx \lambda t \]
+- Si la tasa cambia con el tiempo, se calcula por tramos o con el método de
+  *Kaplan-Meier*, que es el mismo razonamiento en tramos muy cortos.
+
+#+begin_notes
+- *3 minutos. Para qué sirve:* es la herramienta de los ejercicios 1.2, 1.3 y 2.2. *No la saltes.*
+- *El problema:* si a algunos pacientes se les deja de ver, no sabemos si murieron. Dividir entre todos los supone vivos; quitarlos desperdicia lo que sí sabemos. La tasa aprovecha el tiempo que se observó a cada uno.
+- *Censura:* es la palabra técnica para «hasta aquí sé que vivía; después, no lo sé». Pasa porque se pierde al paciente o porque se acaba el estudio. No significa que haya muerto ni que haya curado.
+- *La fórmula, en palabras:* $e^{-\lambda t}$ es la parte que *sigue viva* después de un tiempo $t$ si la tasa es $\lambda$. Por eso el riesgo es «1 menos eso».
+- *Ejemplo para la pizarra:* 10 muertes por 100 personas-año durante 3 años. $\lambda = 0{,}10$; $\lambda t = 0{,}30$; $e^{-0{,}30} = 0{,}74$; riesgo, $1 - 0{,}74 = 26\%$. No es el 30 %, porque cada año quedan menos vivos que puedan morir.
+- *Con la calculadora:* tecla $e^x$ con el número en negativo. En una hoja de cálculo se escribe ~1-EXP(-0,3)~.
+- *Cuándo vale la aproximación $R \approx \lambda t$:* si sale menos del 10 %. Con 0,05 el riesgo es 4,9 %; con 0,30 ya se nota.
+- *Si la tasa cambia con el tiempo* se hace por tramos. Con tramos muy cortos es Kaplan-Meier (ejemplo 2).
+- *Errores frecuentes:* olvidar dividir la tasa entre 100, olvidar el signo menos y olvidar el «1 menos».
+#+end_notes
+
+** Medir el efecto por diferencia de frecuencias
+:PROPERTIES:
+:BEAMER_opt: shrink=10
+:END:
+\scriptsize
+#+begin_export latex
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash\leavevmode}p{2.3cm}>{\raggedright\arraybackslash\leavevmode}p{3.0cm}>{\raggedright\arraybackslash\leavevmode}p{4.6cm}}
+\toprule
+Medida & Cálculo & Denominación alternativa y uso\\
+\midrule
+\multicolumn{3}{l}{\textbf{\alert{Diferencias absolutas}}}\\ \fina
+Diferencia de riesgos & $DR = R_1 - R_0$ & riesgo atribuible, exceso de riesgo; \emph{risk difference}\\ \fina
+Reducción absoluta del riesgo & $RRA = R_0 - R_1 = -DR$ & \emph{absolute risk reduction} (ARR). Si el tratamiento protege\\ \fina
+Número necesario a tratar & $NNT = 1/RRA$ & \emph{number needed to treat}. Si perjudica, número necesario para dañar: $NND = 1/DR$\\
+\gruesa
+\multicolumn{3}{l}{\textbf{\alert{Diferencias relativas}}}\\ \fina
+Reducción relativa del riesgo & $RRR = RRA/R_0$ & fracción prevenible (FP); en vacunas, \textbf{eficacia vacunal} (ensayo) o \textbf{efectividad} (práctica)\\ \fina
+Fracción etiológica & $FE = DR/R_1$ & fracción atribuible en los expuestos. Si el tratamiento perjudica\\
+\bottomrule
+\end{tabular}
+\end{center}
+#+end_export
+
+- Las absolutas dependen del *riesgo de partida* y del *plazo*: un NNT sin plazo
+  no significa nada (y se redondea hacia arriba). Las relativas expresan esa
+  diferencia como proporción de uno de los dos riesgos: $R_0$ en la RRR y $R_1$ en
+  la FE.
+
+#+begin_notes
+- *3 minutos. Para qué sirve:* las medidas que dicen *cuánta gente se beneficia*.
+- *Empieza por un ejemplo, no por la tabla:* sin tratar mueren 20 de cada 100 y con tratamiento, 10. *RRA:* $20 - 10 = 10$ puntos. *NNT:* $1/0{,}10 = 10$. *RRR:* $10/20 = 50\%$.
+- *El NNT, en una frase:* «hay que tratar a 10 personas durante un año para que haya una muerte menos». Se redondea hacia arriba y siempre lleva el plazo y con qué se compara.
+- *Absoluta frente a relativa, con un segundo ejemplo:* sin tratar mueren 2 de cada 100 y con tratamiento, 1. La RRR sigue siendo del 50 %, pero la RRA es de 1 punto y el NNT, 100. El mismo fármaco, con la misma eficacia relativa, beneficia a diez veces menos gente.
+- *Pregunta para la clase:* un anuncio dice «reduce el riesgo a la mitad». ¿Qué le preguntaríais? (¿La mitad de cuánto? ¿En cuánto tiempo?)
+- *Los nombres:* DR y RRA son la misma resta con el signo cambiado. Se usa RRA cuando el tratamiento protege. Si hace daño, se usan la DR y el NND, el número necesario para dañar.
+- *RRR y FE* son la misma idea para los dos casos: qué parte del riesgo evita un tratamiento que protege (RRR, sobre $R_0$) o causa uno que perjudica (FE, sobre $R_1$). En las vacunas, la RRR es la eficacia vacunal.
+- *Error frecuente:* calcular el NNT con el porcentaje (1/10) y no con la proporción (1/0,10).
+#+end_notes
+
+** Medir el efecto por razón de frecuencias
+\small
+#+ATTR_LATEX: :booktabs t :align >{\raggedright\arraybackslash\leavevmode}p{2.9cm}l>{\raggedright\arraybackslash\leavevmode}p{5cm} :placement [H]
+| Medida             | Cálculo                 | Denominación alternativa                                           |
+|--------------------+-------------------------+--------------------------------------------------------------------|
+| Razón de riesgos   | $RR = R_1/R_0$          | riesgo relativo; /risk ratio/, /relative risk/                     |
+|--------------------+-------------------------+--------------------------------------------------------------------|
+| Razón de tasas     | $RR_\lambda = \lambda_1/\lambda_0$ | densidad de incidencia relativa; /rate ratio/; /hazard ratio/ (HR) en el modelo de Cox |
+|--------------------+-------------------------+--------------------------------------------------------------------|
+| Razón de odds      | $OR = V_1/V_0$          | razón de ventajas; /odds ratio/                                    |
+
+- Valen 1 si no hay efecto; menos de 1, el tratamiento *protege*; más de 1,
+  *perjudica*.
+- Si el suceso es raro, las tres se parecen. Si es frecuente, la OR se aleja más
+  de 1 que el RR.
+- Relación con las diferencias relativas: $RRR = 1 - RR$ y $FE = (RR - 1)/RR$.
+
+#+begin_notes
+- *2 minutos. Para qué sirve:* las medidas que dicen *cuántas veces* cambia el riesgo. Son las que más salen en los artículos.
+- *Con el mismo ejemplo:* $RR = 10/20 = 0{,}50$: «los tratados tienen la mitad de riesgo».
+- *Cómo se interpretan las tres:* 1, no hay efecto; menos de 1, protege; más de 1, perjudica. Ojo: en las diferencias, «sin efecto» es 0; en las razones, 1.
+- *En qué se distinguen:* RR divide riesgos; $RR_\lambda$, tasas; OR, odds. Si el suceso es raro, dan casi lo mismo. Si es frecuente, la OR se aleja más del 1 y exagera.
+- *Relación con la anterior:* $RRR = 1 - RR$. Con $RR = 0{,}50$, la RRR es del 50 %.
+- *Error frecuente:* leer una OR como si fuera un RR. «OR = 0,44» no quiere decir «el 44 % del riesgo».
+- *HR* (/hazard ratio/): es una razón de tasas y viene del modelo de Cox, el análisis habitual en los estudios de supervivencia. No hace falta saber calcularlo, solo leerlo. Aparecerá en el artículo del ejemplo 2.
+- *Lo que las razones no dicen:* a cuántos pacientes beneficia. Para eso hay que volver a la RRA y al NNT.
+- *Paso al ejemplo 1:* «Ya tenemos las herramientas. Vamos a usarlas».
+#+end_notes
+
+* Ejemplo 1. Ensayo de Córdoba: adherencia y pérdidas de seguimiento (simulación)
+** @@latex:\large@@ Un ensayo ideal: sin pérdidas y con evaluación completa
+\small
+El Hospital Universitario Reina Sofía (Córdoba) coordina un ensayo
+multicéntrico de *CardioProtectX* frente a placebo en pacientes con
+insuficiencia cardíaca aguda grave. Todos se siguen *un año completo*, sin
+pérdidas. Resultado: muerte en el primer año. (Caso ficticio)
+
+#+ATTR_LATEX: :booktabs t :align lrrr :placement [H]
+|                | Fallecen | Sobreviven | Total |
+|----------------+----------+------------+-------|
+| CardioProtectX |       50 |        450 |   500 |
+|----------------+----------+------------+-------|
+| Placebo        |      100 |        400 |   500 |
+
+\footnotesize
+Los fallecimientos se distribuyeron de manera *uniforme a lo largo del año*. Para
+calcular las personas-tiempo (PT): quien sobrevive aporta 1 año y quien fallece,
+medio año de promedio.
+
+#+begin_notes
+- *2 minutos. Para qué sirve:* presentar el caso y el ensayo perfecto, que será la vara de medir de los siguientes.
+- *Qué decir:* «Un fármaco nuevo contra un placebo en una enfermedad grave. 500 pacientes en cada rama. Al año han muerto 50 de los tratados y 100 de los que tomaban placebo. No se ha perdido a nadie y todos han tomado lo que les tocó. Esto casi nunca pasa».
+- *Es un caso inventado,* el mismo que usan los demás grupos de prácticas. Dilo, para que nadie busque CardioProtectX.
+- *Por qué el riesgo se calcula directamente:* todos se siguen el mismo año completo. Basta dividir los muertos entre los que empezaron.
+- *La frase del pie es necesaria para las tasas:* si las muertes se reparten por igual a lo largo del año, quien muere ha vivido, de promedio, medio año. Unos mueren en enero y otros en diciembre; la media es a mitad de año.
+- *Pregunta para la clase:* a simple vista, ¿funciona el fármaco? ¿Cómo lo resumiríais en un solo número? (Saldrán «la mitad», «50 menos», «10 % menos»: son el RR, el recuento y la RRA. Aprovecha para decir que todos llevan razón, pero hablan de cosas distintas.)
+#+end_notes
+
+** El ensayo ideal en un esquema
+#+ATTR_LATEX: :width \textwidth
+[[./g/fig_flujo_ideal.pdf]]
+
+#+begin_notes
+- *2 minutos. Para qué sirve:* aprender a leer el esquema con el caso más sencillo. Los siguientes son iguales, con más caminos.
+- *Cómo leerlo:* de izquierda a derecha. Se *sortean* 1000 participantes: 500 a la rama control ($G_0$, gris) y 500 a la de tratamiento ($G_1$, azul). Se *siguen* un año, y los 500 llegan al final. En la *evaluación* se separan los que tienen el evento, es decir, los que han muerto ($n_i^{+}$, círculo relleno), y los que no ($n_i^{-}$, círculo vacío).
+- *Qué subrayar:* los 500 que empiezan son los mismos 500 que se evalúan. El denominador no cambia, y por eso basta con dividir.
+- *Ojo con el signo $+$:* quiere decir «tiene el evento», no «va bien». Aquí el evento es morir.
+- *Pregunta para la clase:* ¿qué podría estropear este dibujo en un ensayo de verdad? (Que alguien deje el tratamiento, que lo consiga por su cuenta, que se mude y no vuelva a consulta... Apunta las respuestas en la pizarra: son los nodos de D30.)
+- No des los riesgos todavía: los calculan ellos en el ejercicio 1.1.
+#+end_notes
+
+** Ejercicio 1.1. Métricas del ensayo
+#+BEGIN_tcolorbox
+1. Calcula en cada rama, para el primer año, el *riesgo* (incidencia acumulada,
+   IA) y la *tasa* (densidad de incidencia promedio, DI).
+2. Calcula el RR, la razón de tasas ($RR_\lambda$) y la OR, y ordénalas de más
+   cercana a más alejada de 1. ¿Por qué son distintas? Calcula también la RRR.
+3. Calcula la RRA y el NNT. ¿Qué relación hay entre ellas? ¿Cómo se las
+   explicarías a una persona sin formación en epidemiología?
+#+END_tcolorbox
+
+#+begin_notes
+- *15 minutos en total:* 10 de trabajo en parejas con la plantilla (D29) y 5 de corrección. Lee las tres preguntas, pasa a D29 y déjala proyectada.
+- *Objetivo:* calcular una vez todas las medidas, sin complicaciones, para poder centrarse después en qué análisis elegir.
+- *Pregunta 1.* Riesgos: $50/500 = 10\%$ y $100/500 = 20\%$. Personas-año: tratados, 450 enteros y 50 medios, $450 + 25 = 475$; control, $400 + 50 = 450$. Tasas: $50/475 = 0{,}105$ y $100/450 = 0{,}222$, es decir, 10,5 y 22,2 muertes por 100 personas-año.
+- *Pregunta 2.* $RR = 10/20 = 0{,}50$. $RR_\lambda = 10{,}5/22{,}2 = 0{,}47$. Odds: $50/450 = 0{,}111$ y $100/400 = 0{,}25$; $OR = 0{,}111/0{,}25 = 0{,}44$. De más cerca a más lejos de 1: RR, $RR_\lambda$, OR. $RRR = 1 - 0{,}50 = 50\%$.
+- *¿Por qué son distintas?* Los muertos (numerador) son los mismos; cambia entre qué se dividen: todos los que empiezan, el tiempo vivido o solo los supervivientes.
+- *Pregunta 3.* $RRA = 20 - 10 = 10$ puntos; $NNT = 1/0{,}10 = 10$: uno es el inverso del otro. Para un familiar: «de cada 100 personas como usted, en un año morirían 20 sin el fármaco y 10 con él».
+- *Si se atascan:* suele ser en las personas-año. Pregunta: «¿cuánto tiempo ha vivido, de media, uno que muere durante el año?».
+- *Errores frecuentes:* dar el NNT sin decir «en un año»; decir que «1 de cada 10 tratados se cura»; meter la RRR en la ordenación (su valor sin efecto es 0, no 1).
+#+end_notes
+
+** Ejercicio 1.1. Plantilla para rellenar
+#+begin_export latex
+\small
+\textbf{\alert{Frecuencias en el primer año}}\par\vspace{1.5mm}
+{\footnotesize\setlength{\tabcolsep}{3.4pt}\plantillaideal}\par\vspace{6mm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+\textbf{\alert{Razones}}\par\vspace{1.5mm}
+{\footnotesize\setlength{\tabcolsep}{3.4pt}\plantillamedidas{$RR$}{$RR_\lambda$}{$OR$}}
+\end{column}
+\begin{column}{.48\textwidth}
+\textbf{\alert{Diferencias}}\par\vspace{1.5mm}
+{\footnotesize\setlength{\tabcolsep}{3.4pt}\plantillamedidas{$RRR$}{$RRA$}{$NNT$}}
+\end{column}
+\end{columns}
+#+end_export
+
+#+begin_notes
+- *Déjala proyectada mientras trabajan.* Es igual que la de la ficha, donde escriben en papel. Pasea por las mesas: el primer error suele estar en las personas-año.
+- *Cómo está hecha:* arriba, una fila por rama con las frecuencias; abajo, las medidas que comparan las dos ramas. Las casillas blancas traen el dato; las azules se rellenan.
+- *Orden aconsejado:* personas-año, riesgos, tasas y odds ($V_i = n_i^{+}/n_i^{-}$); después, razones y diferencias. En «Cálculo» deben escribir la división, no solo el resultado: así se ve dónde está el error.
+- *Solución de $G_1$:* 475 personas-año; $R_1 = 10\%$; $\lambda_1 = 10{,}5$ por 100; $V_1 = 0{,}11$.
+- *Solución de $G_0$:* 450 personas-año; $R_0 = 20\%$; $\lambda_0 = 22{,}2$ por 100; $V_0 = 0{,}25$.
+- *Razones:* $RR = 0{,}50$; $RR_\lambda = 0{,}47$; $OR = 0{,}44$. *Diferencias:* $RRR = 50\%$; $RRA = 10$ puntos; $NNT = 10$.
+- *Para la corrección:* saca a una pareja a la pizarra con la primera fila y a otra con la segunda. Haz las medidas de efecto entre todos.
+- *Idea de cierre:* sin efecto, las razones valen 1 y las diferencias, 0. El NNT sería infinito: por mucha gente que se trate, no se evita ninguna muerte.
+- *Guardad el 0,50:* es la verdad de este fármaco. En los tres ejercicios siguientes se trata de ver qué análisis la recupera.
+#+end_notes
+
+** Ensayo real: cambios de rama y pérdidas
+#+begin_export latex
+\makebox[\textwidth][c]{\includegraphics[width=.94\textwidth]{./g/fig_flujo_real.pdf}}\par
+\vspace{.5mm}{\scriptsize
+$n_{i,j}$: pacientes de la rama asignada $G_i$ que recibieron $T=j$. El color del nodo indica el
+tratamiento \emph{recibido}; el de la flecha que le llega, la rama asignada.\par}
+#+end_export
+
+#+begin_notes
+- *3 minutos. Para qué sirve:* enseñar los tres caminos que puede seguir un paciente cuando la realidad no es perfecta. *Es la figura más importante del ejemplo 1.*
+- *Cómo leerla:* de cada rama salen tres flechas. Unos *siguen* con lo asignado ($n_{0,0}$ y $n_{1,1}$); otros *cambian* de tratamiento ($n_{0,1}$ y $n_{1,0}$); y a otros se les *pierde* la pista ($C_0$ y $C_1$, en naranja). El primer número es lo que dijo el sorteo; el segundo, lo que tomó.
+- *El color del círculo* es el tratamiento que recibe de verdad: azul, el fármaco; gris, ninguno. Si el círculo tiene un color distinto de la flecha que le llega, ese paciente ha cambiado.
+- *Cruce* ($n_{0,1}$): un control al que su médico le receta el fármaco por fuera. *Discontinuación* ($n_{1,0}$): un tratado que lo deja por las náuseas. *Pérdida:* alguien que se muda y no vuelve.
+- *La distinción que hay que dejar clara:* en el cruce y la discontinuación sabemos cómo acaba el paciente (hay círculos $+$ y $-$). En las pérdidas, no: por eso terminan en «?». Lo primero es *falta de adherencia*; lo segundo, *censura*.
+- *Pregunta para la clase:* un paciente deja las pastillas, pero viene a todas las revisiones. ¿Qué es? (Discontinuación, no pérdida.) ¿Y uno que las toma, pero no vuelve? (Pérdida.)
+- *Paso a la siguiente:* «Antes teníamos dos grupos que comparar. Ahora hay seis. ¿A quién comparamos con quién?».
+#+end_notes
+
+** Formas de analizar un ensayo real
+\scriptsize
+#+ATTR_LATEX: :booktabs t :align >{\raggedright\arraybackslash\leavevmode}p{1.75cm}>{\raggedright\arraybackslash\leavevmode}p{3.0cm}>{\raggedright\arraybackslash\leavevmode}p{2.0cm}>{\raggedright\arraybackslash\leavevmode}p{2.9cm} :placement [H]
+| Análisis                      | Compara                                                        | Las pérdidas          | Responde a                                                         |
+|-------------------------------+----------------------------------------------------------------+-----------------------+--------------------------------------------------------------------|
+| Ingenuo                       | muertes entre todos los sorteados: $G_1$ frente a $G_0$        | cuentan como vivas    | Nada claro: subestima los riesgos                                  |
+|-------------------------------+----------------------------------------------------------------+-----------------------+--------------------------------------------------------------------|
+| Por intención de tratar (ITT) | $n_{1,1}+n_{1,0}+C_1$ frente a $n_{0,0}+n_{0,1}+C_0$           | aportan su tiempo     | ¿Qué pasa si se *indica* el tratamiento? (efectividad)             |
+|-------------------------------+----------------------------------------------------------------+-----------------------+--------------------------------------------------------------------|
+| Por protocolo (PP)            | $n_{1,1}+C_1$ frente a $n_{0,0}+C_0$                           | aportan su tiempo     | ¿Qué pasa si se *cumple*? (eficacia), con riesgo de sesgo          |
+|-------------------------------+----------------------------------------------------------------+-----------------------+--------------------------------------------------------------------|
+| Según el tratamiento recibido | $n_{1,1}+n_{0,1}+C_1$ frente a $n_{0,0}+n_{1,0}+C_0$           | aportan su tiempo     | Lo mismo que el PP, pero rompe el sorteo                           |
+
+#+BEGIN_tcolorbox
+\footnotesize
+*Con pérdidas:* tasa $\lambda = \text{muertes}/PT$ y, a partir de ella, riesgo a 1
+año $R = 1 - e^{-\lambda}$. Vale si las pérdidas *no dependen del pronóstico*.
+#+END_tcolorbox
+
+#+begin_notes
+- *4 minutos. Para qué sirve:* definir los análisis que van a calcular. Conviene volver aquí durante los ejercicios.
+- *Cómo leer la tabla:* todos parten de los mismos pacientes. Lo que cambia es dónde se cuenta a quien no hizo lo previsto.
+- *Ingenuo:* muertes entre sorteados. Cuenta como vivo a quien se perdió. Es lo que haríamos sin pensar.
+- *Intención de tratar (ITT):* cada uno, en la rama que le tocó, haya hecho lo que haya hecho. Mide qué pasa si un médico *receta* el fármaco, contando con que algunos no lo tomarán (*efectividad*).
+- *Por protocolo (PP):* solo quienes cumplieron. Quiere medir qué pasa si se *toma* (*eficacia*), pero los que cumplen pueden ser distintos.
+- *Según el tratamiento recibido:* cada uno, donde acabó. Tiene el mismo problema y además deshace el sorteo. No lo vamos a calcular en clase.
+- *Símil:* si un colegio quiere saber si sirve su programa de refuerzo, ¿cuenta a todos los apuntados o solo a los que no faltaron ningún día? Los que no faltan ya eran mejores alumnos.
+- *El recuadro:* con pérdidas se calcula primero la tasa y después el riesgo. Funciona si quienes se pierden tienen el mismo pronóstico que los demás.
+- *Por qué $C_i$ entra también en el PP:* suponemos que, hasta que se les perdió, tomaban lo asignado.
+- *Pregunta para la clase:* ¿cuál elegiríais como principal? (Que voten y no des la respuesta: se votará otra vez tras el ejercicio 1.4.)
+#+end_notes
+
+** Flujos balanceados
+#+begin_export latex
+\makebox[\textwidth][c]{\includegraphics[width=.95\textwidth]{./g/fig_flujo_balanceado.pdf}}\par
+\vspace{.5mm}{\scriptsize
+La falta de adherencia y las pérdidas son iguales en las dos ramas. La anchura de las
+bandas es proporcional al número de pacientes.\par}
+#+end_export
+
+#+begin_notes
+- *2 minutos. Para qué sirve:* presentar el primer ensayo con problemas, en su versión más suave: lo mismo en las dos ramas.
+- *Cómo leerlo:* es el esquema de D30, ahora con números. La anchura de cada banda es proporcional a los pacientes. De los 500 de cada rama, 440 siguen con lo asignado, 20 cambian y 40 se pierden.
+- *«Balanceado»* quiere decir que la mitad de arriba y la de abajo son iguales, como en un espejo.
+- *Las muertes, a la derecha:* cada paciente tiene el riesgo de lo que *recibe*. De los 20 controles que tomaron el fármaco mueren 2 (10 %); de los 20 tratados que lo dejaron, 4 (20 %).
+- *Las pérdidas* acaban en «?»: hubo 40 en cada rama y no sabemos cuántos murieron después.
+- *Pregunta, antes de calcular:* ¿el RR saldrá mayor, menor o igual que 0,50? (Algo mayor, más cerca de 1: en cada rama hay unos pocos con el tratamiento de la otra, y las dos se parecen más.)
+- *Organización:* media clase hará este caso (1.2) y la otra media, el siguiente (1.3). Presenta los dos (D32-D33 y D36-D37) y reparte después el trabajo.
+#+end_notes
+
+** Flujos balanceados: los datos
+#+begin_export latex
+\begin{center}\footnotesize
+\begin{tabular}{llrrrr}
+\toprule
+Rama & Itinerario & Personas & Mueren & Sobreviven & PT (años)\\
+\midrule
+$G_1$ & $n_{1,1}$: siguen tratados & 440 & 46 & 394 & 417\\ \fina
+ & $n_{1,0}$: discontinuación & 20 & 4 & 16 & 18\\ \fina
+ & $C_1$: pérdidas & 40 & ? & ? & 20\\
+\gruesa
+$G_0$ & $n_{0,0}$: siguen en control & 440 & 92 & 348 & 394\\ \fina
+ & $n_{0,1}$: cruce & 20 & 2 & 18 & 19\\ \fina
+ & $C_0$: pérdidas & 40 & ? & ? & 20\\
+\bottomrule
+\end{tabular}
+\end{center}
+#+end_export
+
+\footnotesize
+- El riesgo de cada paciente es el del tratamiento que *recibe*, no el de la rama
+  que le tocó.
+- Las pérdidas se reparten por igual a lo largo del año y no dependen del
+  pronóstico: aportan medio año de promedio.
+
+#+begin_notes
+- *1 minuto. Para qué sirve:* son los datos del esquema en forma de tabla, con las personas-tiempo ya calculadas. Es la tabla que usarán en el ejercicio; también está en la ficha.
+- *Cómo usarla:* para la *ITT* se suman las tres filas de cada rama. Para el *por protocolo*, solo la primera y la tercera.
+- *De dónde salen las PT:* quien sobrevive aporta 1 año; quien muere o se pierde, medio. En $n_{1,1}$: $394 + 46/2 = 417$. En las pérdidas: $40/2 = 20$.
+- *Los «?»* no son un descuido: de quienes se perdieron sabemos el tiempo que estuvieron, pero no si murieron.
+- *Si alguien pregunta por qué mueren 46 y no 44, que es el 10 % de 440:* algunos de los que se iban a perder murieron antes de perderse, y esas muertes sí se vieron. Cálculo: $0{,}10 \times (440 + 40 - 40/2) = 46$. Es una buena razón para no dividir sin más 46 entre 440 (daría un 10,5 %).
+- *Los datos están simulados* con dos condiciones, que conviene leer en voz alta porque son la clave del final: el riesgo es el del tratamiento recibido, y perderse no depende de lo grave que se esté.
+#+end_notes
+
+** Ejercicio 1.2. Analizar los flujos balanceados
+#+BEGIN_tcolorbox
+\small
+1. *Ingenuo.* Divide las muertes entre los 500 sorteados de cada rama. ¿Qué
+   estás suponiendo de las pérdidas?
+2. *Intención de tratar.* Suma las muertes y las PT de *toda* la rama. Calcula la
+   tasa, el riesgo a 1 año, RR, RRA y NNT.
+3. *Por protocolo.* Repítelo solo con quienes siguieron con lo asignado y con las
+   pérdidas ($n_{i,i}$ y $C_i$).
+4. Compara los tres RR con el del ensayo ideal. ¿Cuál se parece más? ¿Por qué la
+   ITT da un efecto algo menor?
+#+END_tcolorbox
+
+\footnotesize
+Recuerda: $\lambda = \text{muertes}/PT$ y $R = 1 - e^{-\lambda}$ (a 1 año).
+
+#+begin_notes
+- *9 minutos, media clase* (la otra media, el 1.3), y 4 para comparar los dos. Plantilla en D35.
+- *Objetivo:* calcular un ensayo de tres maneras y ver que, si los problemas son iguales en las dos ramas, casi no cambia nada.
+- *1. Ingenuo.* $50/500 = 10{,}0\%$ y $94/500 = 18{,}8\%$. $RR = 0{,}53$; RRA, 8,8 puntos; $NNT = 1/0{,}088 = 11{,}4$, que se redondea a 12. Supone que nadie muere después de perderse: los dos riesgos se quedan cortos.
+- *2. ITT, paso a paso.* Tratados: muertes, $46 + 4 = 50$; PT, $417 + 18 + 20 = 455$; tasa, $50/455 = 0{,}110$; riesgo, $1 - e^{-0{,}110} = 10{,}4\%$. Control: $92 + 2 = 94$; $394 + 19 + 20 = 433$; $0{,}217$; $19{,}5\%$. $RR = 0{,}53$; RRA, 9,1; $NNT = 11$.
+- *3. Por protocolo.* Tratados: 46 muertes y $417 + 20 = 437$ PT; tasa, 0,105; riesgo, 10,0 %. Control: 92 y $394 + 20 = 414$; 0,222; 19,9 %. $RR = 0{,}50$; RRA, 9,9; $NNT = 10$.
+- *4. Comparación.* El PP da la verdad (0,50) y la ITT, un poco menos de efecto (0,53). No es un error: la ITT mide lo que pasa al *recetar* el fármaco, y algunos no lo toman. Se dice que el efecto se *diluye*.
+- *Si se atascan:* «¿Un tratado que lo dejó, en qué rama se cuenta?». En la ITT, en la de tratamiento, siempre.
+- *Errores frecuentes:* olvidar las PT de los perdidos (no suman muertes, pero sí tiempo) y calcular el RR dividiendo las tasas.
+#+end_notes
+
+** Ejercicio 1.2. Plantilla para rellenar
+#+begin_export latex
+\footnotesize
+\textbf{\alert{Rellena las casillas con los datos de las dos ramas}}\par\vspace{2mm}
+\makebox[\textwidth][c]{\scriptsize\setlength{\tabcolsep}{3.2pt}\plantillaensayo{50}{94}}\par\vspace{3mm}
+Con pérdidas: $\lambda = \text{muertes}/PT$ \quad y \quad $R = 1 - e^{-\lambda}$ (riesgo a 1 año).
+#+end_export
+
+#+begin_notes
+- *Déjala proyectada* para quienes hacen el 1.2; el otro grupo tiene la suya en la ficha.
+- *Cómo está hecha:* tres bloques, uno por análisis, con una fila por rama. La columna «Pers. o PT» es el denominador: personas en el ingenuo, personas-tiempo en los otros dos. En el ingenuo no hay tasa, por eso lleva un guion.
+- *Orden de trabajo en cada fila:* sumar muertes, sumar PT, dividir (tasa), pasar a riesgo con la fórmula del pie. Después, RR, RRA y NNT con los *riesgos*, no con las tasas.
+- *Solución* (mueren, denominador, tasa, riesgo). *Ingenuo:* 50, 500, --, 10,0 % y 94, 500, --, 18,8 %; RR 0,53, RRA 8,8 y NNT 12. *ITT:* 50, 455, 0,110, 10,4 % y 94, 433, 0,217, 19,5 %; 0,53, 9,1 y 11. *PP:* 46, 437, 0,105, 10,0 % y 92, 414, 0,222, 19,9 %; 0,50, 9,9 y 10.
+- *Diferencias de redondeo:* acepta un decimal arriba o abajo. El NNT por protocolo sale 10,1 si no se redondean los riesgos: vale 10 u 11.
+- *Si una calculadora no tiene $e^x$:* se puede escribir en el buscador del móvil ~1-e^(-0.11)~. Con tasas pequeñas, el riesgo casi coincide con la tasa, pero con 0,22 ya no (20 % y no 22 %).
+#+end_notes
+
+** Flujos desbalanceados
+#+begin_export latex
+\makebox[\textwidth][c]{\includegraphics[width=.95\textwidth]{./g/fig_flujo_desbalanceado.pdf}}\par
+\vspace{.5mm}{\scriptsize
+En la rama tratada solo el 60 \% sigue con lo asignado hasta el final, frente al 94 \% del
+control: 100 pacientes lo dejan y otros 100 se pierden.\par}
+#+end_export
+
+#+begin_notes
+- *2 minutos. Para qué sirve:* mostrar lo que suele pasar de verdad con un fármaco que sienta mal: los problemas se concentran en la rama tratada.
+- *Cómo leerlo:* compáralo con D32. Arriba, en el grupo control, casi nada cambia: 470 de 500 siguen. Abajo, solo siguen 300; 100 dejan el fármaco y otros 100 se pierden.
+- *Qué subrayar:* el sorteo se hizo igual de bien que antes. Los grupos eran iguales el primer día. El problema aparece *después*.
+- *Es realista:* en el ensayo del ejemplo 2, el 30 % de los pacientes dejó la quimioterapia antes de tiempo.
+- *Pregunta, antes de calcular:* si contamos como vivos a los que se han perdido, ¿a qué rama le hacemos un favor? (A la tratada, que tiene 100 pérdidas frente a 20. Es la pregunta 2 del ejercicio.)
+#+end_notes
+
+** Flujos desbalanceados: los datos
+#+begin_export latex
+\begin{center}\footnotesize
+\begin{tabular}{llrrrr}
+\toprule
+Rama & Itinerario & Personas & Mueren & Sobreviven & PT (años)\\
+\midrule
+$G_1$ & $n_{1,1}$: siguen tratados & 300 & 35 & 265 & 282,5\\ \fina
+ & $n_{1,0}$: discontinuación & 100 & 20 & 80 & 90\\ \fina
+ & $C_1$: pérdidas & 100 & ? & ? & 50\\
+\gruesa
+$G_0$ & $n_{0,0}$: siguen en control & 470 & 96 & 374 & 422\\ \fina
+ & $n_{0,1}$: cruce & 10 & 1 & 9 & 9,5\\ \fina
+ & $C_0$: pérdidas & 20 & ? & ? & 10\\
+\bottomrule
+\end{tabular}
+\end{center}
+#+end_export
+
+\footnotesize
+Los mismos supuestos que antes: el riesgo es el del tratamiento *recibido*, y ni las
+pérdidas ni los cambios dependen del pronóstico.
+
+#+begin_notes
+- *1 minuto. Para qué sirve:* los datos del ejercicio 1.3; también están en la ficha.
+- *Qué ha cambiado respecto al 1.2:* solo cuántos cambian o se pierden. El fármaco es el mismo y funciona igual en quien lo toma.
+- *Compruébalo con la clase:* de los 100 que lo dejan mueren 20 (20 %, como los controles); de los 10 controles que lo toman, 1 (10 %, como los tratados).
+- *Personas-tiempo:* los 100 perdidos de la rama tratada solo aportan 50 años. Si se los hubiera seguido hasta el final, habrían aportado casi el doble.
+- *Lee en voz alta la frase del pie:* «ni las pérdidas ni los cambios dependen del pronóstico». Es decir, quien deja el fármaco no está ni mejor ni peor que los demás. Es un supuesto cómodo y poco creíble: el ejercicio 1.4 lo quita.
+- *Ahora reparte el trabajo:* media clase, el 1.2 (D34); la otra media, el 1.3 (D38). Unos 9 minutos.
+#+end_notes
+
+** Ejercicio 1.3. Analizar los flujos desbalanceados
+#+BEGIN_tcolorbox
+\small
+1. Rellena la misma plantilla: ingenuo, intención de tratar y por protocolo.
+2. ¿Por qué el análisis ingenuo da ahora un efecto *mayor* que la intención de
+   tratar? ¿A qué rama favorecen las pérdidas?
+3. ¿Por qué la ITT se aleja más del ensayo ideal que con los flujos balanceados?
+   ¿Es un sesgo o responde a otra pregunta?
+4. El análisis por protocolo coincide con el ensayo ideal. ¿De qué supuesto
+   depende? ¿Te parece razonable en un ensayo real?
+#+END_tcolorbox
+
+#+begin_notes
+- *9 minutos, media clase,* a la vez que el 1.2. Después, 4 minutos para comparar los dos en la pizarra.
+- *1. Ingenuo:* $55/500 = 11{,}0\%$ y $97/500 = 19{,}4\%$; $RR = 0{,}57$; RRA, 8,4; $NNT = 12$.
+- *ITT.* Tratados: $35 + 20 = 55$ muertes; $282{,}5 + 90 + 50 = 422{,}5$ PT; tasa, 0,130; riesgo, 12,2 %. Control: $96 + 1 = 97$; $422 + 9{,}5 + 10 = 441{,}5$; 0,220; 19,7 %. $RR = 0{,}62$; RRA, 7,5; $NNT = 14$.
+- *Por protocolo.* Tratados: 35 y $282{,}5 + 50 = 332{,}5$; 0,105; 10,0 %. Control: 96 y $422 + 10 = 432$; 0,222; 19,9 %. $RR = 0{,}50$; RRA, 9,9; $NNT = 10$.
+- *2.* El ingenuo cuenta como vivos a 100 tratados y solo a 20 controles. Rebaja más el riesgo de la rama tratada, y el fármaco parece mejor de lo que indica la ITT (0,57 frente a 0,62).
+- *3.* Porque ahora hay 100 personas sin tratar dentro de la rama tratada. No es un sesgo: responde a otra pregunta. «Si lo receto, y uno de cada cinco lo deja, ¿cuánto gano?».
+- *4.* De que quien lo deja o se pierde tenga el mismo pronóstico que el resto. En la vida real suele dejarlo quien peor está. Con esa duda se pasa al ejercicio 1.4.
+- *Para comparar los dos casos en la pizarra:* escribe los RR en el orden ingenuo, ITT y PP. *1.2:* 0,53, 0,53 y 0,50. *1.3:* 0,57, 0,62 y 0,50.
+- *Conclusión provisional (y engañosa):* «el por protocolo siempre acierta». Déjala en el aire a propósito.
+#+end_notes
+
+** Ejercicio 1.3. Plantilla para rellenar
+#+begin_export latex
+\footnotesize
+\textbf{\alert{Rellena las casillas con los datos de las dos ramas}}\par\vspace{2mm}
+\makebox[\textwidth][c]{\scriptsize\setlength{\tabcolsep}{3.2pt}\plantillaensayo{55}{97}}\par\vspace{3mm}
+Con pérdidas: $\lambda = \text{muertes}/PT$ \quad y \quad $R = 1 - e^{-\lambda}$ (riesgo a 1 año).
+#+end_export
+
+#+begin_notes
+- *Es la misma que la del 1.2,* para poder comparar casilla a casilla. Proyéctala en la corrección.
+- *Solución* (mueren, denominador, tasa, riesgo). *Ingenuo:* 55, 500, --, 11,0 % y 97, 500, --, 19,4 %; RR 0,57, RRA 8,4 y NNT 12. *ITT:* 55, 422,5, 0,130, 12,2 % y 97, 441,5, 0,220, 19,7 %; 0,62, 7,5 y 14. *PP:* 35, 332,5, 0,105, 10,0 % y 96, 432, 0,222, 19,9 %; 0,50, 9,9 y 10.
+- *Dónde mirar:* la columna de personas-tiempo. En la ITT las dos ramas ya no se parecen (422,5 y 441,5), y en el PP, menos aún (332,5 y 432). El tiempo observado también se ha desequilibrado.
+- *Error frecuente:* sacar de la ITT a los 100 que dejaron el fármaco, «porque no lo tomaron». Siguen siendo de la rama tratada: ahí los puso el sorteo.
+- *Otro error:* ponerlos en el grupo control. Eso es el análisis según el tratamiento recibido.
+- *Para la corrección:* un portavoz de cada mitad dicta sus tres RR y explica en una frase por qué cambian.
+#+end_notes
+
+** ¿Y si cambian sobre todo los más graves?
+#+begin_export latex
+\makebox[\textwidth][c]{\includegraphics[width=.96\textwidth]{./g/fig_flujo_graves.pdf}}\par
+\vspace{.5mm}{\scriptsize
+Los mismos cambios que en el 1.3, sin pérdidas. \textbf{Tono oscuro: graves.} Sin tratar muere el 60 \% de los
+graves y el 10 \% del resto; el fármaco reduce los dos riesgos a la mitad.\par}
+#+end_export
+
+#+begin_notes
+- *3 minutos. Para qué sirve:* quitar el supuesto cómodo. Ahora dejan el fármaco, sobre todo, *los más graves*. Es el momento culminante del ejemplo 1.
+- *Qué decir:* «Cambian los mismos que antes: 100 tratados lo dejan y 10 controles lo toman. Lo único distinto es *quiénes* son».
+- *Cómo leerlo:* cada banda va partida en dos tonos; el oscuro son los graves. El sorteo repartió 100 graves en cada rama. Sigue la parte oscura de abajo: 60 de los 100 graves se van por la discontinuación y solo 40 siguen tratados.
+- *Por qué es verosímil:* un enfermo grave tolera peor un fármaco que da náuseas; y a un control que empeora es más fácil que su médico intente darle el fármaco.
+- *De dónde salen las muertes:* sin tratar muere el 60 % de los graves y el 10 % del resto; con el fármaco, el 30 % y el 5 %. Entre los que lo dejan: $60 \times 0{,}6 + 40 \times 0{,}1 = 40$. Entre los que siguen: $40 \times 0{,}3 + 360 \times 0{,}05 = 30$.
+- *No hay pérdidas,* a propósito: así los riesgos se calculan dividiendo y no hacen falta tasas.
+- *Pregunta para la clase:* los que siguen tratados y los que siguen en control, ¿son todavía comparables? (No: en los primeros casi no quedan graves.)
+#+end_notes
+
+** Ejercicio 1.4. Adherencia y pronóstico
+#+BEGIN_tcolorbox
+\small
+1. Rellena la primera tabla: porcentaje de graves y riesgo de cada grupo. ¿Quiénes
+   cambian de rama?
+2. Calcula RR, RRA y NNT por intención de tratar y por protocolo. El RR real es
+   0,50: ¿hacia dónde se equivoca cada uno?
+3. ¿Son comparables los dos grupos del análisis por protocolo? ¿Qué ha pasado con
+   lo que consiguió el sorteo?
+4. En el 1.3 el análisis por protocolo acertaba. ¿Qué ha cambiado? En un ensayo real,
+   ¿sabrías en cuál de los dos casos estás?
+#+END_tcolorbox
+
+#+begin_notes
+- *12 minutos:* 7 de trabajo con la plantilla (D42) y 5 de discusión. Es el ejercicio que más discusión da: reserva el tiempo.
+- *Objetivo:* comprobar que el análisis por protocolo, que hasta ahora acertaba, puede engañar, y entender por qué la ITT es el análisis principal.
+- *1.* Cambian sobre todo los graves. Son el 60 % de los que dejan el fármaco y el 100 % de los que cruzan, cuando en cada rama eran el 20 %. (Tabla completa en D42.)
+- *2. ITT:* $(30 + 40)/500 = 14{,}0\%$ y $(94 + 3)/500 = 19{,}4\%$. $RR = 0{,}72$; RRA, 5,4; $NNT = 19$: se queda *corta*. *PP:* $30/400 = 7{,}5\%$ y $94/490 = 19{,}2\%$. $RR = 0{,}39$; RRA, 11,7; $NNT = 9$: *exagera*. La verdad es 0,50.
+- *3.* No. Entre los que siguen tratados hay un 10 % de graves; entre los que siguen en control, un 18 %. El sorteo los había dejado en el 20 % en las dos ramas, y al quitar a quienes cambian se ha deshecho esa igualdad.
+- *4.* Que ahora cambiar de rama depende de lo grave que se esté. En un ensayo real no se sabe en cuál de los dos casos estamos, salvo que se haya anotado la gravedad al empezar.
+- *Conclusión para dictar:* «El por protocolo acierta solo si quien deja el tratamiento es igual que los demás, y eso no se sabe. La intención de tratar respeta el sorteo y, si se equivoca, suele quedarse corta. Por eso es el análisis principal».
+- *Repite la votación de D31.* Debería haber cambiado.
+- *Error frecuente:* preferir el PP porque «es más puro» o porque «da más efecto».
+#+end_notes
+
+** Ejercicio 1.4. Plantilla para rellenar
+#+begin_export latex
+\footnotesize\renewcommand{\altohueco}{7.5pt}\renewcommand{\bajahueco}{-2.9mm}
+\textbf{\alert{Los cuatro grupos}}\par\vspace{.5mm}
+\makebox[\textwidth][c]{\scriptsize\setlength{\tabcolsep}{4pt}\plantillagrupos}\par\vspace{1mm}
+\textbf{\alert{Los dos análisis}} {\scriptsize (sin pérdidas: $R_i = \text{muertes}/\text{personas}$)}\par\vspace{.5mm}
+\makebox[\textwidth][c]{\scriptsize\setlength{\tabcolsep}{4pt}\plantillagraves}\par
+#+end_export
+
+#+begin_notes
+- *Déjala proyectada mientras trabajan.* Está también en la ficha. La primera tabla responde a la pregunta 1; la segunda, a la 2.
+- *Primera tabla* (% de graves y riesgo): siguen tratados, $40/400 = 10\%$ y $30/400 = 7{,}5\%$; discontinuación, $60/100 = 60\%$ y $40/100 = 40\%$; siguen en control, $90/490 = 18\%$ y $94/490 = 19{,}2\%$; cruce, $10/10 = 100\%$ y $3/10 = 30\%$.
+- *Segunda tabla.* *ITT:* 70 de 500 (14,0 %) y 97 de 500 (19,4 %); RR 0,72, RRA 5,4 y NNT 19. *PP:* 30 de 400 (7,5 %) y 94 de 490 (19,2 %); 0,39, 11,7 y 9.
+- *Dónde mirar:* quienes dejan el fármaco mueren el doble que los que siguen en control (40 % frente a 19 %). Un lector poco atento diría que «dejarlo mata». No: es que entre ellos hay muchos más graves.
+- *¿Y el análisis ingenuo?* Sin pérdidas, coincide con la ITT.
+- *Para grupos rápidos.* Según el tratamiento recibido: $33/410 = 8{,}0\%$ frente a $134/590 = 22{,}7\%$, $RR = 0{,}35$, aún peor. Y si se compara a graves con graves y a no graves con no graves, el RR vuelve a ser 0,50 (D67, en el anexo).
+- *Paso al ejemplo 2:* «Ya sabemos qué hacer con quien no cumple. ¿Y si el problema es que a cada paciente se le ha seguido un tiempo distinto?».
+#+end_notes
+
+* Ejemplo 2. Supervivencia en el cáncer de colon tras resección quirúrgica (caso real)
+** El artículo
+#+ATTR_LATEX: :width .95\textwidth
+[[./g/Levo_title.png]]
+
+#+begin_notes
+- *1 minuto. Para qué sirve:* mostrar que lo que sigue es un ensayo de verdad, publicado y con consecuencias.
+- *Qué decir:* «Se publicó en 1990 en una de las revistas más leídas del mundo y cambió el tratamiento del cáncer de colon. A partir de él, muchos pacientes operados empezaron a recibir quimioterapia».
+- *Qué se ve:* la primera página, con el resumen en inglés. Pide que busquen en 30 segundos quiénes participaron, qué se comparó y cuál fue el resultado. No hace falta leerlo entero.
+- *El dato que hay que localizar:* «the overall death rate was reduced by 33 percent». Anúncialo: «guardad ese 33 %, porque lo vais a calcular vosotros» (ejercicio 2.2).
+- *En qué se diferencia de Córdoba:* allí todos se seguían un año y el problema era si tomaban el fármaco. Aquí el problema es que cada paciente lleva un tiempo distinto en el estudio.
+- *Datos del artículo:* Moertel y colaboradores, /New England Journal of Medicine/ 1990;322:352-8.
+#+end_notes
+
+** El problema en 1990
+- El cáncer de colon era frecuente y con mortalidad alta.
+- Tras operar con intención curativa, muchos tumores *recidivaban* por
+  enfermedad microscópica residual.
+- Los ensayos previos de quimioterapia e inmunoterapia no eran concluyentes: el
+  tratamiento habitual era *solo la cirugía*.
+- Un estudio de 1989 sugirió un beneficio del *levamisol* (un antihelmíntico),
+  solo o con *fluorouracilo* (5-FU).
+
+#+begin_notes
+- *1 minuto. Para qué sirve:* entender por qué era ético y necesario hacer el ensayo.
+- *Qué decir:* «Se operaba a los pacientes, el cirujano quitaba todo lo que veía y, aun así, a muchos les volvía el cáncer. Quedaban células que nadie podía ver. ¿Servía de algo dar un tratamiento por si acaso?».
+- *Vocabulario:* *recidiva* es que el tumor reaparezca. *Tratamiento adyuvante* es el que se da después de operar, para eliminar lo que no se ve.
+- *Por qué importa el daño:* se trata a personas que parecen sanas, y algunas ya estarían curadas con la operación. Un tratamiento tóxico debe compensar.
+- *Levamisol:* un medicamento contra los parásitos intestinales, al que se atribuía un efecto sobre las defensas. *5-FU* (fluorouracilo): una quimioterapia clásica.
+- *Por qué hubo un grupo sin tratamiento:* en 1990 lo habitual era operar y vigilar, y no se sabía si algo más servía. Es la *incertidumbre real* de D17.
+- *Pregunta para la clase:* ¿se podría hacer hoy este mismo ensayo, con un grupo sin quimioterapia? (No: ya se sabe que funciona.)
+#+end_notes
+
+** Quién participó y qué recibió
+\small
+*Pacientes:* adenocarcinoma de colon operado 1-5 semanas antes, sin enfermedad
+residual visible. Aquí analizamos el estadio C (ganglios afectados).
+
+#+ATTR_LATEX: :booktabs t :align llr>{\raggedright\arraybackslash\leavevmode}p{5.4cm} :placement [H]
+|       | Rama        |   n | Tratamiento durante un año                                        |
+|-------+-------------+-----+-------------------------------------------------------------------|
+| $G_0$ | Control     | 315 | Solo revisiones                                                   |
+|-------+-------------+-----+-------------------------------------------------------------------|
+| $G_1$ | Lev         | 310 | Levamisol oral, 3 días cada 2 semanas                             |
+|-------+-------------+-----+-------------------------------------------------------------------|
+| $G_2$ | Lev+5-FU    | 304 | Lo anterior y 5-FU intravenoso: 5 días seguidos y después semanal |
+
+*Resultado principal:* supervivencia (tiempo desde el sorteo hasta la muerte).
+
+#+begin_notes
+- *1 minuto. Para qué sirve:* identificar pacientes, tratamientos y resultado. Hay *tres* ramas, no dos.
+- *Los pacientes:* operados de cáncer de colon hacía entre 1 y 5 semanas, sin tumor visible, pero con los ganglios afectados (*estadio C*). Es un grupo con riesgo alto de recaer.
+- *Cómo leer la tabla:* una fila por rama. $G_0$, control: solo revisiones. $G_1$: levamisol (*Lev*). $G_2$: levamisol y fluorouracilo (*Lev+5-FU*). Casi el mismo número en las tres: es lo que se espera de un sorteo.
+- *Una palabra que puede confundir:* el artículo llama «observación» al grupo control. Aquí decimos siempre «control».
+- *El resultado no es solo «muere o no»,* sino *cuánto tarda*. Todos moriremos: lo que interesa es si el tratamiento lo retrasa. Por eso hará falta otra forma de calcular.
+- *Pregunta para la clase:* si gana $G_2$, ¿el mérito es del 5-FU, del levamisol o de los dos juntos? (No se puede saber: falta una rama con 5-FU solo.)
+#+end_notes
+
+** El ensayo en un esquema
+#+begin_export latex
+\makebox[\textwidth][c]{\includegraphics[width=1.04\textwidth]{./g/fig_colon_flujo.pdf}}
+#+end_export
+
+#+begin_notes
+- *2 minutos. Para qué sirve:* el mismo tipo de dibujo que en Córdoba, con cifras reales y tres ramas.
+- *Cómo leerlo:* se sortearon 971 pacientes. Se quitó a 42 que en realidad no cumplían los requisitos (12, 18 y 12, casi igual en cada rama). Quedan 929. Al terminar el estudio habían muerto 452 y seguían vivos 477.
+- *La novedad es el naranja:* aquí las censuras ($C_i$) *no son pacientes perdidos*. Son los que siguen vivos cuando el estudio se acaba. Sabemos que vivían ese día; después, nada.
+- *Pregunta clave para la clase:* ¿el riesgo de morir en el grupo control es $168/315$, el 53 %? (Déjales pensar. Faltan dos cosas: decir en cuánto tiempo, y que los 147 vivos no llevan todos el mismo tiempo. Es la puerta del ejercicio 2.1.)
+- *Si preguntan por las cifras:* el sorteo y los excluidos son del artículo de 1990. Las muertes son de los datos públicos, con más años de seguimiento; el artículo contaba 301.
+#+end_notes
+
+** Sorteo y seguimiento
+\small
+- *Sorteo estratificado* por invasión del tumor, días desde la cirugía y número
+  de ganglios afectados. *Ensayo abierto*, sin enmascaramiento.
+- *Revisiones* iguales en las tres ramas: cada 12 semanas el primer año, cada
+  4 meses el segundo y cada 6 meses hasta el quinto. Después siguió el
+  seguimiento, sin calendario fijo.
+- *Entrada escalonada:* los pacientes se incorporaron entre 1984 y 1987, y el
+  estudio se cerró para todos a la vez.
+- Suponemos que *quien dejó el tratamiento siguió en seguimiento*. Analizamos a cada
+  paciente en la rama que le tocó: *intención de tratar*.
+
+#+begin_notes
+- *2 minutos. Para qué sirve:* contar cómo se hizo el ensayo y presentar la *entrada escalonada*, la clave de todo el ejemplo.
+- *Sorteo estratificado:* se sorteó por separado en cada grupo de pronóstico, según los ganglios afectados, entre otras cosas. Así esos factores quedan repartidos seguro.
+- *Ensayo abierto:* todos sabían qué recibía cada uno. Como el resultado es la muerte, importa poco.
+- *Entrada escalonada, en palabras:* «Los pacientes no llegaron todos el mismo día. Unos entraron en 1984 y otros en 1987. Pero el estudio se cerró para todos a la vez. Así que a los primeros se les siguió más años que a los últimos». Símil: una fiesta a la que cada uno llega a una hora, pero que termina para todos a las doce.
+- *El último punto es un supuesto nuestro, y hay que decirlo así.* El artículo no afirma de forma expresa que se siguiera a quienes dejaron el tratamiento. Sí dice que el 98 % tenía el seguimiento al día, y en los datos solo 3 de 929 pacientes desaparecen antes de los 4 años.
+- *Si preguntan cuántos lo dejaron:* el 30 % con Lev+5-FU y el 8 % con Lev. No lo trabajamos aquí: es el tema del ejemplo 1.
+- *Paso a la siguiente:* «¿Funcionó el sorteo? Hay una forma de comprobarlo».
+#+end_notes
+
+** ¿Son comparables las ramas?
+\small
+#+CAPTION: Características de los pacientes y del tumor al inicio.
+#+ATTR_LATEX: :booktabs t :align lrrr :placement [H]
+|                            | Control $G_0$ | Lev $G_1$ | Lev+5-FU $G_2$ |
+|----------------------------+-------------------+-----------+----------------|
+| Edad mediana, años | 60 | 61 | 62 |
+|----------------------------+-------------------+-----------+----------------|
+| Hombres | 53 % | 57 % | 46 % |
+|----------------------------+-------------------+-----------+----------------|
+| Más de 4 ganglios | 28 % | 29 % | 26 % |
+|----------------------------+-------------------+-----------+----------------|
+| Bien diferenciado | 9 % | 12 % | 10 % |
+|----------------------------+-------------------+-----------+----------------|
+| Pobremente diferenciado | 17 % | 15 % | 18 % |
+|----------------------------+-------------------+-----------+----------------|
+| Invade estructuras vecinas | 6 % | 4 % | 4 % |
+
+\footnotesize
+*Para qué sirve:* para evaluar la aleatorización. Si el sorteo funcionó, las ramas se parecen al
+inicio, y las diferencias que queden se deben al azar.
+
+#+begin_notes
+- *1 minuto. Para qué sirve:* es la «tabla 1» que traen todos los ensayos. Sirve para comprobar si el sorteo dejó grupos parecidos.
+- *Cómo leerla:* en horizontal, una característica cada vez. Más de 4 ganglios: 28, 29 y 26 %. Muy parecidos.
+- *Pregunta para la clase:* ¿cuál es la peor repartida? (El sexo: del 46 % al 57 % de hombres. Las demás varían unos 3 puntos.) ¿Nos preocupa? (Poco: en estos datos, hombres y mujeres sobreviven igual a los 5 años, el 56 %.)
+- *Cuándo preocuparía:* si la característica mal repartida influyera mucho en la supervivencia. Los ganglios influyen mucho: a los 5 años vivía el 33 % de quienes tenían más de 4 y el 65 % del resto. Pero están bien repartidos.
+- *Vocabulario médico:* un tumor *bien diferenciado* se parece al tejido normal y suele ser menos agresivo; uno *pobremente diferenciado*, lo contrario. Los que faltan hasta el 100 % son moderadamente diferenciados. No consta en 23 pacientes, que no entran en el porcentaje.
+- *Error frecuente:* pedir una prueba de significación. Si hubo sorteo, ya sabemos que las diferencias se deben al azar. Lo que importa es si son grandes y si influyen.
+- *Límite:* la tabla solo enseña lo que se midió. El sorteo reparte también lo que no aparece en ella.
+#+end_notes
+
+** Muestra de los dos datos de 8 pacientes
+\footnotesize
+#+ATTR_LATEX: :booktabs t :align rlrl :placement [H]
+| Paciente | Rama | Semanas de seguimiento | Último control |
+|----------+----------+------------------------+----------------|
+| 1 | Lev+5-FU | 217 | Fallecido |
+|----------+----------+------------------------+----------------|
+| 2 | Lev+5-FU | 441 | Vivo |
+|----------+----------+------------------------+----------------|
+| 3 | Control | 138 | Fallecido |
+|----------+----------+------------------------+----------------|
+| 4 | Lev+5-FU | 42 | Fallecido |
+|----------+----------+------------------------+----------------|
+| 5 | Control | 94 | Fallecido |
+|----------+----------+------------------------+----------------|
+| 6 | Lev+5-FU | 252 | Fallecido |
+|----------+----------+------------------------+----------------|
+| 7 | Lev | 60 | Fallecido |
+|----------+----------+------------------------+----------------|
+| 8 | Control | 456 | Vivo |
+|----------+----------+------------------------+----------------|
+| \ldots{} | \ldots{} | \ldots{} | \ldots{} |
+
+Para cada paciente basta con *dos datos*: cuánto tiempo se le observó y cómo
+terminó. Usamos *semanas*; un año son 52.
+
+\vspace{1mm}
+\scriptsize
+*Fuente:* datos =colon= del paquete =survival= de R (T. Therneau); 929 pacientes en estadio C. Seguimiento
+más largo que el del artículo de 1990: es el del informe final (Moertel et al., /Ann Intern Med/
+1995;122:321-6).
+
+#+begin_notes
+- *1 minuto. Para qué sirve:* enseñar que, para estudiar la supervivencia, de cada paciente bastan dos datos: *cuánto tiempo* se le observó y *cómo estaba* al final.
+- *Cómo leerla:* cada fila es un paciente real. El 1 murió a las 217 semanas. El 2 seguía vivo a las 441. La fila de puntos indica que hay más, hasta 929.
+- *Lo importante es entender el «vivo»:* no significa «se curó» ni «no morirá». Significa «a las 441 semanas, la última vez que lo vimos, vivía». Es un dato *censurado*.
+- *Pregunta para la clase:* ¿qué sabemos del paciente 2 a los 9 años, 468 semanas? (Nada.) ¿Y a los 5 años, 260 semanas? (Que estaba vivo, con seguridad.)
+- *Por qué semanas:* permiten marcar meses de 4 semanas y años de 52 en las gráficas.
+- *De dónde salen los datos:* son públicos y vienen con el programa R, en el paquete =survival=. El artículo de 1990 no da el tiempo de cada paciente, y sin él no se puede hacer este análisis. Son casi los mismos datos que los del informe final, de 1995.
+- *Para quien use R:* =library(survival)= y ~subset(colon, etype == 2)~. El fichero tiene dos filas por paciente: recidiva (1) y muerte (2).
+#+end_notes
+
+** Entrada escalonada y censura de tipo I
+#+begin_export latex
+\makebox[\textwidth][c]{\includegraphics[width=1.0\textwidth]{./g/fig_colon_censura.pdf}}\par
+\vspace{1mm}{\scriptsize
+Ocho pacientes inventados (A-H). \textbf{Censura de tipo I:} el estudio termina en una fecha fijada, y quien no ha
+muerto queda censurado. Con entrada escalonada, el tiempo máximo de cada uno es distinto.\par}
+#+end_export
+
+#+begin_notes
+- *4 minutos. Para qué sirve:* ver con un dibujo por qué unos pacientes se siguen más que otros. *Si no se entiende esta figura, no se entiende el resto.*
+- *Panel izquierdo:* el calendario. Cada línea empieza cuando el paciente entra (zona gris) y acaba cuando muere (punto negro) o cuando se cierra el estudio (círculo naranja).
+- *Panel derecho:* los mismos ocho, pero todos empezando en cero, como si hubieran entrado el mismo día. Es lo que se usa para analizar. Las líneas naranjas acaban ahora en sitios distintos.
+- *Censura de tipo I:* el estudio se acaba en una fecha fijada de antemano. Con entrada escalonada, el tiempo máximo de cada uno depende de cuándo llegó.
+- *Preguntas para la clase:* ¿de quién sabemos si vivía a los 7 años? (Vivos, A, B y D; muertos, C, E y F.) ¿Y G y H? (Solo que vivían a los 6 y a los 5,3 años.) ¿Cuál es entonces el riesgo a 7 años? (Con G y H como vivos, $3/8 = 38\%$; sin ellos, $3/6 = 50\%$. Es el ejercicio 2.1.)
+- *No son pérdidas:* G y H no han dejado de venir. Es el calendario el que corta.
+- *Condición para que todo lo que sigue valga:* que ser censurado no tenga que ver con estar mejor o peor. Aquí se cumple, porque depende de la fecha de entrada.
+- *Son pacientes inventados* (A-H). Los de la diapositiva anterior son reales (1-8). La fecha de cierre, hacia 1993, la hemos deducido del seguimiento más largo.
+#+end_notes
+
+** Ejercicio 2.1. ¿Se puede calcular el riesgo?
+#+BEGIN_tcolorbox
+\small
+Con los recuentos de la plantilla, calcula el riesgo de muerte a *7 años* en
+el grupo control y en Lev+5-FU de dos maneras:
+
+1. *Con censurados*, contándolos como vivos: muertes entre todos los de la rama.
+2. *Sin censurados:* muertes entre aquellos de los que sabemos qué pasó.
+3. ¿Hacia dónde se equivoca cada una? ¿Entre qué dos valores está el riesgo real?
+4. Repítelo a *5 años*. ¿Por qué ahora las dos coinciden casi del todo?
+#+END_tcolorbox
+
+#+begin_notes
+- *9 minutos:* 5 de trabajo y 4 de discusión. Media clase, el grupo control; la otra media, Lev+5-FU. Plantilla en D53.
+- *Objetivo:* que descubran por sí mismos que, cuando hay censurados, ninguna división da el riesgo correcto.
+- *1. Con censurados* (se cuentan como vivos). Control, $166/315 = 53\%$; Lev+5-FU, $122/304 = 40\%$. Se queda *corto*: alguno de ellos pudo morir antes de los 7 años, después de la última vez que se le vio.
+- *2. Sin censurados* (se quitan). Control, $166/(166 + 43) = 79\%$; Lev+5-FU, $122/(122 + 52) = 70\%$. Se *pasa*: borra a personas que estuvieron vivas 5 o 6 años y deja a casi todos los muertos.
+- *3.* El riesgo real está en medio; en el grupo control, entre el 53 % y el 79 %. Diles que más tarde lo sabrán: Kaplan-Meier da un 55 %.
+- *4. A 5 años:* control, 47 % y 48 %; Lev+5-FU, 37 % y 37 %. Coinciden porque casi todos se siguieron al menos 5 años: solo hay 4 y 6 censurados.
+- *Conclusión para dictar:* «El riesgo se puede calcular dividiendo solo hasta el plazo al que hemos seguido a todos». En Córdoba era un año.
+- *Si se atascan:* que vuelvan a la figura anterior y hagan la cuenta con los ocho pacientes.
+- *Error frecuente:* creer que quitarlos es «lo prudente». Es lo que más se equivoca. Y también cambia el RR a 7 años: 0,76 contándolos y 0,88 quitándolos.
+#+end_notes
+
+** Ejercicio 2.1. Plantilla para rellenar
+#+begin_export latex
+\footnotesize
+\makebox[\textwidth][c]{\scriptsize\setlength{\tabcolsep}{2.4pt}%
+\plantillacensura}\par\vspace{4mm}
+\textbf{Censurados antes:} vivos en su último control, pero con menos seguimiento que el plazo.
+#+end_export
+
+#+begin_notes
+- *Déjala proyectada mientras trabajan.* Es igual que la de la ficha.
+- *Cómo está hecha:* dos bloques, a 7 y a 5 años. Los tres recuentos centrales suman el total de la rama. Por ejemplo, $122 + 130 + 52 = 304$.
+- *Qué es «censurados antes»:* vivos la última vez que se los vio, pero con menos seguimiento que el plazo. Es la columna que hay que mirar: 130 y 106 a los 7 años; 6 y 4 a los 5.
+- *Con censurados* se divide entre los tres recuentos juntos ($n_i$). *Sin censurados,* entre los muertos y los vivos al plazo.
+- *Solución a 7 años:* Lev+5-FU, 40 %, 70 % y 30 puntos de diferencia. Control, 53 %, 79 % y 27 puntos.
+- *Solución a 5 años:* Lev+5-FU, 36,5 %, 37,2 % y 0,7 puntos. Control, 47,3 %, 47,9 % y 0,6 puntos.
+- *Qué destacar:* con un tercio de censurados o más, el resultado cambia 30 puntos según lo que hagamos con ellos. Sin apenas censurados, da igual.
+- *Paso a la siguiente:* «A un censurado a los 6 años lo hemos visto vivo durante 6 años. Es mucha información: no se puede tirar ni inventar lo que pasó después. Contemos su tiempo».
+#+end_notes
+
+** Contar el tiempo de seguimiento
+#+begin_export latex
+\makebox[\textwidth][c]{\includegraphics[width=1.05\textwidth]{./g/fig_colon_tasas.pdf}}\par
+{\tiny * Todo el seguimiento, incluidas las muertes posteriores a 7 años. Un año = 52 semanas.\par}
+#+end_export
+
+#+begin_notes
+- *2 minutos. Para qué sirve:* aplicar las personas-tiempo a los datos reales, año a año.
+- *Qué decir:* «En lugar de preguntar cuántos han muerto de los que empezaron, preguntamos cada año cuántas muertes hubo y cuánto tiempo vivieron, entre todos, ese año».
+- *Cómo leer la tabla:* tres bloques de tres filas. Muertes de cada año; personas-año vividas en ese año; y la división, por 100. Los cuadritos de color indican la rama.
+- *Haz una cuenta con ellos:* grupo control, segundo año: 52 muertes en 264 personas-año, $52/264 = 0{,}197$, es decir, 19,7 por 100.
+- *Fíjate en las personas-año:* bajan cada año. Hasta el quinto, porque hay muertes; desde el sexto, sobre todo por la censura. Un censurado suma mientras se le ve y después sale de la cuenta.
+- *Cómo leer la gráfica:* cada escalón es la tasa de un año. *No es constante:* el peligro es mayor entre el segundo y el cuarto año y después baja. Quien supera esos años tiene mejor pronóstico.
+- *Pregunta para la clase:* ¿en qué años se nota el tratamiento? (Del segundo al cuarto, la línea azul va muy por debajo. En el primero no hay ventaja.)
+- *No sacar conclusiones del año 7:* hubo 6, 1 y 4 muertes. Con tan pocas, la línea sube y baja por azar.
+#+end_notes
+
+** Ejercicio 2.2. De las tasas al riesgo
+#+BEGIN_tcolorbox
+\small
+1. Comprueba la tasa del grupo control en el segundo año. ¿Son constantes las tasas?
+2. *Tramo a tramo.* Suma las tasas de los cinco primeros años y obtén el riesgo a
+   5 años en el grupo control y en Lev+5-FU.
+3. *Con una sola tasa.* Repítelo con la tasa total. Compara los dos resultados.
+4. Haz las dos cuentas a *3 años*. ¿Por qué ahora se nota más la diferencia?
+5. Calcula la razón de tasas ($RR_\lambda$) con las tasas totales. ¿Reconoces la «reducción
+   del 33 %» del resumen del artículo?
+#+END_tcolorbox
+
+\footnotesize
+Tramo a tramo: $S(t) = e^{-(\lambda_1 + \lambda_2 + \cdots + \lambda_t)}$. Con una sola tasa: $S(t) = e^{-\lambda t}$. Y
+siempre, $R(t) = 1 - S(t)$.
+
+#+begin_notes
+- *11 minutos:* 7 de trabajo y 4 de corrección. Media clase, el grupo control; la otra media, Lev+5-FU. *Si falta tiempo, quita la pregunta 4.*
+- *Objetivo:* pasar de tasas anuales a riesgo, y ver que ir año a año es mejor que usar una sola tasa.
+- *1.* $52/264 = 0{,}197$, 19,7 por 100. No son constantes: en el grupo control van de 7,0 a 19,7.
+- *2. Tramo a tramo.* Control: $7{,}5 + 19{,}7 + 15{,}4 + 14{,}8 + 7{,}0 = 64{,}4$; entre 100, 0,644; $e^{-0{,}644} = 0{,}525$; riesgo, 47,5 %. Lev+5-FU: suma 45,4; $e^{-0{,}454} = 0{,}635$; riesgo, 36,5 %. Son los mismos riesgos a 5 años del ejercicio 2.1.
+- *3. Una sola tasa.* Control: $0{,}121 \times 5 = 0{,}605$; $1 - e^{-0{,}605} = 45{,}4\%$. Lev+5-FU: $0{,}082 \times 5 = 0{,}41$; 33,6 %. Se quedan algo cortas.
+- *4. A 3 años.* Control: por tramos, 34,7 %; con una sola tasa, 30,4 %. Lev+5-FU: 25,5 % y 21,8 %. Se nota más porque la tasa total mezcla los primeros años, que son los peores, con los últimos, mucho mejores.
+- *5.* $RR_\lambda = 8{,}2/12{,}1 = 0{,}68$ (0,67 con más decimales). $1 - 0{,}67 = 33\%$: *es la cifra del resumen del artículo*. Es una reducción de la tasa, no del riesgo.
+- *Por qué se suman las tasas:* para llegar vivo a los 5 años hay que sobrevivir al primero, y al segundo, y así hasta el quinto. Esas probabilidades se multiplican, y multiplicar exponenciales es sumar exponentes.
+- *Errores frecuentes:* no dividir entre 100 (sale un riesgo del 100 %) y dar la suma, 64 %, como si fuera el riesgo.
+#+end_notes
+
+** Ejercicio 2.2. Plantilla para rellenar
+#+begin_export latex
+\footnotesize
+\textbf{\alert{Tasas por 100 personas-año}}\par\vspace{1.5mm}
+\makebox[\textwidth][c]{\scriptsize\setlength{\tabcolsep}{3.4pt}%
+\plantillatasas}\par\vspace{3mm}
+\textbf{\alert{Riesgo de muerte}}\par\vspace{1.5mm}
+\makebox[\textwidth][c]{\scriptsize\setlength{\tabcolsep}{4pt}%
+\plantillariesgos}\par\vspace{3mm}
+$RR_\lambda = \lambda_2/\lambda_0 =$ \hueco{13mm}\par\vspace{1mm}{\scriptsize Antes de usar la fórmula, divide las tasas entre 100.\par}
+#+end_export
+
+#+begin_notes
+- *Déjala proyectada mientras trabajan.* Arriba, las tasas de cada año, ya calculadas menos una. Abajo, los riesgos por los dos caminos.
+- *Orden de trabajo:* completar la casilla del año 2, hacer las dos sumas, pasar a la tabla de abajo y, por último, la razón de tasas.
+- *Un ejemplo para arrancar* (Lev+5-FU, por tramos, a 5 años): suma, 45,4; entre 100, 0,454; $e^{-0{,}454} = 0{,}635$, los que siguen vivos; $1 - 0{,}635 = 36{,}5\%$, el riesgo.
+- *Solución de arriba.* Control: año 2, 19,7; sumas, 42,6 y 64,4. Lev+5-FU: sumas, 29,5 y 45,4.
+- *Solución de abajo* (5 años por tramos y con una tasa; 3 años por tramos y con una tasa). Lev+5-FU: 36,5, 33,6, 25,5 y 21,8 %. Control: 47,5, 45,4, 34,7 y 30,4 %. $RR_\lambda = 0{,}68$.
+- *Dónde fallan:* en la fórmula. Si a una pareja le sale un riesgo del 100 %, no ha dividido entre 100. Si le sale mayor que 1, ha olvidado el signo menos.
+- *Pregunta que lleva a la curva:* hemos ido año a año. ¿Y si fuéramos mes a mes, o semana a semana, o muerte a muerte? (Eso es Kaplan-Meier.)
+#+end_notes
+
+** Supervivencia en el ensayo: Kaplan-Meier
+#+begin_export latex
+\makebox[\textwidth][c]{\includegraphics[width=1.07\textwidth]{./g/fig_colon_km.pdf}}
+#+end_export
+
+#+begin_notes
+- *5 minutos. Es la diapositiva central del ejemplo 2.* Déjala a la vista durante el ejercicio 2.3; los alumnos la tienen también en la ficha.
+- *Qué es:* la curva de *Kaplan-Meier*. En cada momento dice qué porcentaje sigue vivo. Empieza en el 100 % y solo puede bajar.
+- *Eje horizontal:* semanas desde el sorteo de cada paciente. Una marca cada 4 semanas y un número cada 52, que es un año. *Eje vertical:* porcentaje de vivos; una marca por punto y un número cada 5.
+- *Cuidado con el eje vertical:* empieza en el 25 %, no en 0. Se hizo para leer mejor los valores, pero agranda las diferencias a la vista. Dilo.
+- *La tabla de abajo* cuenta los *vivos y en seguimiento* al principio de cada año. Baja por las muertes y por la censura. No son todos los supervivientes: a los censurados ya no se los ve. En los artículos se llama /number at risk/.
+- *Qué se ve:* el primer año las tres curvas van juntas. Después, la azul (Lev+5-FU) se separa y ya no se junta. La verde (Lev) va con la gris (control): el levamisol solo no sirve.
+- *Preguntas para la clase:* ¿por qué hay escalones? (Cada uno es una muerte.) ¿Por qué son más altos al final? (Quedan pocos: cada muerte pesa más.) ¿Los que llegan a la parte plana están curados? (No se sabe: casi no queda nadie en seguimiento.)
+- *Error frecuente:* leer la curva como si bajara también con las censuras. Se aclara en la siguiente.
+#+end_notes
+
+** La curva, ampliada: escalón a escalón
+#+begin_export latex
+\makebox[\textwidth][c]{\includegraphics[width=1.06\textwidth]{./g/fig_colon_km_zoom.pdf}}\par
+\footnotesize\vspace{1mm}
+La curva \textbf{solo baja cuando alguien muere}, y cada vez se divide entre quienes siguen vivos y en seguimiento:
+\[S(t) = S(\text{anterior}) \times \left(1 - \frac{\text{mueren}}{\text{en seguimiento}}\right)
+\quad\text{\scriptsize 1.ª muerte: } 1 \times \left(1 - \tfrac{1}{315}\right) = 0{,}9968\]
+\vspace{-2mm}\noindent
+A la derecha, ¿entre cuántos se divide en la segunda y en la tercera muerte?
+#+end_export
+
+#+begin_notes
+- *3 minutos. Para qué sirve:* ver con lupa cómo se construye la curva y qué hace con los censurados.
+- *Cómo leerla:* es la curva gris de antes, ampliada en dos momentos. Cada punto es una muerte y a su lado pone entre cuántos se divide. Las cruces naranjas son censuras.
+- *Panel izquierdo* (primeras 26 semanas): mueren cinco, la primera en la semana 16. Nadie se censura todavía, así que el número baja de uno en uno: 315, 314, 313...
+- *Panel derecho* (semanas 264 a 272, ya en el sexto año): tres muertes y seis censuras. En las cruces la curva *no baja*, pero queda una persona menos para la cuenta siguiente.
+- *Solución de la pregunta:* 155 y 153. Tras la primera muerte (1 de 156) quedan 155 para la segunda; después hay esa muerte y una cruz, y quedan 153.
+- *La fórmula, en palabras:* «los que seguían vivos, por la parte que sobrevive a esta muerte». La primera: $1 \times (1 - 1/315) = 0{,}9968$. La segunda: $0{,}9968 \times (1 - 1/314) = 0{,}9937$.
+- *Si nadie se censura,* sale lo mismo que contando: a la semana 26 quedan $310/315 = 98{,}4\%$.
+- *Qué destacar:* el censurado cuenta mientras se le ve, y después sale sin contarse como vivo ni como muerto. Es justo lo que buscábamos en el ejercicio 2.1.
+- *Al final cada muerte pesa mucho:* en la semana 398 muere uno de 16 y la curva baja 2,7 puntos de golpe.
+#+end_notes
+
+** Cómo leer la curva
+#+begin_export latex
+\makebox[\textwidth][c]{\includegraphics[width=.98\textwidth]{./g/fig_colon_km_lectura.pdf}}\par
+\vspace{-1mm}{\scriptsize
+\textbf{\alert{1}} \textbf{Supervivencia a un plazo.} A los 3 años, 65 \% y 74 \%. El riesgo es $R(t) = 1 - S(t)$.\par
+\textbf{\alert{2}} \textbf{Distancia vertical:} la RRA a ese plazo.\par
+\textbf{\alert{3}} \textbf{Mediana:} cuándo ha muerto la mitad. Grupo control: 298 semanas (5,7 años).\par
+\textbf{\alert{4}} \textbf{Final de la curva:} quedan pocos en seguimiento, poca precisión.\par}
+#+end_export
+
+#+begin_notes
+- *2 minutos. Para qué sirve:* es el ejemplo resuelto del ejercicio 2.3, a 3 años. Hazlo despacio, señalando con el puntero.
+- *1. Supervivencia a un plazo:* sube desde la semana 156 (3 años) hasta la curva y ve en horizontal hasta el eje. Control, 65 %; Lev+5-FU, 74 %. Los riesgos son 35 % y 26 %, los mismos que salieron por tramos en el ejercicio 2.2.
+- *2. Distancia vertical entre las curvas:* es la reducción absoluta del riesgo a ese plazo, $35 - 26 = 9$ puntos. El NNT a 3 años, $1/0{,}09 = 11{,}1$, se redondea a 12.
+- *3. Mediana:* el momento en que ha muerto la mitad. Se entra por el 50 % y se baja al eje. Control, 298 semanas (5,7 años); Lev, 307. En Lev+5-FU *no se alcanza*: al acabar el estudio sigue viva más de la mitad.
+- *4. El final de la curva es poco fiable:* a los 8 años quedan 7 pacientes en el grupo control y 8 con Lev. El intervalo de confianza del grupo control va del 34 % al 49 %; a los 5 años, del 47 % al 58 %.
+- *Pregunta para la clase:* ¿la distancia entre las curvas es siempre la misma? (No, va creciendo. Por eso el NNT depende del plazo.)
+- *Para ampliar:* también se puede sacar la tasa media: $-\ln 0{,}65/3 = 0{,}144$, 14,4 por 100 personas-año. No se pide en el ejercicio.
+#+end_notes
+
+** Ejercicio 2.3. De la curva a las métricas
+#+BEGIN_tcolorbox
+\small
+1. Lee en la curva la supervivencia de las tres ramas a *5 años* y a *7 años*, y pásala
+   a riesgo.
+2. Calcula RR, RRR, RRA y NNT de Lev+5-FU y de Lev frente al grupo control. ¿Por qué hay
+   que decir siempre el plazo del NNT?
+3. Compara el riesgo a 7 años en el grupo control con los dos del ejercicio 2.1.
+4. ¿Qué tratamiento recomendarías? Explícaselo a un paciente con el NNT y su plazo.
+#+END_tcolorbox
+
+#+begin_notes
+- *12 minutos:* 7 de trabajo y 5 de corrección. Media clase, a 5 años; la otra media, a 7. Que lean la curva en la ficha, con una regla. Plantilla en D61.
+- *Objetivo:* llegar, con datos censurados, a las mismas medidas que en Córdoba.
+- *1. A 5 años* (control, Lev y Lev+5-FU): supervivencia, 53, 54 y 63 %; riesgos, 47, 46 y 37 %. *A 7 años:* 45, 49 y 58 %; riesgos, 55, 51 y 42 %. Acepta un punto arriba o abajo.
+- *2. Lev+5-FU.* A 5 años: $RR = 37/47 = 0{,}79$; RRR, 21 %; RRA, 10 puntos; $NNT = 10$. A 7 años: $42/55 = 0{,}76$; 24 %; 13 puntos; $1/0{,}13 = 7{,}7$, que se redondea a 8. *Lev:* RR de 0,98 y 0,93, sin efecto apreciable.
+- *Por qué el NNT necesita el plazo:* el RR apenas cambia (0,79 y 0,76), pero el NNT pasa de 10 a 8, porque con el tiempo se acumulan muertes evitadas.
+- *3.* 55 %: está entre el 53 % (con censurados) y el 79 % (sin ellos) del ejercicio 2.1, y mucho más cerca del primero.
+- *4.* Lev+5-FU. «Si tratamos a 10 personas como usted, a los 5 años habrá una más viva que si no las tratáramos». Añadir los efectos adversos y que el tratamiento dura un año. Lev solo, no.
+- *Si se atascan:* recuérdales que la curva da los *vivos* y que para el RR hacen falta los *muertos*.
+- *Error frecuente:* dividir las supervivencias ($63/53$) y llamarlo RR.
+#+end_notes
+
+** Ejercicio 2.3. Plantilla para rellenar
+#+begin_export latex
+\footnotesize
+\makebox[\textwidth][c]{\scriptsize\setlength{\tabcolsep}{4pt}%
+\plantillacurva}\par\vspace{3mm}
+$S(t)$ se lee en la curva, y $R(t) = 1 - S(t)$. El NNT se redondea hacia arriba y siempre lleva su plazo.
+#+end_export
+
+#+begin_notes
+- *Mientras trabajan, vuelve a proyectar la curva (D57)* y usa esta para corregir. La tienen en la ficha, justo debajo de la curva.
+- *Solución a 5 años* ($S$, $R$, RR, RRR, RRA y NNT). Lev+5-FU: 63 %, 37 %, 0,79, 21 %, 10 y 10. Lev: 54 %, 46 %, 0,98, 2 %, 1 y 100. Control: 53 % y 47 %.
+- *Solución a 7 años.* Lev+5-FU: 58 %, 42 %, 0,76, 24 %, 13 y 8. Lev: 49 %, 51 %, 0,93, 7 %, 4 y 25. Control: 45 % y 55 %.
+- *Valores exactos,* por si alguien discute la lectura. A 5 años: control, 52,6 %; Lev, 53,5 %; Lev+5-FU, 63,4 %. A 7 años: 44,6, 48,5 y 57,7 %.
+- *Un cambio de un punto al leer mueve el NNT:* con los valores exactos, a 5 años, $1/0{,}108 = 9{,}2$, que se redondea a 10. Es normal que las parejas no coincidan.
+- *El NNT de Lev (100 y 25) no se interpreta:* la diferencia es tan pequeña que puede deberse al azar.
+- *Para ampliar, la tasa media:* $\lambda = -\ln S(t)/t$. A 5 años, por 100 personas-año: control, 12,7; Lev, 12,3; Lev+5-FU, 9,2 ($RR_\lambda = 0{,}73$). A 7 años: 11,4, 10,2 y 7,8 (0,68). Los artículos dan el /hazard ratio/ del modelo de Cox: aquí, 0,69 (IC 95 %, 0,55 a 0,87) con Lev+5-FU y 0,97 (0,78 a 1,21) con Lev.
+#+end_notes
+
+** Métodos alternativos para tratar con la «censura»
+\footnotesize
+#+ATTR_LATEX: :booktabs t :align >{\raggedright\arraybackslash\leavevmode}p{2.6cm}>{\raggedright\arraybackslash\leavevmode}p{3.2cm}>{\raggedright\arraybackslash\leavevmode}p{4.2cm} :placement [H]
+| Alternativa | Qué hace con los censurados | ¿Es correcto? |
+|---+---+---|
+| Contarlos como vivos | Supone que ninguno muere después | Solo si no hay censura. Infraestima $R$ y puede sesgar el $RR$ |
+|---+---+---|
+| Excluirlos | Tira el tiempo que se les observó | Solo si no hay censura. Sobreestima $R$ y puede sesgar el $RR$ |
+|---+---+---|
+| Una sola tasa | Cuenta su tiempo | Solo si la tasa es constante a lo largo del seguimiento |
+|---+---+---|
+| Tasas por tramos | Cuenta su tiempo en cada tramo | Siempre, si los tramos son cortos |
+|---+---+---|
+| *Kaplan-Meier* | Cuenta su tiempo, muerte a muerte | Siempre (salvo correlación entre censura y fallecimiento) |
+
+#+begin_notes
+- *3 minutos. Para qué sirve:* resumir el ejemplo 2 en una tabla.
+- *Cómo leerla:* de arriba abajo, cada método aprovecha mejor lo que sabemos de los censurados. Pide a la clase que ponga la cifra de cada uno para el riesgo a 7 años en el grupo control: contarlos como vivos, 53 %; excluirlos, 79 %; una sola tasa, 57 %; Kaplan-Meier, 55 %.
+- *«Salvo correlación entre censura y fallecimiento»:* si se dejara de ver sobre todo a los más graves, los que quedan no los representarían y la curva sería demasiado optimista. Les pasa también a las tasas. Aquí no preocupa, porque la censura depende de la fecha de entrada.
+- *La idea para llevarse a casa: dos problemas distintos, dos soluciones.*
+- *Censura* (ejemplo 2): *falta información*. No sabemos qué pasó después del último control. Se resuelve contando el tiempo que se vio a cada uno.
+- *Falta de adherencia* (ejemplo 1): *no falta información*. Sabemos qué pasó, pero el paciente no hizo lo previsto. Se resuelve respetando el sorteo, con la intención de tratar.
+- Un mismo ensayo puede tener los dos problemas a la vez, y hay que atender a los dos.
+- *Regla práctica para leer artículos:* si a los pacientes se los siguió tiempos distintos y el riesgo se calculó como muertes entre participantes, desconfiad.
+- *Ahora, el cierre* (5 minutos): vuelve a los objetivos (D3) y pide una frase para cada uno.
+#+end_notes
+
+* Anexo: material de ampliación
+
+** Los cuatro resultados del modelo contrafactual
+#+ATTR_LATEX: :width \textwidth
+[[./g/fig_cuatro_resultados.pdf]]
+
+#+begin_notes
+- *Ampliación. Para qué sirve:* completa D6. Si pudiéramos ver los dos mundos de cada persona, solo habría cuatro casos.
+- *Cómo leer la figura:* arriba, los dos mundos, con y sin tratamiento. Abajo, las cuatro combinaciones. Aquí $Y = 1$ es morir.
+- *Evita:* muere sin tratamiento y vive con él. *Produce:* vive sin él y muere con él, por ejemplo, por un efecto adverso. *Inútil, en dos casos:* vive o muere igual, haga lo que haga.
+- *Lo que enseña:* aunque un fármaco sea bueno de promedio, a la mayoría no le cambia nada. Con un NNT de 10, 9 de cada 10 tratados habrían acabado igual sin él.
+- *El problema:* de cada persona solo vemos uno de los dos mundos, y no sabemos en qué casilla está. Por eso se trabaja con promedios.
+#+end_notes
+
+** Análisis de sensibilidad de las pérdidas
+\small
+En los flujos desbalanceados se pierden 100 pacientes tratados y 20 controles. El
+resultado por rama depende de lo que *supongamos* que les pasó:
+
+\footnotesize
+#+ATTR_LATEX: :booktabs t :align >{\raggedright\arraybackslash\leavevmode}p{6.2cm}rrr :placement [H]
+| Supuesto sobre las pérdidas                                   | $R_1$  | $R_0$  | $RR$ |
+|---------------------------------------------------------------+--------+--------+------|
+| Siguen vivas (análisis ingenuo)                               | 11,0 % | 19,4 % | 0,57 |
+|---------------------------------------------------------------+--------+--------+------|
+| Tienen el mismo riesgo que el resto de su rama (tasas)        | 12,2 % | 19,7 % | 0,62 |
+|---------------------------------------------------------------+--------+--------+------|
+| Mejor caso: mueren las 20 de $G_0$ y ninguna de $G_1$         | 11,0 % | 23,4 % | 0,47 |
+|---------------------------------------------------------------+--------+--------+------|
+| Peor caso: mueren las 100 de $G_1$ y ninguna de $G_0$         | 31,0 % | 19,4 % | 1,60 |
+
+\small
+Si la conclusión cambia entre el mejor y el peor caso, las pérdidas son demasiadas
+para estar tranquilos: ningún cálculo sustituye a un buen seguimiento.
+
+#+begin_notes
+- *Ampliación. Para qué sirve:* responder a «¿y si los que se perdieron murieron?». Úsala si sale la pregunta en el ejercicio 1.3.
+- *Qué es:* repetir el cálculo con supuestos distintos sobre lo que no sabemos y ver si cambia la conclusión.
+- *Cómo leer la tabla:* todas las filas usan los mismos datos del 1.3. Solo cambia lo que se supone de los 120 perdidos.
+- *Mejor caso para el fármaco:* mueren los 20 controles perdidos y ningún tratado. $55/500 = 11{,}0\%$ y $(97 + 20)/500 = 23{,}4\%$: $RR = 0{,}47$. *Peor caso:* al revés. $(55 + 100)/500 = 31{,}0\%$ y $97/500 = 19{,}4\%$: $RR = 1{,}60$.
+- *Conclusión:* del 0,47 al 1,60. El fármaco podría ser muy bueno o perjudicial. Con un 20 % de pérdidas en una rama no se puede estar seguro, y ningún cálculo lo arregla.
+- *Matiz:* los extremos son poco creíbles, pero marcan los límites. Si hasta en el peor caso el fármaco fuera mejor, el resultado sería sólido.
+#+end_notes
+
+** Imputar las pérdidas por emparejamiento
+#+ATTR_LATEX: :width .74\textwidth
+[[./g/fig_emparejamiento.pdf]]
+
+\footnotesize
+- A cada paciente perdido se le busca otro *parecido* (misma rama, tratamiento, edad,
+  gravedad...) que siguiera en el estudio, y se le asigna lo que le pasó después.
+- Se repite varias veces con parejas distintas y se combinan los resultados
+  (*imputación múltiple*).
+- Solo vale si, entre pacientes parecidos, perderse *no depende del pronóstico*.
+
+#+begin_notes
+- *Ampliación. Para qué sirve:* explicar qué hacen los estadísticos cuando faltan datos.
+- *Qué es imputar:* rellenar un dato que falta con un valor razonable. No crea información: copia lo que pasó en pacientes parecidos.
+- *Cómo leer la figura:* cada línea es un paciente. Al de color naranja se le deja de ver en el mes 6. Se busca, entre los que siguieron, el más parecido en edad y gravedad (el de 67 años y clase III), y se le asigna lo que le pasó a ese.
+- *Por qué se repite:* con una sola pareja se fingiría una seguridad que no hay. Se hace muchas veces con parejas distintas y se combinan los resultados: *imputación múltiple*.
+- *Con los datos del 1.3* se añadirían unas 5 muertes entre los 100 tratados y 2 entre los 20 controles: $60/500 = 12{,}0\%$ y $99/500 = 19{,}8\%$; $RR = 0{,}61$. Casi lo mismo que la ITT con tasas (0,62).
+- *Cuándo falla:* si se perdieron los que iban peor por motivos que no están anotados.
+#+end_notes
+
+** Corregir el análisis por protocolo: comparar iguales
+\small
+En el ejercicio 1.4 cambiaban de rama sobre todo los más graves. ¿Y si comparamos a cada
+cumplidor con controles de su *misma gravedad*?
+
+\footnotesize
+#+ATTR_LATEX: :booktabs t :align lrrr :placement [H]
+|                   | Siguen tratados ($n_{1,1}$) | Siguen en control ($n_{0,0}$) | $RR$ |
+|-------------------+-------------------------+---------------------+------|
+| Graves            | 12 / 40 = 30 %          | 54 / 90 = 60 %      | 0,50 |
+|-------------------+-------------------------+---------------------+------|
+| No graves         | 18 / 360 = 5 %          | 40 / 400 = 10 %     | 0,50 |
+|-------------------+-------------------------+---------------------+------|
+| Todos, sin separar | 30 / 400 = 7,5 %       | 94 / 490 = 19 %     | 0,39 |
+
+\small
+- Separados por gravedad, recuperamos el efecto real: RR = 0,50.
+- Juntos, se exagera: solo hay un 10 % de graves entre los que siguen tratados y un 18 %
+  entre los que siguen en control.
+- *Emparejar* es lo mismo con varias características a la vez. Solo corrige lo que
+  hemos *medido*; el sorteo equilibra también lo que no.
+
+#+begin_notes
+- *Ampliación. Para qué sirve:* mostrar que el error del ejercicio 1.4 se puede corregir, *si se ha medido la gravedad*. Buena para grupos rápidos.
+- *Cómo leer la tabla:* primero, fila a fila. Graves con graves: 30 % frente a 60 %. No graves con no graves: 5 % frente a 10 %. En las dos, $RR = 0{,}50$, la verdad. La última fila los mezcla y da 0,39.
+- *Por qué la mezcla engaña:* entre los que siguen tratados hay un 10 % de graves y entre los que siguen en control, un 18 %. Una parte de la ventaja es solo que están menos enfermos.
+- *Es confusión:* el sorteo la había eliminado y la falta de adherencia la ha vuelto a meter. Al separar por gravedad (*estratificar*) se quita, como se hace en un estudio de cohortes.
+- *Emparejar* es la misma idea con varias características a la vez.
+- *Por qué no basta y la ITT sigue siendo el análisis principal:* solo se corrige lo que se ha medido. Si no se anotó la gravedad al empezar, no hay forma de saberlo.
+#+end_notes

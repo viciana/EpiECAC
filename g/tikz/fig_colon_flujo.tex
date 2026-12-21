@@ -1,0 +1,36 @@
+% Diapositiva «El ensayo en un esquema».  Sorteo y no elegibles, Moertel 1990;
+% fallecidos y vivos, datos públicos (survival::colon).
+\documentclass[11pt,tikz,border=2pt]{standalone}
+\input{T8_estilo}
+\definecolor{levami}{HTML}{2E9E4F}
+\begin{document}
+\begin{tikzpicture}[
+  nd/.style={circle, draw=#1, text=#1, fill=white, line width=1pt, minimum size=.85cm, inner sep=0pt, font=\normalsize},
+  res/.style={nd=#1, minimum size=.62cm, font=\scriptsize},
+  fl/.style={-{Stealth[length=2mm]}, draw=#1, line width=1.7pt, draw opacity=.6, shorten >=1pt, shorten <=1pt},
+  et/.style={font=\scriptsize, align=center}, fase/.style={font=\scriptsize\itshape, text=black!65, align=center},
+  num/.style={font=\scriptsize\bfseries, text=#1, anchor=west, inner sep=2pt}]
+  \node[nd=black] (n) at (0,0) {$n$};
+  \node[et, below=1pt of n] {Estadio C\\ 971};
+  \foreach \g/\c/\y/\nom/\s/\e/\t/\m/\v in {
+      0/control/2/Control/327/12/315/168/147,
+      1/levami/0/Lev/328/18/310/161/149,
+      2/tratado/-2/Lev+5-FU/316/12/304/123/181}{
+    \node[nd=\c] (G\g) at (2.5,\y) {$G_\g$};
+    \ifnum\g=0 \node[et, text=\c, above=0pt of G\g] {\nom: \s};\else\node[et, text=\c, below=0pt of G\g] {\nom: \s};\fi
+    \node[nd=\c] (N\g) at (5.5,\y) {$n_\g$};
+    \node[et, text=\c, below=0pt of N\g] {analizados: \textbf{\t}};
+    \node[res=\c, fill=\c!22] (P\g) at (8.1,\y+.42) {$n_\g^{+}$};
+    \node[res=censura, dashed] (M\g) at (8.1,\y-.42) {$C_\g$};
+    \node[num=\c] at (P\g.east) {\m};
+    \node[num=censura] at (M\g.east) {\v};
+    \draw[fl=\c] (n) -- (G\g);
+    \draw[fl=\c] (G\g) -- node[above, font=\scriptsize, text=black!70, inner sep=2pt] {$-$\e} (N\g);
+    \draw[fl=\c] (N\g) -- (P\g); \draw[fl=censura, dashed] (N\g) -- (M\g);}
+  \node[font=\scriptsize, anchor=west, align=left] at (9.2,1.5) {$n_i^{+}$: han\\ fallecido};
+  \node[font=\scriptsize, anchor=west, align=left, text=censura] at (9.2,-.1)
+     {$C_i$: \textbf{censuras}.\\ Siguen vivos en\\ el último control;\\ después, no\\ sabemos};
+  \foreach \x/\t in {1.25/Sorteo, 4.0/{No elegibles}, 6.85/{Cierre del\\ seguimiento}}{
+    \node[fase] at (\x,3.1) {\t}; \draw[black!25, dashed] (\x,2.72) -- (\x,-2.75);}
+\end{tikzpicture}
+\end{document}

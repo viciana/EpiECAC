@@ -1,0 +1,129 @@
+% Estilo común de las tablas (presentación, ficha y guía).
+% En cada tabla, la primera \midrule (bajo la cabecera) es gruesa y negra; las
+% siguientes, que en org son las líneas |---| entre filas, salen finas y grises.
+% \gruesa: línea gruesa en medio de una tabla, para separar bloques.
+\usepackage{booktabs,colortbl}
+\definecolor{filatabla}{gray}{.75}
+\newcommand{\fina}{\arrayrulecolor{filatabla}\specialrule{.3pt}{1.5pt}{1.5pt}\arrayrulecolor{black}}
+\newcount\filastabla
+\let\topruleoriginal\toprule
+\let\gruesa\midrule
+\def\toprule{\noalign{\global\filastabla=0 }\topruleoriginal}
+\def\midrule{\noalign{\global\advance\filastabla by 1 }\ifnum\filastabla=1 \expandafter\gruesa\else\expandafter\fina\fi}
+% Plantillas para rellenar: \hueco{ancho} casilla en blanco; \relleno{ancho}{dato} casilla con dato.
+\definecolor{huecofondo}{RGB}{245,245,255}
+\definecolor{huecoborde}{gray}{.65}
+\newcommand{\altohueco}{11pt}\newcommand{\bajahueco}{-3.6mm}   % para casillas más bajas, redefinir los dos
+\newcommand{\hueco}[1]{\fcolorbox{huecoborde}{huecofondo}{\rule[-2pt]{0pt}{\altohueco}\hspace{#1}}}
+\newcommand{\relleno}[2]{\fcolorbox{huecoborde}{white}{\rule[-2pt]{0pt}{\altohueco}\makebox[#1][c]{#2}}}
+\newcommand{\huecodos}[1]{\smash{\raisebox{\bajahueco}{\hueco{#1}}}}   % casilla común a dos filas
+% Plantilla del ejercicio 1.1 (frecuencias, razones y diferencias)
+\newcommand{\plantillaideal}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Rama & $n_i$ & $n_i^{+}$ & $n_i^{-}$ & Pers.-año & $R_i$ & $\lambda_i$ & $V_i$\\
+\midrule
+$G_1$ & \relleno{8mm}{500} & \relleno{8mm}{50} & \relleno{8mm}{450} & \hueco{10mm} & \hueco{11mm} & \hueco{11mm} & \hueco{11mm}\\ \fina
+$G_0$ & \relleno{8mm}{500} & \relleno{8mm}{100} & \relleno{8mm}{400} & \hueco{10mm} & \hueco{11mm} & \hueco{11mm} & \hueco{11mm}\\
+\bottomrule
+\end{tabular}}
+\newcommand{\plantillamedidas}[3]{%
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Medida & Cálculo & Valor\\
+\midrule
+#1 & \hueco{18mm} & \hueco{11mm}\\ \fina
+#2 & \hueco{18mm} & \hueco{11mm}\\ \fina
+#3 & \hueco{18mm} & \hueco{11mm}\\
+\bottomrule
+\end{tabular}}
+% Plantilla de los ejercicios 1.2 y 1.3: \plantillaensayo{muertes en G1}{muertes en G0}
+\newcommand{\dosfilas}[5]{%  análisis, muertes G1, muertes G0, denominador (casilla), tasa (casilla)
+#1 & $G_1$ & #2 & #4 & #5 & \hueco{9mm} & \huecodos{8mm} & \huecodos{9mm} & \huecodos{8mm}\\[1pt]
+ & $G_0$ & #3 & #4 & #5 & \hueco{9mm} & & &\\}
+\newcommand{\plantillaensayo}[2]{%
+\begin{tabular}{@{}llccccccc@{}}
+\toprule
+Análisis & Rama & Mueren & Pers. o PT & $\lambda_i$ & $R_i$ & $RR$ & $RRA$ & $NNT$\\
+\midrule
+\dosfilas{Ingenuo}{\relleno{8mm}{#1}}{\relleno{8mm}{#2}}{\relleno{11mm}{500}}{--} \fina
+\dosfilas{ITT}{\hueco{8mm}}{\hueco{8mm}}{\hueco{11mm}}{\hueco{9mm}} \fina
+\dosfilas{Por protocolo}{\hueco{8mm}}{\hueco{8mm}}{\hueco{11mm}}{\hueco{9mm}}
+\bottomrule
+\end{tabular}}
+% Plantilla del ejercicio 1.4 (sin pérdidas): grupos y análisis
+\newcommand{\filagrupo}[5]{$n_{#1}$ & #2 & \relleno{8mm}{#3} & \relleno{8mm}{#4} & \relleno{8mm}{#5} & \hueco{11mm} & \hueco{11mm}\\}
+\newcommand{\plantillagrupos}{%
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Grupo & & Personas & Graves & Mueren & \% de graves & Riesgo\\
+\midrule
+\filagrupo{1,1}{siguen tratados}{400}{40}{30} \fina
+\filagrupo{1,0}{discontinuación}{100}{60}{40} \fina
+\filagrupo{0,0}{siguen en control}{490}{90}{94} \fina
+\filagrupo{0,1}{cruce}{10}{10}{3}
+\bottomrule
+\end{tabular}}
+\newcommand{\dosfilasriesgo}[3]{%  análisis, personas G1, personas G0
+#1 & $G_1$ & \hueco{8mm} & #2 & \hueco{9mm} & \huecodos{8mm} & \huecodos{9mm} & \huecodos{8mm}\\[1pt]
+ & $G_0$ & \hueco{8mm} & #3 & \hueco{9mm} & & &\\}
+\newcommand{\plantillagraves}{%
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+Análisis & Rama & Mueren & Personas & $R_i$ & $RR$ & $RRA$ & $NNT$\\
+\midrule
+\dosfilasriesgo{ITT}{\relleno{9mm}{500}}{\relleno{9mm}{500}} \fina
+\dosfilasriesgo{Por protocolo}{\hueco{9mm}}{\hueco{9mm}}
+\bottomrule
+\end{tabular}}
+% Plantillas del ejemplo 2 (levamisol).  Cifras: T8_comprueba_colon.R
+\newcommand{\plantillacensura}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+ & & Han & Censurados & Vivos al & Riesgo de morir & Riesgo de morir & \\
+Rama & $n_i$ & muerto & antes & plazo & con censurados & sin censurados & Difer.\\
+\midrule
+\multicolumn{8}{@{}l}{\textbf{A 7 años (364 semanas)}}\\[2pt]
+$G_2$ Lev+5-FU & \relleno{6mm}{304} & \relleno{6mm}{122} & \relleno{6mm}{130} & \relleno{6mm}{52} & \hueco{12mm} & \hueco{12mm} & \hueco{9mm}\\ \fina
+$G_0$ Control & \relleno{6mm}{315} & \relleno{6mm}{166} & \relleno{6mm}{106} & \relleno{6mm}{43} & \hueco{12mm} & \hueco{12mm} & \hueco{9mm}\\
+\gruesa
+\multicolumn{8}{@{}l}{\textbf{A 5 años (260 semanas)}}\\[2pt]
+$G_2$ Lev+5-FU & \relleno{6mm}{304} & \relleno{6mm}{111} & \relleno{6mm}{6} & \relleno{6mm}{187} & \hueco{12mm} & \hueco{12mm} & \hueco{9mm}\\ \fina
+$G_0$ Control & \relleno{6mm}{315} & \relleno{6mm}{149} & \relleno{6mm}{4} & \relleno{6mm}{162} & \hueco{12mm} & \hueco{12mm} & \hueco{9mm}\\
+\bottomrule
+\end{tabular}}
+\newcommand{\plantillatasas}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Rama & Año 1 & Año 2 & Año 3 & Año 4 & Año 5 & Suma 1-3 & Suma 1-5\\
+\midrule
+$G_2$ Lev+5-FU & \relleno{8mm}{8,5} & \relleno{8mm}{13,3} & \relleno{8mm}{7,7} & \relleno{8mm}{8,8} & \relleno{8mm}{7,1} & \hueco{10mm} & \hueco{10mm}\\ \fina
+$G_0$ Control & \relleno{8mm}{7,5} & \hueco{8mm} & \relleno{8mm}{15,4} & \relleno{8mm}{14,8} & \relleno{8mm}{7,0} & \hueco{10mm} & \hueco{10mm}\\
+\bottomrule
+\end{tabular}}
+\newcommand{\plantillariesgos}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & & \multicolumn{2}{c}{A 5 años} & \multicolumn{2}{c}{A 3 años}\\
+Rama & Tasa total & Por tramos & Una sola tasa & Por tramos & Una sola tasa\\
+\midrule
+$G_2$ Lev+5-FU & \relleno{9mm}{8,2} & \hueco{13mm} & \hueco{13mm} & \hueco{13mm} & \hueco{13mm}\\ \fina
+$G_0$ Control & \relleno{9mm}{12,1} & \hueco{13mm} & \hueco{13mm} & \hueco{13mm} & \hueco{13mm}\\
+\bottomrule
+\end{tabular}}
+\newcommand{\plantillacurva}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Rama & $S(t)$ & $R(t)$ & $RR$ & $RRR$ & $RRA$ & $NNT$\\
+\midrule
+\multicolumn{7}{@{}l}{\textbf{A 5 años (260 semanas)}}\\[2pt]
+$G_2$ Lev+5-FU & \hueco{10mm} & \hueco{10mm} & \hueco{10mm} & \hueco{10mm} & \hueco{10mm} & \hueco{10mm}\\ \fina
+$G_1$ Lev & \hueco{10mm} & \hueco{10mm} & \hueco{10mm} & \hueco{10mm} & \hueco{10mm} & \hueco{10mm}\\ \fina
+$G_0$ Control & \hueco{10mm} & \hueco{10mm} & 1 & -- & -- & --\\
+\gruesa
+\multicolumn{7}{@{}l}{\textbf{A 7 años (364 semanas)}}\\[2pt]
+$G_2$ Lev+5-FU & \hueco{10mm} & \hueco{10mm} & \hueco{10mm} & \hueco{10mm} & \hueco{10mm} & \hueco{10mm}\\ \fina
+$G_1$ Lev & \hueco{10mm} & \hueco{10mm} & \hueco{10mm} & \hueco{10mm} & \hueco{10mm} & \hueco{10mm}\\ \fina
+$G_0$ Control & \hueco{10mm} & \hueco{10mm} & 1 & -- & -- & --\\
+\bottomrule
+\end{tabular}}

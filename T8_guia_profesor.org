@@ -1,0 +1,658 @@
+#+TITLE: Tema 8. Estudios experimentales: guía del profesor
+#+AUTHOR:
+#+DATE: Epidemiología e Investigación en Salud, curso 2026-27. No distribuir al alumnado
+#+LANGUAGE: es
+#+OPTIONS: toc:nil num:nil ^:{} H:3 author:nil
+#+LATEX_CLASS: article
+#+LATEX_CLASS_OPTIONS: [10pt,a4paper]
+#+LATEX_HEADER: \usepackage[hmargin=2cm,vmargin=1.8cm]{geometry}
+#+LATEX_HEADER: \usepackage[spanish,es-tabla,es-noshorthands]{babel}
+#+LATEX_HEADER: \usepackage{mathpazo,enumitem,titlesec,titling,caption,float,tabularx}
+#+LATEX_HEADER: \input{T8_tablas}
+#+LATEX_HEADER: \setlength{\droptitle}{-1.6cm} \posttitle{\par\end{center}\vspace{-8pt}} \postauthor{\end{tabular}\par\end{center}\vspace{-12pt}} \postdate{\par\end{center}\vspace{-12pt}}
+#+LATEX_HEADER: \setlist{nosep,leftmargin=*} \setlength{\parindent}{0pt} \setlength{\parskip}{4pt}
+#+LATEX_HEADER: \titlespacing*{\section}{0pt}{10pt}{2pt} \titlespacing*{\subsection}{0pt}{8pt}{1pt}
+#+LATEX_HEADER: \titleformat*{\section}{\large\bfseries} \titleformat*{\subsection}{\normalsize\bfseries}
+#+LATEX_HEADER: \titleformat*{\subsubsection}{\normalsize\itshape\bfseries} \titlespacing*{\subsubsection}{0pt}{6pt}{1pt}
+#+LATEX_HEADER: \captionsetup{font=small,skip=3pt} \setlength{\intextsep}{6pt}
+#+LATEX_HEADER: \hypersetup{colorlinks=true,urlcolor=blue,linkcolor=black}
+
+* 1. Para empezar
+
+** Qué es esta guía
+
+Está escrita para quien va a dar el seminario *sin haber preparado el material*. No hace falta ser
+experto en epidemiología: basta con haber estudiado el tema 8 y dedicar una tarde a prepararlo. Si
+algo no se entiende, el fallo es de la guía: anótalo y dilo.
+
+*En tres frases, el seminario:* se sortea para que los dos grupos sean iguales al empezar (partes 1 a
+3). Esa igualdad se puede perder si los pacientes no cumplen el tratamiento o dejan de venir (ejemplo
+1). Y cuando a cada paciente se le ha seguido un tiempo distinto, hay que contar ese tiempo para medir
+bien el efecto (ejemplo 2).
+
+** Qué documento sirve para qué
+
+#+ATTR_LATEX: :booktabs t :placement [H] :font \small :align lp{4.4cm}p{6.6cm}
+| Documento                   | Para quién                       | Cómo se usa                                           |
+|-----------------------------+----------------------------------+-------------------------------------------------------|
+| =T8_presentacion.pdf=       | La clase                         | Se proyecta. 62 diapositivas y 5 de anexo             |
+|-----------------------------+----------------------------------+-------------------------------------------------------|
+| =T8_presentacion_notas.pdf= | Solo para ti                     | Cada página lleva la diapositiva y, a su derecha, qué decir, preguntas con su respuesta y errores frecuentes |
+|-----------------------------+----------------------------------+-------------------------------------------------------|
+| =T8_ficha_cuaderno.pdf=     | Una copia por alumno             | Enunciados (2 páginas) y plantillas para rellenar (2 páginas) |
+|-----------------------------+----------------------------------+-------------------------------------------------------|
+| =T8_presentacion_editable= | Solo si quieres cambiar algo | Ficheros =.pptx= y =.odp=. La misma presentación, con sus notas, para PowerPoint o LibreOffice |
+|-----------------------------+----------------------------------+-------------------------------------------------------|
+| Esta guía                   | Solo para ti                     | Se lee antes: conceptos, organización, soluciones paso a paso y preguntas difíciles |
+
+*Si modificas la versión editable,* guárdala con otro nombre. Se pueden cambiar textos, tablas, fórmulas y notas; las figuras son
+imágenes. Procura no añadir ni quitar diapositivas en medio, porque esta guía y las notas las citan por su número. Si encuentras
+un error, avisa: los cambios que hagas ahí no pasan al original.
+
+En esta guía, «D30» es la diapositiva 30 y «1.2.3», la pregunta 3 del ejercicio 1.2.
+
+** Cómo prepararlo
+
+*Unos días antes (2 o 3 horas).*
+1. Lee el apartado 3, «Los conceptos», con la presentación al lado.
+2. Haz *tú* los ejercicios con la ficha en blanco, sin mirar las soluciones. Es lo que más ayuda: sabrás
+   dónde se van a atascar. Empieza por el 1.1, el 1.3 y el 2.2.
+3. Compara con las soluciones de los apartados 4 y 5.
+4. Pasa el PDF de notas de principio a fin, diciendo en voz alta las frases de «Qué decir».
+5. Lee las preguntas difíciles (apartado 7).
+
+*Si solo tienes una hora:* apartado 2, las notas de D8, D22, D30, D31, D51 y D57, y las soluciones de los
+ejercicios 1.4 y 2.1.
+
+*El día de la clase:* fichas impresas, a ser posible a doble cara; pizarra y dos colores; un reloj a la vista;
+puntero. Comprueba en el proyector que se leen bien D54 y D57, las de letra más pequeña. Si el
+ordenador admite dos pantallas, las notas se pueden ver en la tuya con el visor =pdfpc= (orden ~pdfpc --notes=right T8_presentacion_notas.pdf~); si no, llévalas impresas.
+
+*En el aula:* coloca a los alumnos por parejas. Avisa desde el principio de que necesitan una calculadora con la
+tecla $e^x$; la del móvil suele mostrarla al girarlo.
+
+* 2. Plan de la sesión
+
+** Versión de 3 horas
+
+#+ATTR_LATEX: :booktabs t :placement [H] :font \small :align rlp{5.6cm}p{5.4cm}
+| Min | Diapositivas | Qué haces tú                                     | Qué hacen ellos                             |
+|-----+--------------+--------------------------------------------------+---------------------------------------------|
+|   5 | D1-D3        | Presentas la sesión y los objetivos              | Forman parejas y sacan la calculadora       |
+|-----+--------------+--------------------------------------------------+---------------------------------------------|
+|  15 | D4-D9        | Por qué se sortea                                | Responden preguntas                         |
+|-----+--------------+--------------------------------------------------+---------------------------------------------|
+|  20 | D10-D17      | Cómo se organiza un ensayo y qué puede fallar    | Repasan la teoría                           |
+|-----+--------------+--------------------------------------------------+---------------------------------------------|
+|  15 | D18-D24      | Con qué números se mide el efecto                | Apuntan el ejemplo de la pizarra            |
+|-----+--------------+--------------------------------------------------+---------------------------------------------|
+|  19 | D25-D29      | Presentas el ensayo ideal                        | *Ejercicio 1.1* (10) y corrección (5)       |
+|-----+--------------+--------------------------------------------------+---------------------------------------------|
+|   7 | D30-D31      | Los tres caminos y las formas de analizar        | Votan qué análisis prefieren                |
+|-----+--------------+--------------------------------------------------+---------------------------------------------|
+|  19 | D32-D39      | Presentas los dos casos (6)                      | *Ejercicios 1.2 y 1.3*, media clase cada uno (9), y comparación (4) |
+|-----+--------------+--------------------------------------------------+---------------------------------------------|
+|  15 | D40-D42      | Presentas el caso de los graves (3)              | *Ejercicio 1.4* (7) y discusión (5)         |
+|-----+--------------+--------------------------------------------------+---------------------------------------------|
+|  13 | D43-D51      | El ensayo real, los datos y la censura           | Interpretan la figura de D51                |
+|-----+--------------+--------------------------------------------------+---------------------------------------------|
+|   9 | D52-D53      | Repartes por mitades                             | *Ejercicio 2.1* (5) y discusión (4)         |
+|-----+--------------+--------------------------------------------------+---------------------------------------------|
+|  13 | D54-D56      | Las tasas año a año (2)                          | *Ejercicio 2.2* (7) y corrección (4)        |
+|-----+--------------+--------------------------------------------------+---------------------------------------------|
+|  10 | D57-D59      | La curva de Kaplan-Meier                         | Leen valores contigo                        |
+|-----+--------------+--------------------------------------------------+---------------------------------------------|
+|  15 | D60-D62      | Resumes los métodos (3)                          | *Ejercicio 2.3* (7) y corrección (5)        |
+|-----+--------------+--------------------------------------------------+---------------------------------------------|
+|   5 | D3           | Cierre: vuelves a los objetivos                  | Una frase por objetivo                      |
+
+Si la clase lo admite, un descanso de 5 o 10 minutos queda bien después del ejercicio 1.4 (minuto 115).
+
+*Puntos de control.* En el minuto 55 deberías estar empezando el ejemplo 1; en el 115, el ejemplo 2; en el 150, la curva
+de D57.
+
+*Si vas con retraso,* recorta en este orden: D11, D16 y D17 (que las lean); D45 y D49; la pregunta 2.2.4; el ejercicio 1.2 (haz
+solo el 1.3 y dicta los resultados del 1.2). *No recortes* D30, D31, el ejercicio 1.4, D51 ni D57.
+
+*Si te sobra tiempo:* las diapositivas del anexo (D64-D67), sobre todo la D67 después del ejercicio 1.4.
+
+** Versión de 2 horas
+
+Los ejercicios 1.2, 1.3 y 2.2 se hacen en casa, con la ficha.
+
+#+ATTR_LATEX: :booktabs t :placement [H] :font \small :align rl
+| Min | Contenido                                                                                 |
+|-----+-------------------------------------------------------------------------------------------|
+|   5 | Presentación (D1-D3)                                                                      |
+|-----+-------------------------------------------------------------------------------------------|
+|   8 | Por qué se sortea: solo D5, D6, D8 y D9                                                   |
+|-----+-------------------------------------------------------------------------------------------|
+|   8 | Diseño: solo D13 y D15                                                                    |
+|-----+-------------------------------------------------------------------------------------------|
+|  10 | Métricas: D20, D22 y D23                                                                  |
+|-----+-------------------------------------------------------------------------------------------|
+|  41 | Ejemplo 1: ejercicio 1.1 (19), D30 y D31 (7) y ejercicio 1.4 (15)                         |
+|-----+-------------------------------------------------------------------------------------------|
+|  44 | Ejemplo 2: D43-D51 (13), ejercicio 2.1 (9), D57-D59 (10) y ejercicio 2.3 (12)             |
+|-----+-------------------------------------------------------------------------------------------|
+|   4 | Cierre y encargo de los ejercicios para casa                                              |
+
+Antes del 1.4 hay que contar el resultado del 1.3, porque la pregunta 1.4.4 se apoya en él: «cuando quien deja el
+tratamiento es igual que los demás, el análisis por protocolo da el RR correcto, 0,50».
+
+** Cómo llevar los ejercicios
+
+- *Lee las preguntas en voz alta* y pregunta si se entienden antes de poner el reloj en marcha. Después proyecta la plantilla.
+- *Pasea entre las mesas* desde el primer minuto. Mira el primer número que escriben: casi todos los errores empiezan ahí.
+- *No des la solución a una pareja atascada:* hazle la pregunta de «Si se atascan», que está en las notas.
+- *Corrige con sus resultados, no con los tuyos.* Pide a una pareja que dicte y a otra que diga si le ha salido lo mismo.
+- *Acepta diferencias de redondeo* de un decimal, o de una unidad en el NNT.
+- *Cuando trabajen por mitades,* reserva siempre unos minutos para que cada mitad cuente lo suyo. Sin esa puesta en común,
+  cada uno se lleva medio ejercicio.
+- *Si alguien pregunta algo que no sabes,* di que lo miras y se lo contestas. Es mejor que improvisar.
+
+* 3. Los conceptos, explicados
+
+Es lo que tienes que dominar para dar la clase con seguridad. Cada apartado termina con la frase que conviene que se
+lleven los alumnos.
+
+** Por qué se sortea (D5-D9)
+
+Un paciente toma un fármaco y mejora. Para saber si ha sido el fármaco tendríamos que ver qué le habría pasado, a él y en ese mismo
+momento, sin tomarlo. A ese resultado que no ocurrió se le llama *contrafactual*, y no se puede ver nunca.
+
+En grupos sí hay solución. Si dos grupos son *intercambiables*, es decir, si se parecen tanto que daría igual a cuál de los dos tratar,
+el que no se trata nos enseña lo que le habría pasado al otro. ¿Cómo se consiguen grupos así? Dejando que decida el azar. Si decide
+el médico, tratará a unos y no a otros por algún motivo (los ve más graves, más jóvenes, más dispuestos), y ese motivo se
+mezclará con el efecto del fármaco.
+
+El sorteo reparte por igual *todo*: lo que hemos medido y lo que no. Es su gran ventaja frente a cualquier cálculo estadístico, que solo puede
+corregir lo que se anotó. Tiene dos límites. Con pocos pacientes puede salir desequilibrado por azar. Y solo iguala los grupos *el primer
+día*: lo que pase después puede volver a hacerlos distintos.
+
+*Para llevarse:* «Se sortea para que la única diferencia entre los dos grupos sea el tratamiento».
+
+** Asignación oculta y ciego (D14 y D15)
+
+Se confunden mucho, y protegen de cosas distintas en momentos distintos.
+
+#+ATTR_LATEX: :booktabs t :placement [H] :font \small :align lp{6.2cm}p{6.2cm}
+|                 | Asignación oculta                                                      | Ciego (enmascaramiento)                              |
+|-----------------+------------------------------------------------------------------------+------------------------------------------------------|
+| Cuándo actúa    | Antes de sortear a cada paciente                                       | Después, durante todo el ensayo                      |
+|-----------------+------------------------------------------------------------------------+------------------------------------------------------|
+| Qué se oculta   | La rama que le va a tocar al siguiente                                 | La rama en la que está cada uno                      |
+|-----------------+------------------------------------------------------------------------+------------------------------------------------------|
+| A quién         | A quien recluta                                                        | Al paciente, al médico, a quien valora el resultado  |
+|-----------------+------------------------------------------------------------------------+------------------------------------------------------|
+| Qué evita       | Que se elija a quién incluir (selección)                               | Que se mida distinto en cada rama (información)      |
+|-----------------+------------------------------------------------------------------------+------------------------------------------------------|
+| ¿Siempre es posible? | Sí                                                                | No: no en cirugía, ni con goteros frente a nada      |
+
+*Para llevarse:* «Un ensayo abierto puede, y debe, tener asignación oculta».
+
+** Riesgo, tasa y personas-tiempo (D20-D22)
+
+- El *riesgo* es una proporción: de los que empezaron, qué parte ha tenido el evento en un plazo. Siempre lleva plazo.
+- La *tasa* es una velocidad: cuántos eventos aparecen por cada unidad de tiempo vivido entre todos. No necesita que se haya
+  seguido a todos el mismo tiempo.
+- Las *personas-tiempo* (PT) son la suma del tiempo que se ha observado a cada uno.
+
+*Un ejemplo pequeño, para la pizarra.* Se sigue a cuatro personas. Ana, 1 año, viva. Luis muere a los 6 meses. Eva se muda a los 6 meses y no se
+sabe más. Juan, 1 año, vivo. Personas-tiempo: $1 + 0{,}5 + 0{,}5 + 1 = 3$ personas-año. Tasa: $1/3 = 0{,}33$, es decir, 33 muertes por 100
+personas-año. ¿Y el riesgo a 1 año? No se puede calcular dividiendo, porque no sabemos si Eva murió: ¿1 de 4 o 1 de 3?
+
+*Cómo se pasa de la tasa al riesgo.* Con $R = 1 - e^{-\lambda t}$. Aquí, $1 - e^{-0{,}33} = 28\%$, un valor entre 1 de 4 (25 %) y 1 de 3 (33 %). La
+fórmula supone que la tasa es la misma durante todo el periodo. Si cambia mucho, se hace por tramos.
+
+*Cómo se teclea.* Para $\lambda = 0{,}22$ y $t = 1$: 0,22; cambio de signo; tecla $e^x$ (sale 0,80); y 1 menos eso, 0,20. En una hoja de cálculo en español,
+~=1-EXP(-0,22)~.
+
+*Para llevarse:* «Si a todos se los sigue igual, riesgo. Si no, tasa, y de ella se saca el riesgo».
+
+** Las medidas de efecto (D23 y D24)
+
+Con 20 muertes de cada 100 sin tratar y 10 de cada 100 tratados:
+
+#+ATTR_LATEX: :booktabs t :placement [H] :font \small :align llp{7.6cm}
+| Medida | Cálculo               | Cómo se dice                                                                       |
+|--------+-----------------------+------------------------------------------------------------------------------------|
+| RR     | $10/20 = 0{,}50$      | Los tratados tienen la mitad de riesgo                                             |
+|--------+-----------------------+------------------------------------------------------------------------------------|
+| RRR    | $1 - 0{,}50 = 50\%$   | El tratamiento evita la mitad de las muertes que habría habido                     |
+|--------+-----------------------+------------------------------------------------------------------------------------|
+| RRA    | $20 - 10 = 10$ puntos | De cada 100 tratados, 10 muertes menos                                             |
+|--------+-----------------------+------------------------------------------------------------------------------------|
+| NNT    | $1/0{,}10 = 10$       | Hay que tratar a 10, durante ese tiempo, para que haya una muerte menos            |
+
+El RR y la RRR son *relativas*: dicen cuánto cambia el riesgo, pero no si era grande o pequeño. La RRA y el NNT son *absolutas*: dicen a cuánta gente
+beneficia. El mismo RR de 0,50 da un NNT de 10 si sin tratar muere el 20 %, y de 100 si muere el 2 %. Por eso para decidir hacen falta las dos.
+
+El NNT se redondea *hacia arriba* (11,4 pasa a 12), para no prometer más de lo que hay, y siempre se dice el plazo y con qué se compara.
+
+*Para llevarse:* «Desconfía de un porcentaje de reducción si no te dicen de qué riesgo se partía».
+
+** Dos cosas que no hay que confundir (D30)
+
+#+ATTR_LATEX: :booktabs t :placement [H] :font \small :align lp{6.2cm}p{6.2cm}
+|                    | Falta de adherencia                                      | Pérdida de seguimiento                                |
+|--------------------+----------------------------------------------------------+-------------------------------------------------------|
+| Qué ha pasado      | No toma el tratamiento que le tocó                       | Deja de venir                                         |
+|--------------------+----------------------------------------------------------+-------------------------------------------------------|
+| ¿Sabemos si muere? | *Sí*                                                     | *No*: es una censura                                  |
+|--------------------+----------------------------------------------------------+-------------------------------------------------------|
+| Tipos              | Discontinuación ($n_{1,0}$) y cruce ($n_{0,1}$)          | Pérdida ($C_i$). La *censura administrativa*, seguir vivo cuando acaba el estudio, tampoco nos dice qué pasa después |
+|--------------------+----------------------------------------------------------+-------------------------------------------------------|
+| Qué se hace        | Se le cuenta en su rama: *intención de tratar*           | Se cuenta el *tiempo* que se le vio: tasas o Kaplan-Meier |
+|--------------------+----------------------------------------------------------+-------------------------------------------------------|
+| Dónde se trabaja   | Ejercicios 1.2, 1.3 y 1.4                                | Ejercicios 1.2, 1.3 y todo el ejemplo 2               |
+
+*Para llevarse:* «Dejar el tratamiento no es dejar el estudio».
+
+** Intención de tratar y por protocolo (D31)
+
+- *Intención de tratar (ITT).* Cada paciente se cuenta en la rama que le tocó, pase lo que pase. Responde a: «si receto este fármaco, ¿qué
+  ocurrirá?». Como algunos no lo tomarán, el efecto sale algo menor: se *diluye*. No es un defecto; es lo que pasará en la consulta.
+- *Por protocolo (PP).* Solo se cuenta a quienes cumplieron. Quiere responder a: «si se toma, ¿qué ocurrirá?». El problema es que quienes cumplen
+  suelen ser distintos: más jóvenes, menos graves, más cuidadosos. Al quedarnos solo con ellos se deshace el sorteo.
+
+En el ejemplo 1 se ve con números. Cuando los que dejan el tratamiento son iguales que los demás (1.2 y 1.3), el PP acierta. Cuando lo dejan los
+más graves (1.4), exagera mucho. En un ensayo real no sabemos en qué caso estamos: por eso el análisis principal es la ITT.
+
+*Para llevarse:* «Se analiza como se sorteó».
+
+** Censura y Kaplan-Meier (D51-D59)
+
+En un ensayo real los pacientes van entrando durante años (*entrada escalonada*) y el estudio se cierra para todos el mismo día. A los que llegaron antes se
+los ha seguido más. De quien sigue vivo al cierre solo sabemos que vivía *hasta entonces*: su dato está *censurado*.
+
+No se le puede contar como superviviente a los 7 años si solo se le vio 6, ni se le puede quitar, porque durante 6 años nos dio información. *Kaplan-Meier* lo
+resuelve así: cada vez que alguien muere, divide entre los que *en ese momento* siguen vivos y en seguimiento. El censurado cuenta en el denominador
+mientras se le ve, y después sale, sin sumar como vivo ni como muerto.
+
+*Un ejemplo pequeño, con los ocho pacientes de D51.*
+
+#+ATTR_LATEX: :booktabs t :placement [H] :font \small :align lrlr
+| Momento               | Vivos y en seguimiento | Qué ocurre              | Siguen vivos                          |
+|-----------------------+------------------------+-------------------------+---------------------------------------|
+| 1,5 años              |                      8 | muere F                 | $1 \times 7/8 = 87{,}5\%$             |
+|-----------------------+------------------------+-------------------------+---------------------------------------|
+| 3 años                |                      7 | muere C                 | $87{,}5 \times 6/7 = 75\%$            |
+|-----------------------+------------------------+-------------------------+---------------------------------------|
+| 5,3 y 6 años          |                   6, 5 | se censuran H y G       | 75 %: no baja                         |
+|-----------------------+------------------------+-------------------------+---------------------------------------|
+| 6,5 años              |                      4 | muere E                 | $75 \times 3/4 = 56\%$                |
+
+El riesgo a 7 años es $100 - 56 = 44\%$, entre el 38 % que sale contando a G y H como vivos y el 50 % que sale quitándolos. Si la clase no entiende la curva,
+haz esta tabla en la pizarra: cuesta 3 minutos.
+
+*La condición:* que ser censurado no tenga que ver con estar mejor o peor. Si se perdiera sobre todo a los más graves, la curva sería demasiado
+optimista. En el ensayo del colon no preocupa, porque la censura depende de la fecha en que entró cada uno.
+
+*Para llevarse:* «De un censurado sabemos algo, no todo: hay que usar justo lo que sabemos».
+
+* 4. Ejemplo 1: ensayo de Córdoba
+
+** Lo que tienes que saber del ejemplo
+
+Es un ensayo *inventado*, el mismo que usan los demás grupos de prácticas (CardioProtectX frente a placebo, insuficiencia cardíaca, muerte en el primer año).
+El fármaco reduce el riesgo del 20 % al 10 % *en quien lo toma*: el RR verdadero es 0,50. En los cuatro ejercicios solo cambia lo que hacen los pacientes.
+
+#+ATTR_LATEX: :booktabs t :placement [H] :font \small :align lp{7.4cm}rrr
+| Ejercicio | Qué pasa durante el seguimiento                                | Ingenuo |  ITT |   PP |
+|-----------+----------------------------------------------------------------+---------+------+------|
+| 1.1       | Nada: todos cumplen y nadie se pierde                          |    0,50 | 0,50 | 0,50 |
+|-----------+----------------------------------------------------------------+---------+------+------|
+| 1.2       | Cambios y pérdidas, iguales en las dos ramas                   |    0,53 | 0,53 | 0,50 |
+|-----------+----------------------------------------------------------------+---------+------+------|
+| 1.3       | Cambios y pérdidas, sobre todo en la rama tratada              |    0,57 | 0,62 | 0,50 |
+|-----------+----------------------------------------------------------------+---------+------+------|
+| 1.4       | Los que cambian son, sobre todo, los más graves                |    0,72 | 0,72 | 0,39 |
+
+Esta tabla de RR es el resumen de todo el ejemplo. Puedes ir construyéndola en una esquina de la pizarra, fila a fila, según se corrigen los ejercicios.
+Así se ve que el PP acierta tres veces y falla en la cuarta, y que la ITT nunca exagera.
+
+** Ejercicio 1.1. Métricas del ensayo ideal (D28-D29)
+
+*Para qué sirve.* Calcular una vez todas las medidas en el caso más fácil. *Organización:* parejas, 10 minutos, y 5 de corrección.
+
+*Paso a paso.*
+1. /Riesgos./ $R_1 = 50/500 = 10\%$; $R_0 = 100/500 = 20\%$, a 1 año.
+2. /Personas-año./ Quien sobrevive aporta 1 año; quien muere, medio. Tratados: $450 + 50 \times 0{,}5 = 475$. Control: $400 + 100 \times 0{,}5 = 450$.
+3. /Tasas./ $\lambda_1 = 50/475 = 0{,}105$; $\lambda_0 = 100/450 = 0{,}222$. Por 100 personas-año, 10,5 y 22,2.
+4. /Odds./ $V_1 = 50/450 = 0{,}111$; $V_0 = 100/400 = 0{,}25$.
+5. /Razones./ $RR = 0{,}50$; $RR_\lambda = 0{,}105/0{,}222 = 0{,}47$; $OR = 0{,}111/0{,}25 = 0{,}44$.
+6. /Diferencias./ $RRR = 50\%$; $RRA = 10$ puntos; $NNT = 1/0{,}10 = 10$.
+
+*1.1.2. ¿Por qué son distintas las tres razones?* El numerador es siempre el mismo, las muertes. Cambia el denominador: todos los que empiezan (RR), el tiempo vivido
+(tasas) o solo los que sobreviven (OR). En el grupo control mueren más, así que su denominador se encoge más, y la razón se aleja de 1. Si el
+suceso fuera raro, las tres casi coincidirían. La RRR no entra en la ordenación: su valor sin efecto es 0, no 1.
+
+*1.1.3. Cómo explicarlo.* A una persona sin formación: «si 100 personas como usted no se tratan, en un año morirán 20; si se tratan, 10». A la Dirección de Farmacia: «hay que
+tratar a 10 pacientes durante un año para que haya una muerte menos».
+
+*Errores frecuentes.* Contar un año entero a quienes mueren; dar el NNT sin plazo; decir que «1 de cada 10 tratados se cura»; dividir 1 entre 10 en lugar de entre 0,10.
+
+*Si preguntan por la precisión:* RR = 0,50 (IC95%: 0,36-0,69) y RRA = 10 puntos (5,6-14,4). El intervalo del RR no incluye el 1: es difícil atribuir la diferencia al azar.
+
+** Antes de los ejercicios 1.2 y 1.3 (D30-D31)
+
+Dedica tiempo a D30. Señala un nodo cualquiera y pregunta: «¿Quiénes son estos? ¿Qué les tocó? ¿Qué tomaron? ¿Sabemos cómo acabaron?». Cuando respondan bien con tres nodos, sigue.
+
+En D31 pide que voten a mano alzada qué análisis elegirían. Apunta el resultado sin comentarlo: se repite después del 1.4.
+
+** Ejercicios 1.2 y 1.3. Cambios de rama y pérdidas (D32-D39)
+
+*Para qué sirve.* Aprender a analizar el mismo ensayo de tres maneras y ver cuándo importa. *Organización:* presenta seguidos los dos casos (D32-D33 y D36-D37). Media clase hace el 1.2 y la otra
+media, el 1.3, durante 9 minutos. Después, un portavoz de cada mitad dicta sus tres RR y se comparan (4 minutos).
+
+*Paso a paso, con la ITT del 1.3 (rama tratada).*
+1. Se suman las muertes de *toda* la rama: $35 + 20 = 55$. De los perdidos no se sabe ninguna.
+2. Se suman las PT de *toda* la rama, incluidas las de los perdidos: $282{,}5 + 90 + 50 = 422{,}5$.
+3. Tasa: $55/422{,}5 = 0{,}130$.
+4. Riesgo a 1 año: $1 - e^{-0{,}130} = 0{,}122$, el 12,2 %.
+5. Igual en el control: $97/441{,}5 = 0{,}220$; $1 - e^{-0{,}220} = 19{,}7\%$.
+6. Con los dos *riesgos*: $RR = 12{,}2/19{,}7 = 0{,}62$; $RRA = 7{,}5$ puntos; $NNT = 1/0{,}075 = 13{,}3$, que se redondea a 14.
+
+Para el PP se repite solo con la primera y la tercera filas de cada rama ($n_{i,i}$ y $C_i$).
+
+#+ATTR_LATEX: :booktabs t :placement [H] :font \footnotesize :align lrrrrrrr
+| Análisis          | Mueren $G_1$ / $G_0$ | Pers. o PT $G_1$ / $G_0$ | $\lambda_1$ / $\lambda_0$ (por 100 p.-a.) | $R_1$ / $R_0$ (%) |   RR |  RRA | NNT |
+|-------------------+----------------------+--------------------------+-------------------------------------------+-------------------+------+------+-----|
+| 1.2 Ingenuo       | 50 / 94              | 500 / 500                | --                                        | 10,0 / 18,8       | 0,53 |  8,8 |  12 |
+|-------------------+----------------------+--------------------------+-------------------------------------------+-------------------+------+------+-----|
+| 1.2 ITT           | 50 / 94              | 455 / 433                | 11,0 / 21,7                               | 10,4 / 19,5       | 0,53 |  9,1 |  11 |
+|-------------------+----------------------+--------------------------+-------------------------------------------+-------------------+------+------+-----|
+| 1.2 Por protocolo | 46 / 92              | 437 / 414                | 10,5 / 22,2                               | 10,0 / 19,9       | 0,50 |  9,9 |  10 |
+|-------------------+----------------------+--------------------------+-------------------------------------------+-------------------+------+------+-----|
+| 1.3 Ingenuo       | 55 / 97              | 500 / 500                | --                                        | 11,0 / 19,4       | 0,57 |  8,4 |  12 |
+|-------------------+----------------------+--------------------------+-------------------------------------------+-------------------+------+------+-----|
+| 1.3 ITT           | 55 / 97              | 422,5 / 441,5            | 13,0 / 22,0                               | 12,2 / 19,7       | 0,62 |  7,5 |  14 |
+|-------------------+----------------------+--------------------------+-------------------------------------------+-------------------+------+------+-----|
+| 1.3 Por protocolo | 35 / 96              | 332,5 / 432              | 10,5 / 22,2                               | 10,0 / 19,9       | 0,50 |  9,9 |  10 |
+
+El NNT por protocolo sale 10,1 si no se redondean los riesgos: se acepta 10 u 11. Según el tratamiento recibido, el RR también es 0,50 en los dos casos.
+
+*Qué comentar de cada análisis.*
+- /Ingenuo./ Supone que nadie muere después de perderse, y deja cortos los dos riesgos. Si se pierden los mismos en cada rama, el RR apenas lo nota. En el 1.3 se pierden 100 tratados y solo 20
+  controles: el riesgo de los tratados se queda más corto, y el fármaco parece mejor de lo que dice la ITT (0,57 frente a 0,62).
+- /ITT./ Cada rama tiene dentro a pacientes con el tratamiento de la otra, y las dos se parecen más. Se nota poco si cambian 20 por rama, y bastante si lo dejan 100. No es un sesgo: mide el efecto de
+  /recetar/ el fármaco.
+- /Por protocolo./ Da 0,50, la verdad. Pero solo porque los datos se han construido suponiendo que quien cambia o se pierde es igual que los demás. Es lo que se pone en duda en el 1.4.
+
+*Si se atascan.* «¿En qué rama contamos a un tratado que dejó las pastillas?» (En la de tratamiento.) «¿Los perdidos suman algo?» (Muertes, no; tiempo, sí.)
+
+*Errores frecuentes.* Olvidar las PT de los perdidos; sacar de la ITT a los que dejaron el fármaco, o pasarlos al grupo control; calcular el RR con las tasas; escribir el riesgo sin el «1 menos» (sale un 88 %).
+
+*Si preguntan de dónde salen los datos.* Muertes = riesgo del tratamiento recibido × (personas $-$ pérdidas/2), porque quien se pierde solo está expuesto, de promedio, medio año. En $n_{1,1}$ del 1.2: $0{,}10 \times (480 - 20) = 46$,
+contando a los 440 que siguen y a los 40 que se pierden. =T8_comprueba.R= reproduce las tablas y las contrasta con una simulación paciente a paciente.
+
+** Ejercicio 1.4. Adherencia y pronóstico (D40-D42)
+
+*Para qué sirve.* Es el ejercicio clave: enseña que el análisis por protocolo puede engañar y por qué se prefiere la ITT. *Organización:* parejas, 7 minutos, y 5 de discusión con toda la clase.
+
+*Lo que hay que contar antes.* Cambian los mismos que en el 1.3 (100 dejan el fármaco y 10 controles lo toman) y nadie se pierde, así que los riesgos se calculan dividiendo. Lo único nuevo es que cambian sobre todo los graves.
+En cada rama había 100 graves de 500. Sin tratar muere el 60 % de los graves y el 10 % del resto; el fármaco reduce los dos riesgos a la mitad.
+
+#+ATTR_LATEX: :booktabs t :placement [H] :font \small :align lrrrrr
+| Grupo                        | Personas | Graves | % graves | Mueren | Riesgo |
+|------------------------------+----------+--------+----------+--------+--------|
+| $n_{1,1}$: siguen tratados   |      400 |     40 |     10 % |     30 |  7,5 % |
+|------------------------------+----------+--------+----------+--------+--------|
+| $n_{1,0}$: discontinuación   |      100 |     60 |     60 % |     40 | 40,0 % |
+|------------------------------+----------+--------+----------+--------+--------|
+| $n_{0,0}$: siguen en control |      490 |     90 |     18 % |     94 | 19,2 % |
+|------------------------------+----------+--------+----------+--------+--------|
+| $n_{0,1}$: cruce             |       10 |     10 |    100 % |      3 | 30,0 % |
+
+*1.4.1.* Cambian sobre todo los graves: son el 60 % de quienes dejan el fármaco y todos los que cruzan, cuando en cada rama eran el 20 %.
+
+*1.4.2.* /ITT:/ $(30 + 40)/500 = 14{,}0\%$ y $(94 + 3)/500 = 19{,}4\%$; $RR = 0{,}72$, RRA = 5,4 puntos, NNT = 19. Se queda *corta*. /PP:/ $30/400 = 7{,}5\%$ y $94/490 = 19{,}2\%$; $RR = 0{,}39$, RRA = 11,7, NNT = 9.
+*Exagera.* La verdad es 0,50. La ITT se queda más corta que en el 1.3 (0,62) porque los 100 que no toman el fármaco son ahora los de más riesgo, los que más se habrían beneficiado.
+
+*1.4.3.* No son comparables. Entre los que siguen tratados hay un 10 % de graves y entre los que siguen en control, un 18 %. El sorteo los había igualado; al quitar a los que cambian, se deshace. Una parte de la
+«ventaja» del fármaco es solo que quienes lo siguen tomando están menos enfermos. Es un sesgo de selección.
+
+*1.4.4.* Ha cambiado que cambiar de rama depende de la gravedad. En un ensayo real no se sabe en cuál de los dos casos estamos, salvo que se haya anotado la gravedad al empezar.
+
+*Cómo llevar la discusión.* Escribe en la pizarra «ITT 0,72 · verdad 0,50 · PP 0,39» y pregunta: «Los dos se equivocan. ¿Qué error preferís?». Lo habitual es que digan que el PP «se equivoca menos». Contesta con
+dos ideas: la ITT se equivoca hacia el lado prudente, y del PP no podemos saber cuánto se equivoca, porque depende de quién deje el tratamiento. Después, repite la votación de D31.
+
+*Error frecuente.* Decir que dejar el fármaco mata, porque de los que lo dejan muere el 40 %. Lo que pasa es que entre ellos hay muchos más graves.
+
+*Para grupos rápidos (D67).* Si se compara a cada cumplidor con controles de su misma gravedad, el PP recupera el 0,50: graves, $12/40 = 30\%$ frente a $54/90 = 60\%$; no graves, $18/360 = 5\%$ frente a $40/400 = 10\%$. Solo
+funciona si la gravedad se ha medido. Según el tratamiento recibido, el RR es aún peor: $33/410 = 8{,}0\%$ frente a $134/590 = 22{,}7\%$, 0,35.
+
+* 5. Ejemplo 2: supervivencia en el cáncer de colon
+
+** Lo que tienes que saber del ejemplo
+
+Es un ensayo *real* (Moertel y colaboradores, 1990). Participaron pacientes operados de cáncer de colon con los ganglios afectados (*estadio C*), sin tumor visible después de la operación. Se sortearon tres ramas: control, sin más
+tratamiento que las revisiones ($G_0$); levamisol ($G_1$, Lev), un antiparasitario; y levamisol con fluorouracilo ($G_2$, Lev+5-FU), una quimioterapia. El tratamiento duraba un año.
+
+*El resultado, para que lo sepas de antemano:* Lev+5-FU reduce la mortalidad; el levamisol solo, no.
+
+*Los datos.* Usamos los que vienen con el programa R (=colon=, en el paquete =survival=): 929 pacientes, 452 muertes y hasta 9 años de seguimiento. No coinciden con las cifras del artículo de 1990, que contaba 301 muertes,
+porque aquí el seguimiento es más largo. Un año son 52 semanas.
+
+*Lo que cambia respecto a Córdoba.* Allí se seguía a todos un año. Aquí, los pacientes entraron entre 1984 y 1987 y el estudio se cerró para todos a la vez: a unos se los siguió 5 años y a otros, 9. Casi nadie se perdió: la censura
+es, casi siempre, seguir vivo cuando se acaba el estudio.
+
+*Lo que no trabajamos.* La falta de adherencia. La hubo (el 30 % dejó Lev+5-FU antes de tiempo y el 8 %, Lev), pero no se sabe cómo acabaron esos pacientes, y ya se ha visto en el ejemplo 1. Suponemos que se los siguió igual y analizamos por ITT.
+
+** Ejercicio 2.1. El riesgo cuando hay censura (D52-D53)
+
+*Para qué sirve.* Que descubran que, con censurados, ni contarlos ni quitarlos da el riesgo correcto. *Organización:* media clase, el grupo control; la otra media, Lev+5-FU. 5 minutos, y 4 de discusión.
+
+*Paso a paso (grupo control, a 7 años).* De 315 pacientes, 166 han muerto, 43 seguían vivos a los 7 años y 106 estaban vivos la última vez que se los vio, antes de los 7 años.
+1. /Con censurados,/ contándolos como vivos: $166/315 = 53\%$.
+2. /Sin censurados,/ quitándolos: $166/(166 + 43) = 166/209 = 79\%$.
+
+#+ATTR_LATEX: :booktabs t :placement [H] :font \small :align lrrrr
+| Riesgo de morir   | Con censurados | Sin censurados | Kaplan-Meier | Censurados antes |
+|-------------------+----------------+----------------+--------------+------------------|
+| Control, 7 años   | 166/315 = 53 % | 166/209 = 79 % |         55 % |              106 |
+|-------------------+----------------+----------------+--------------+------------------|
+| Lev+5-FU, 7 años  | 122/304 = 40 % | 122/174 = 70 % |         42 % |              130 |
+|-------------------+----------------+----------------+--------------+------------------|
+| Control, 5 años   | 149/315 = 47 % | 149/311 = 48 % |         47 % |                4 |
+|-------------------+----------------+----------------+--------------+------------------|
+| Lev+5-FU, 5 años  | 111/304 = 37 % | 111/298 = 37 % |         37 % |                6 |
+
+*2.1.3.* Contarlos como vivos se queda corto, porque alguno pudo morir después de la última visita y antes de los 7 años. Quitarlos se pasa, porque borra a gente que vivió 5 o 6 años y deja a casi todos los muertos. El riesgo real está entre
+los dos: en el grupo control, entre el 53 % y el 79 %.
+
+*2.1.4.* A 5 años coinciden porque casi no hay censurados (4 y 6): a casi todos se los siguió al menos 5 años. Con todos seguidos hasta el plazo, basta con dividir, como en Córdoba.
+
+*Errores frecuentes.* Creer que quitarlos es lo prudente: es lo que más se equivoca, y además cambia el RR (0,88, frente a 0,76 contándolos). Decir que los censurados «se han perdido»: siguen vivos; lo que se ha acabado es el estudio.
+
+*Frase para cerrar:* «A un censurado a los 6 años lo hemos visto vivo durante 6 años. Vamos a usar esos 6 años».
+
+** Ejercicio 2.2. De las tasas al riesgo (D54-D56)
+
+*Para qué sirve.* Calcular el riesgo aprovechando el tiempo de todos, y ver que ir año a año es mejor que usar una sola tasa. *Organización:* mitades, 7 minutos, y 4 de corrección. Antes, haz con toda la clase la cuenta del segundo año (D54).
+
+*Paso a paso (grupo control, a 5 años).*
+1. Tasa del segundo año: $52/264 = 0{,}197$, 19,7 por 100 personas-año.
+2. Suma de los cinco años: $7{,}5 + 19{,}7 + 15{,}4 + 14{,}8 + 7{,}0 = 64{,}4$ por 100.
+3. Entre 100: 0,644. Cambio de signo y $e^x$: $e^{-0{,}644} = 0{,}525$. Es la parte que *sigue viva*.
+4. Riesgo: $1 - 0{,}525 = 47{,}5\%$.
+5. Con una sola tasa: $12{,}1/100 \times 5 = 0{,}605$; $1 - e^{-0{,}605} = 45{,}4\%$.
+
+#+ATTR_LATEX: :booktabs t :placement [H] :font \small :align lrrrrrr
+| *2.2.2-2.2.4* | Suma 1-5 | $R(5)$, tramos | $R(5)$, una tasa | Suma 1-3 | $R(3)$, tramos | $R(3)$, una tasa |
+|---------------+----------+----------------+------------------+----------+----------------+------------------|
+| Control       |     64,4 |         47,5 % |           45,4 % |     42,6 |         34,7 % |           30,4 % |
+|---------------+----------+----------------+------------------+----------+----------------+------------------|
+| Lev+5-FU      |     45,4 |         36,5 % |           33,6 % |     29,5 |         25,5 % |           21,8 % |
+
+*2.2.1.* No son constantes: en el grupo control van de 7,0 a 19,7. El peligro es mayor del segundo al cuarto año.
+
+*2.2.3 y 2.2.4.* Con una sola tasa el riesgo se queda corto, y más a 3 años que a 5. La tasa total mezcla los primeros años, que son los peores, con los últimos, mucho mejores. Si solo interesan los 3 primeros, esa mezcla engaña más. Por tramos salen
+los mismos riesgos que con Kaplan-Meier.
+
+*2.2.5.* $RR_\lambda = 8{,}2/12{,}1 = 0{,}68$; con todos los decimales, 0,67. Es la «reducción del 33 %» del resumen del artículo: $1 - 0{,}67 = 33\%$. Es una reducción de la /tasa/, no del riesgo. Suele gustar que una cifra calculada en clase coincida con la publicada: resérvale
+un minuto. (El artículo la obtuvo con menos seguimiento y con un modelo de Cox, que también compara tasas; que coincida tanto es, en parte, casualidad.)
+
+*¿Por qué se suman las tasas?* Para llegar vivo a los 5 años hay que sobrevivir al primero, y al segundo, y así hasta el quinto. Esas probabilidades se multiplican, y multiplicar $e^{-a}$ por $e^{-b}$ es lo mismo que $e^{-(a+b)}$.
+
+*Errores frecuentes.* No dividir entre 100: sale un riesgo del 100 %. Olvidar el signo menos: sale un número mayor que 1. Dar la suma (64 %) como si fuera el riesgo.
+
+** La curva de Kaplan-Meier (D57-D59)
+
+Dedícale los 10 minutos completos: es el centro del ejemplo.
+
+1. *D57. Deja que la miren* medio minuto en silencio y pregunta qué ven. Después explica los ejes y la tabla de abajo. Avisa de que el eje vertical empieza en el 25 %.
+2. *D58. Con lupa.* Cada escalón es una muerte; cada cruz, una censura. En las cruces la curva no baja, pero queda uno menos para la división siguiente. Los dos «1 de ?» del panel derecho son 155 y 153.
+3. *D59. Cómo se lee,* con el ejemplo a 3 años: supervivencia del 65 % y del 74 %; riesgos del 35 % y del 26 %; RRA de 9 puntos; NNT de 12. Es el modelo para el ejercicio 2.3.
+
+Si no lo entienden, haz en la pizarra la tabla de los ocho pacientes del apartado 3.
+
+** Ejercicio 2.3. De la curva a las métricas (D60-D61)
+
+*Para qué sirve.* Llegar, con datos reales y censurados, a las mismas medidas que en Córdoba. *Organización:* media clase, a 5 años; la otra media, a 7. Leen la curva en la ficha, con una regla. 7 minutos, y 5 de corrección. Proyecta D57 mientras trabajan.
+
+*Paso a paso (Lev+5-FU, a 5 años).*
+1. En la semana 260 se sube hasta la curva azul: 63 % vivos. En la gris, 53 %.
+2. Riesgos: $100 - 63 = 37\%$ y $100 - 53 = 47\%$.
+3. $RR = 37/47 = 0{,}79$; $RRR = 21\%$; $RRA = 47 - 37 = 10$ puntos; $NNT = 1/0{,}10 = 10$.
+
+#+ATTR_LATEX: :booktabs t :placement [H] :font \small :align lrrrrrr
+| Leído en la curva | $S(t)$ | $R(t)$ |   RR |  RRR | RRA | NNT |
+|-------------------+--------+--------+------+------+-----+-----|
+| Lev+5-FU, 5 años  |   63 % |   37 % | 0,79 | 21 % |  10 |  10 |
+|-------------------+--------+--------+------+------+-----+-----|
+| Lev, 5 años       |   54 % |   46 % | 0,98 |  2 % |   1 | 100 |
+|-------------------+--------+--------+------+------+-----+-----|
+| Control, 5 años   |   53 % |   47 % |    1 |   -- |  -- |  -- |
+|-------------------+--------+--------+------+------+-----+-----|
+| Lev+5-FU, 7 años  |   58 % |   42 % | 0,76 | 24 % |  13 |   8 |
+|-------------------+--------+--------+------+------+-----+-----|
+| Lev, 7 años       |   49 % |   51 % | 0,93 |  7 % |   4 |  25 |
+|-------------------+--------+--------+------+------+-----+-----|
+| Control, 7 años   |   45 % |   55 % |    1 |   -- |  -- |  -- |
+
+Se acepta un error de lectura de 1 punto, que puede mover el NNT una o dos unidades. Los valores exactos de $S(t)$ son 52,6, 53,5 y 63,4 % a 5 años, y 44,6, 48,5 y 57,7 % a 7 años (control, Lev y Lev+5-FU).
+
+*2.3.2.* El RR apenas cambia con el plazo (0,79 y 0,76); el NNT, sí (10 y 8), porque con el tiempo se acumulan muertes evitadas. Un NNT sin plazo no significa nada. El NNT también depende del riesgo de partida: con el mismo RR de 0,50, es de 10 si $R_0 = 20\%$ y de 100 si
+$R_0 = 2\%$. Por eso el RR no basta para valorar la importancia clínica. El NNT del levamisol solo (100 y 25) no se interpreta: la diferencia es tan pequeña que puede ser azar.
+
+*2.3.3.* 55 %, entre el 53 % y el 79 % del ejercicio 2.1.
+
+*2.3.4.* Lev+5-FU. Para un paciente: «si tratamos a 10 personas como usted, a los 5 años habrá una más viva que si no las tratáramos. A cambio, es un año de tratamiento, con náuseas y otras molestias, y tres de cada diez lo dejan antes de terminar». Lev solo, no.
+
+*Errores frecuentes.* Dividir las supervivencias ($63/53$) y llamarlo RR; leer la curva en la semana 5 en lugar de en el año 5.
+
+*Para ampliar.* La tasa media sale de la curva: $\lambda = -\ln S(t)/t$. Por 100 personas-año, a 5 años, 12,7 (control), 12,3 (Lev) y 9,2 (Lev+5-FU). Con el modelo de Cox, HR de 0,69 (IC95%: 0,55-0,87) para Lev+5-FU y 0,97 (0,78-1,21) para Lev.
+
+** Resumen de los métodos (D62)
+
+Recorre la tabla de arriba abajo y pide a la clase el riesgo a 7 años en el grupo control con cada método: contar a los censurados como vivos, 53 %; quitarlos, 79 %; una sola tasa, 57 %; Kaplan-Meier, 55 %. Termina con la idea que une los dos ejemplos: *la censura es
+falta de información*, y se resuelve contando el tiempo; *la falta de adherencia no lo es*, y se resuelve respetando el sorteo.
+
+* 6. El cierre
+
+Vuelve a D3 y pide una frase para cada objetivo. Si no salen, estas son:
+
+1. *Por qué un ensayo convence.* Porque el sorteo hace iguales a los grupos, también en lo que no se ha medido.
+2. *Las medidas.* RR y RRR dicen cuánto cambia el riesgo; RRA y NNT, a cuánta gente beneficia. Hacen falta las dos, y el NNT, con su plazo.
+3. *Riesgo y tasa.* Si se ha seguido a todos el mismo tiempo, basta con dividir. Si no, se cuenta el tiempo de cada uno: tasas o Kaplan-Meier.
+4. *Censura y falta de adherencia.* Quien deja el tratamiento sigue contando en su rama; de quien deja de verse se cuenta el tiempo que se le vio.
+5. *Validez.* La interna depende del sorteo, del ciego y de que no se deshaga después. La externa, de a quién se parecen los participantes.
+
+* 7. Preguntas difíciles y cómo responderlas
+
+*Si lo que me interesa es el efecto de tomar el fármaco, ¿por qué no usar el por protocolo?* Porque compara a personas distintas, y no sabemos cuánto. Se puede mirar como complemento, y hay métodos para corregirlo (D67), pero solo con lo que se haya medido.
+
+*¿La ITT se queda corta siempre?* Casi siempre, cuando hay falta de adherencia. Es prudente si se quiere demostrar que un fármaco es *mejor*. En los ensayos de *no inferioridad*, que quieren demostrar que no es peor, parecerse más favorece al fármaco nuevo, y por eso se miran
+los dos análisis.
+
+*¿Y si un paciente no llegó a tomar nada?* En la ITT se cuenta en la rama que le tocó.
+
+*Entonces, ¿por qué en el ensayo del colon se excluyó a 42 pacientes ya sorteados?* Porque no cumplían los requisitos /antes/ del sorteo y se repartían de forma parecida (12, 18 y 12). Una ITT estricta incluiría a los 971.
+
+*¿Es significativa la diferencia?* En Córdoba (1.1), el IC95% del RR es 0,36-0,69. En el ensayo del colon, el del HR de Lev+5-FU es 0,55-0,87. Ninguno incluye el 1. El de Lev solo, 0,78-1,21, sí lo incluye.
+
+*¿Qué es el /hazard ratio/?* Una razón de tasas, calculada con el modelo de Cox, que tiene en cuenta la censura. Se lee como un RR, pero de tasas: 0,69 quiere decir que, en cada momento, los tratados mueren a un ritmo un 31 % menor.
+
+*¿Qué pasa si los que se pierden son los más graves?* Que ni las tasas ni Kaplan-Meier lo arreglan: el riesgo sale demasiado bajo. Se puede ver cuánto cambiaría el resultado con supuestos extremos (D65).
+
+*Cuando la curva se queda plana, ¿los pacientes están curados?* No se puede asegurar. Puede que ya no mueran, o que casi no quede nadie en seguimiento. Mira siempre la tabla de debajo: a los 9 años quedan 0, 2 y 2 pacientes.
+
+*¿Por qué el NNT se redondea hacia arriba?* Porque no se puede tratar a 11,4 personas, y con 11 no se llegaría a evitar una muerte.
+
+*¿Cómo puede una tasa ser mayor que 1?* Porque depende de la unidad de tiempo: 3 catarros por persona y año. Un riesgo es una proporción y nunca pasa de 1.
+
+*¿Se sigue usando este tratamiento?* No. Hoy el tratamiento después de operar combina, en general, un fármaco de la familia del 5-FU con oxaliplatino. El levamisol se retiró en Estados Unidos hacia el año 2000 porque podía causar agranulocitosis, una caída grave de las defensas. Este ensayo importa porque demostró que merecía la pena tratar después de la cirugía.
+
+*¿Por qué no hubo una rama solo con 5-FU?* No se incluyó, así que este ensayo no permite saber qué parte del efecto se debe a cada fármaco.
+
+*¿Por qué en otros grupos dan otras cifras para el fármaco de Córdoba?* La plantilla común contiene solo el 1.1 y una versión extrema de la falta de adherencia, en la que morían 50 de los 100 pacientes que dejaban el fármaco y ninguno de los otros 400. Aquí se ha hecho más
+realista y se han añadido los ejercicios 1.2 y 1.3.
+
+* 8. Para consultar
+
+** Glosario
+
+#+ATTR_LATEX: :booktabs t :placement [H] :font \small :align lp{12.6cm}
+| Término                | En pocas palabras                                                                                      |
+|------------------------+--------------------------------------------------------------------------------------------------------|
+| Asignación oculta      | Quien recluta no puede saber qué rama le tocará al siguiente paciente                                  |
+|------------------------+--------------------------------------------------------------------------------------------------------|
+| Censura                | Se deja de observar a alguien antes de que ocurra el evento; se sabe solo hasta ahí                    |
+|------------------------+--------------------------------------------------------------------------------------------------------|
+| Censura de tipo I      | La que produce el cierre del estudio en una fecha fijada                                               |
+|------------------------+--------------------------------------------------------------------------------------------------------|
+| CONSORT                | Lista de lo que hay que contar al publicar un ensayo, con su diagrama de flujo                         |
+|------------------------+--------------------------------------------------------------------------------------------------------|
+| Contrafactual          | Lo que le habría pasado a la misma persona con el otro tratamiento                                     |
+|------------------------+--------------------------------------------------------------------------------------------------------|
+| Cruce                  | Un paciente del grupo control que acaba recibiendo el tratamiento                                      |
+|------------------------+--------------------------------------------------------------------------------------------------------|
+| Discontinuación        | Un paciente tratado que deja el tratamiento                                                            |
+|------------------------+--------------------------------------------------------------------------------------------------------|
+| Entrada escalonada     | Los pacientes se incorporan en fechas distintas                                                        |
+|------------------------+--------------------------------------------------------------------------------------------------------|
+| Intercambiables        | Dos grupos que darían el mismo resultado si se cambiara cuál se trata                                  |
+|------------------------+--------------------------------------------------------------------------------------------------------|
+| Personas-tiempo        | Suma del tiempo que se ha observado a cada participante                                                |
+|------------------------+--------------------------------------------------------------------------------------------------------|
+| Rama (brazo)           | Cada uno de los grupos que crea el sorteo                                                              |
+|------------------------+--------------------------------------------------------------------------------------------------------|
+| Recidiva               | Reaparición del tumor                                                                                  |
+
+** Fórmulas
+
+#+ATTR_LATEX: :booktabs t :placement [H] :font \small :align llll
+| Frecuencias                                      | Razones                            | Diferencias          | Con censura                                    |
+|--------------------------------------------------+------------------------------------+----------------------+------------------------------------------------|
+| $R = \text{eventos}/\text{personas}$             | $RR = R_1/R_0$                     | $RRA = R_0 - R_1$    | $R(t) = 1 - e^{-\lambda t}$                    |
+|--------------------------------------------------+------------------------------------+----------------------+------------------------------------------------|
+| $\lambda = \text{eventos}/PT$                    | $RR_\lambda = \lambda_1/\lambda_0$ | $NNT = 1/RRA$        | $S(t) = e^{-(\lambda_1 + \cdots + \lambda_t)}$ |
+|--------------------------------------------------+------------------------------------+----------------------+------------------------------------------------|
+| $V = \text{eventos}/\text{no eventos}$           | $OR = V_1/V_0$                     | $RRR = 1 - RR$       | $R(t) = 1 - S(t)$                              |
+
+** Correspondencia con la plantilla común
+
+#+ATTR_LATEX: :booktabs t :placement [H] :font \small :align ll
+| Plantilla común (19 de noviembre)               | Dónde se trabaja           |
+|-------------------------------------------------+----------------------------|
+| Incidencia (riesgo) en ambos grupos             | Preguntas 1.1.1 y 2.3.1    |
+|-------------------------------------------------+----------------------------|
+| RR y RRR                                        | Preguntas 1.1.2 y 2.3.2    |
+|-------------------------------------------------+----------------------------|
+| RRA y NNT; NNT para la Dirección de Farmacia    | Preguntas 1.1.3, 2.3.2 y 2.3.4 |
+|-------------------------------------------------+----------------------------|
+| Magnitud clínica del NNT frente al RR           | Pregunta 2.3.2             |
+|-------------------------------------------------+----------------------------|
+| Por qué se exige el análisis ITT                | Ejercicios 1.2-1.4         |
+|-------------------------------------------------+----------------------------|
+| Sesgo de analizar solo a los cumplidores        | Preguntas 1.4.2-1.4.4      |
+
+** Fuentes
+
+- Moertel CG et al. Levamisole and fluorouracil for adjuvant therapy of resected colon carcinoma. /N Engl J Med/ 1990;322:352-8. Es el artículo de D44.
+- Moertel CG et al. Fluorouracil plus levamisole as effective adjuvant therapy after resection of stage III colon carcinoma: a final report. /Ann Intern Med/ 1995;122:321-6.
+- Datos =colon= del paquete =survival= de R (T. Therneau). Cifras: =T8_comprueba_colon.R=; curvas: =T8_figuras_colon.R=.
+- Hopewell S et al. CONSORT 2025 statement. Lista de 30 ítems y diagrama de flujo. [[https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11995449/]]
+- Las cifras de CardioProtectX se comprueban con =T8_comprueba.R=; las infografías se generan con =T8_figuras.sh= (TikZ, en =g/tikz/=).

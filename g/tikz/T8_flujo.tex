@@ -1,0 +1,68 @@
+% Esquema común de los flujos de un ensayo: sorteo -> seguimiento -> evaluación.
+% Lo usan fig_flujo_real (símbolos), fig_flujo_balanceado y fig_flujo_desbalanceado.
+%   \esquemasimbolos                     solo símbolos
+%   \esquemacifras                       con cifras; antes hay que definir con \dato:
+%     \dato{00}{personas}{mueren}{sobreviven}  (00, 01, 10, 11)   \dato{C0}{personas}{}{}  (C0, C1)
+% Flecha hacia n_{i,j}: color de la rama asignada y, con cifras, grosor proporcional
+% al número de pacientes (500 = 13 pt).  Nodo: color del tratamiento recibido.
+\newcommand{\dato}[4]{\expandafter\def\csname N#1\endcsname{#2}%
+  \expandafter\def\csname P#1\endcsname{#3}\expandafter\def\csname M#1\endcsname{#4}}
+\newcommand{\val}[2]{\csname #1#2\endcsname}
+\newif\ifcifras
+\newcommand{\esquemasimbolos}{\cifrasfalse\esquema}
+\newcommand{\esquemacifras}{\cifrastrue\esquema}
+\tikzset{
+  nd/.style={circle, draw=#1, text=#1, fill=white, line width=1pt, minimum size=.72cm, inner sep=0pt, font=\small},
+  ndg/.style={nd=#1, minimum size=.85cm, font=\normalsize},
+  res/.style={nd=#1, minimum size=.58cm, font=\fontsize{8}{9}\selectfont},
+  fl/.style={-{Stealth[length=2mm]}, draw=#1, line width=1.7pt, draw opacity=.6, shorten >=1pt, shorten <=1pt},
+  fr/.style={fl=#1, line width=1.1pt},
+  banda/.style={draw=#1, draw opacity=.45, line cap=butt},
+  et/.style={font=\scriptsize, align=center}, fase/.style={font=\scriptsize\itshape, text=black!65, align=center},
+  num/.style={font=\scriptsize\bfseries, text=#1, inner sep=1pt, fill=white},
+  ley/.style={font=\footnotesize, anchor=north, text=#1, inner sep=1.5pt}}   % etiqueta bajo el nodo
+\newcommand{\rama}[6]{% i, j, color recibido, color rama, y, etiqueta (debajo del nodo)
+  \coordinate (N#1#2) at (6.9,#5);
+  \ifcifras
+    \pgfmathsetmacro{\gr}{max(1,\val{N}{#1#2}/500*13)}
+    \draw[banda=#4, line width=\gr pt] (G#1) to[out=0,in=180] (N#1#2);
+  \else \draw[fl=#4, shorten >=.38cm] (G#1) to[out=0,in=180] (N#1#2);\fi
+  \node[nd=#3] (N#1#2) at (6.9,#5) {$n_{#1,#2}$};
+  \node[res=#3, fill=#3!22] (P#1#2) at (9.6,#5+.3) {$n_{#1,#2}^{+}$};
+  \node[res=#3] (M#1#2) at (9.6,#5-.3) {$n_{#1,#2}^{-}$};
+  \draw[fr=#3] (N#1#2) -- (P#1#2); \draw[fr=#3] (N#1#2) -- (M#1#2);
+  \ifcifras
+    \node[num=#3, anchor=west] at (7.27,#5) {\val{N}{#1#2}};
+    \node[num=#3, anchor=west, fill=none] at (9.94,#5+.3) {\val{P}{#1#2}};
+    \node[num=#3, anchor=west, fill=none] at (9.94,#5-.3) {\val{M}{#1#2}};
+  \fi
+  \node[ley=#3] at (N#1#2.south) {#6};}
+\newcommand{\perdida}[3]{% i, color rama, y
+  \coordinate (C#1) at (6.9,#3);
+  \ifcifras
+    \pgfmathsetmacro{\gr}{max(1,\val{N}{C#1}/500*13)}
+    \draw[banda=#2, line width=\gr pt] (G#1) to[out=0,in=180] (C#1);
+  \else \draw[fl=#2, shorten >=.29cm] (G#1) to[out=0,in=180] (C#1);\fi
+  \node[nd=censura, dashed, minimum size=.54cm] (C#1) at (6.9,#3) {$C_#1$};
+  \node[res=censura, dashed] (Q#1) at (9.6,#3) {?};
+  \draw[fr=censura, dashed] (C#1) -- (Q#1);
+  \ifcifras \node[num=censura, anchor=west] at (7.20,#3) {\val{N}{C#1}};\fi}
+\newcommand{\esquema}{%
+\begin{tikzpicture}
+  \node[ndg=black] (n) at (0,0) {$n$};
+  \node[et, below=1pt of n] {Participantes\ifcifras\\ 1000\fi};
+  \coordinate (G0) at (2.7,1.4); \coordinate (G1) at (2.7,-1.4);
+  \rama{0}{0}{control}{control}{2.64}{siguen en control}
+  \rama{0}{1}{tratado}{control}{1.44}{\textbf{cruce}}
+  \perdida{0}{control}{.46}
+  \perdida{1}{tratado}{-.46}
+  \rama{1}{0}{control}{tratado}{-1.36}{\textbf{discontinuación}}
+  \rama{1}{1}{tratado}{tratado}{-2.56}{siguen tratados}
+  \node[font=\footnotesize\bfseries, text=censura, inner sep=0pt] at (6.9,0) {pérdidas};
+  \foreach \g/\c/\y/\nom in {0/control/1.4/Control, 1/tratado/-1.4/Tratamiento}{
+    \node[ndg=\c] (G\g) at (2.7,\y) {$G_\g$};
+    \node[et, text=\c, below=1pt of G\g] {\nom\\ $|G_\g| = \ifcifras 500\else n_\g\fi$};
+    \draw[fl=\c] (n) -- (G\g);}
+  \foreach \x/\t in {1.35/Sorteo, 4.8/Seguimiento, 8.45/Evaluación}{
+    \node[fase] at (\x,3.25) {\t}; \draw[black!25, dashed] (\x,3.05) -- (\x,-3.1);}
+\end{tikzpicture}}

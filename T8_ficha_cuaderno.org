@@ -1,0 +1,213 @@
+#+TITLE: Tema 8. Estudios experimentales (ensayos clínicos)
+#+AUTHOR:
+#+DATE: Cuaderno de prácticas. Epidemiología e Investigación en Salud, curso 2026-27
+#+LANGUAGE: es
+#+OPTIONS: toc:nil num:nil ^:{} H:3 author:nil
+#+LATEX_CLASS: article
+#+LATEX_CLASS_OPTIONS: [10pt,a4paper]
+#+LATEX_HEADER: \usepackage[hmargin=1.9cm,top=1.3cm,bottom=1.6cm,footskip=.8cm]{geometry}
+#+LATEX_HEADER: \usepackage[spanish,es-tabla,es-noshorthands]{babel}
+#+LATEX_HEADER: \usepackage{mathpazo,enumitem,titlesec,titling,caption,float}
+#+LATEX_HEADER: \input{T8_tablas}
+#+LATEX_HEADER: \setlength{\droptitle}{-1.6cm} \posttitle{\par\end{center}\vspace{-8pt}} \postauthor{\end{tabular}\par\end{center}\vspace{-12pt}} \postdate{\par\end{center}\vspace{-12pt}}
+#+LATEX_HEADER: \setlist{nosep,leftmargin=*} \setlength{\parindent}{0pt} \setlength{\parskip}{3pt}
+#+LATEX_HEADER: \titlespacing*{\section}{0pt}{8pt}{2pt} \titlespacing*{\subsection}{0pt}{6pt}{1pt}
+#+LATEX_HEADER: \titleformat*{\section}{\large\bfseries} \titleformat*{\subsection}{\normalsize\bfseries}
+#+LATEX_HEADER: \titleformat{\subsubsection}[runin]{\normalsize\itshape\bfseries}{}{0pt}{}[.] \titlespacing*{\subsubsection}{0pt}{4pt}{.5em}
+#+LATEX_HEADER: \captionsetup{font=small,skip=3pt} \setlength{\intextsep}{6pt}
+#+LATEX_HEADER: \hypersetup{colorlinks=true,urlcolor=blue,linkcolor=black}
+
+* 1. Ficha técnica
+
+- *Duración:* 3 horas.
+- *Conocimientos previos:* aleatorización, enmascaramiento (simple, doble
+  y triple ciego), validez interna y externa.
+- *Material:* calculadora. No hace falta ningún programa.
+
+* 2. Ejemplos
+
+*Ejemplo 1 (ficticio): ensayo de Córdoba.* El Hospital Universitario Reina Sofía
+coordina un ensayo clínico aleatorizado multicéntrico de un nuevo fármaco,
+CardioProtectX, frente a placebo en pacientes con insuficiencia cardíaca
+aguda grave. El objetivo es reducir la mortalidad a 1 año.
+
+*Ejemplo 2 (real): supervivencia en el cáncer de colon tras resección quirúrgica.* En 1990, el tratamiento habitual del cáncer de colon
+con ganglios afectados (estadio C) era solo la cirugía. Un ensayo con 929
+pacientes ya operados comparó tres ramas: control (solo revisiones), levamisol (Lev) y
+levamisol con fluorouracilo (Lev+5-FU). El resultado principal era la
+supervivencia.[fn:1]
+
+* 3. Objetivos de aprendizaje
+
+- *Entender* las bases conceptuales de los diseños experimentales y el porqué del
+  alto grado de evidencia de sus resultados.
+- *Repasar* la nomenclatura de las medidas de frecuencia, asociación y efecto:
+  RR, razón de tasas, OR, DR, RRA, RRR, NNT...
+- *Distinguir* riesgo y tasa, y cuándo se puede usar cada uno.
+- *Distinguir* la pérdida de seguimiento (censura) de la falta de adherencia
+  (discontinuación o cruce), y entender por qué se analiza por intención de
+  tratar.
+- *Valorar* la validez interna y externa de un ensayo.
+
+* 4. Ejercicios
+
+*Nomenclatura.* $G$: rama asignada por el sorteo ($G_1$, tratamiento; $G_0$,
+control). $T$: tratamiento recibido (1, tratado; 0, control); si todos cumplen,
+coincide con $G$. $n_{i,j}$: pacientes de la rama $G_i$ que recibieron $T=j$; $C_i$:
+pérdidas de seguimiento. $R(t)$: riesgo
+(incidencia acumulada) a un plazo $t$; $\lambda$: tasa (casos por
+personas-tiempo); $V$: odds. El subíndice 1 indica la rama $G_1$ y el 0, la
+$G_0$. $RR = R_1/R_0$; $RR_\lambda = \lambda_1/\lambda_0$; $OR = V_1/V_0$; $DR = R_1 - R_0$; $RRA = -DR$;
+$NNT = 1/RRA$; $RRR = RRA/R_0 = 1 - RR$ (fracción prevenible). Con tasa
+constante, $R(t) = 1 - e^{-\lambda t}$.
+
+La *falta de adherencia* es no recibir el tratamiento asignado mientras se sigue
+en seguimiento: *discontinuación* (dejar el tratamiento) o *cruce* (pasar al de
+la otra rama). Sabemos si el paciente muere. Una *pérdida de seguimiento* es una
+*censura*: dejamos de observarlo y no sabemos qué le pasa después.
+
+** Ejemplo 1. Ensayo de Córdoba: CardioProtectX (simulación)
+Las plantillas para los cálculos de los dos ejemplos y la curva de supervivencia están al final de la ficha.
+
+*** Ejercicio 1.1. Métricas del ensayo ideal
+
+Rama tratada ($G_1$): 500 pacientes, 50 fallecen en el primer año. Rama placebo
+($G_0$): 500 pacientes, 100 fallecen. Todos se siguen un año completo, sin pérdidas.
+Los fallecimientos se repartieron de manera uniforme a lo largo del año: quien
+sobrevive aporta 1 año de personas-tiempo (PT) y quien fallece, medio año de promedio.
+
+1. Calcula en cada rama, para el primer año, el riesgo (incidencia acumulada, IA) y
+   la tasa (densidad de incidencia promedio, DI).
+2. Calcula el RR, la razón de tasas ($RR_\lambda$) y la OR, y ordénalas de más cercana
+   a más alejada de 1. ¿Por qué son distintas? Calcula también la RRR.
+3. Calcula la RRA y el NNT. ¿Qué relación hay entre ellas? ¿Cómo se las
+   explicarías a una persona sin formación en epidemiología?
+
+*** Ejercicios 1.2 y 1.3. Cambios de rama y pérdidas
+
+El mismo ensayo, pero ahora algunos pacientes cambian de tratamiento o se pierden. El
+riesgo de cada uno es el del tratamiento que *recibe*. Las pérdidas se reparten por
+igual a lo largo del año y no dependen del pronóstico.
+
+#+begin_export latex
+\begin{table}[H]
+\caption{Dos versiones del ensayo con cambios de rama y pérdidas (PT en personas-año).}
+\centering\small
+\begin{tabular}{llrrrrcrrrr}
+\toprule
+ & & \multicolumn{4}{c}{1.2. Flujos balanceados} & & \multicolumn{4}{c}{1.3. Flujos desbalanceados}\\
+Rama & Itinerario & Personas & Mueren & Viven & PT & & Personas & Mueren & Viven & PT\\
+\midrule
+$G_1$ & $n_{1,1}$: siguen tratados & 440 & 46 & 394 & 417 & & 300 & 35 & 265 & 282,5\\ \fina
+ & $n_{1,0}$: discontinuación & 20 & 4 & 16 & 18 & & 100 & 20 & 80 & 90\\ \fina
+ & $C_1$: pérdidas & 40 & ? & ? & 20 & & 100 & ? & ? & 50\\
+\gruesa
+$G_0$ & $n_{0,0}$: siguen en control & 440 & 92 & 348 & 394 & & 470 & 96 & 374 & 422\\ \fina
+ & $n_{0,1}$: cruce & 20 & 2 & 18 & 19 & & 10 & 1 & 9 & 9,5\\ \fina
+ & $C_0$: pérdidas & 40 & ? & ? & 20 & & 20 & ? & ? & 10\\
+\bottomrule
+\end{tabular}
+\end{table}
+#+end_export
+
+1. *Ingenuo.* Divide las muertes entre los 500 sorteados de cada rama. ¿Qué estás
+   suponiendo de las pérdidas?
+2. *Intención de tratar (ITT).* Suma las muertes y las PT de toda la rama. Calcula la
+   tasa ($\lambda = \text{muertes}/PT$), el riesgo a 1 año ($R = 1 - e^{-\lambda}$), RR,
+   RRA y NNT.
+3. *Por protocolo (PP).* Repítelo solo con quienes siguieron con lo asignado y con
+   las pérdidas ($n_{i,i}$ y $C_i$).
+4. Compara los tres RR con el del ensayo ideal en los dos casos. ¿Por qué la ITT da un
+   efecto menor? ¿Por qué con flujos desbalanceados el análisis ingenuo da un efecto
+   mayor que la ITT? ¿De qué supuesto depende que acierte el PP?
+
+*** Ejercicio 1.4. Adherencia y pronóstico
+
+Los mismos cambios de rama que en el 1.3, sin pérdidas, pero ahora cambian sobre todo los *más
+graves*. En cada rama hay 100 graves entre los 500. Sin tratar muere el 60 % de los graves y el
+10 % del resto; el fármaco reduce los dos riesgos a la mitad. Dejan el tratamiento 100
+pacientes (60 graves) y lo reciben 10 controles (los 10 graves). Los datos de cada grupo están
+en su plantilla.
+
+1. Calcula el porcentaje de graves y el riesgo de cada grupo. ¿Quiénes cambian de rama?
+2. Calcula RR, RRA y NNT por ITT y por protocolo. El RR real es 0,50: ¿hacia dónde se equivoca cada uno?
+3. ¿Son comparables los dos grupos del análisis por protocolo? ¿Qué ha pasado con lo que
+   consiguió el sorteo?
+4. En el 1.3 el análisis por protocolo acertaba. ¿Qué ha cambiado? En un ensayo real,
+   ¿sabrías en cuál de los dos casos estás?
+
+** Ejemplo 2. Supervivencia en el cáncer de colon tras resección quirúrgica (caso real)
+Los pacientes se incorporaron entre 1984 y 1987 (*entrada escalonada*) y el estudio se cerró
+para todos a la vez: cada uno tiene un tiempo de seguimiento distinto. Quien seguía vivo al
+cierre es una *censura* (de tipo I): sabemos que vivía hasta entonces, pero no qué pasó
+después. Medimos el tiempo en semanas; un año son 52. Suponemos que quien dejó el tratamiento
+siguió en seguimiento, y analizamos por intención de tratar.
+
+*** Ejercicio 2.1. El riesgo cuando hay censura
+
+Con los recuentos de la plantilla, calcula el riesgo de muerte a 7 años en el grupo control y
+en Lev+5-FU de dos maneras:
+
+1. *Con censurados,* contándolos como vivos: muertes entre todos los de la rama.
+2. *Sin censurados:* muertes entre aquellos de los que sabemos qué pasó.
+3. ¿Hacia dónde se equivoca cada una? ¿Entre qué dos valores está el riesgo real?
+4. Repítelo a 5 años. ¿Por qué ahora las dos coinciden casi del todo?
+
+*** Ejercicio 2.2. De las tasas al riesgo
+
+La plantilla da las tasas de cada año de seguimiento. Tramo a tramo, $S(t) = e^{-(\lambda_1 +
+\lambda_2 + \cdots + \lambda_t)}$; con una sola tasa, $S(t) = e^{-\lambda t}$; y siempre $R(t) = 1 - S(t)$.
+
+1. En el grupo control, el segundo año hubo 52 muertes en 264 personas-año. ¿Cuál es la tasa? ¿Son constantes?
+2. *Tramo a tramo.* Suma las tasas de los cinco primeros años y obtén el riesgo a 5 años en las dos ramas.
+3. *Con una sola tasa.* Repítelo con la tasa total. Compara los dos resultados.
+4. Haz las dos cuentas a 3 años. ¿Por qué ahora se nota más la diferencia?
+5. Calcula la razón de tasas ($RR_\lambda$) con las tasas totales. El resumen del artículo habla de
+   una «reducción del 33 %» en la mortalidad: ¿la reconoces?
+
+*** Ejercicio 2.3. De la curva a las métricas
+
+El método de *Kaplan-Meier* usa tramos mínimos: la curva solo baja cuando alguien muere, y se divide entre quienes siguen vivos y en seguimiento.
+
+1. Lee en la curva la supervivencia de las tres ramas a 5 y a 7 años, y pásala a riesgo.
+2. Calcula RR, RRR, RRA y NNT de Lev+5-FU y de Lev frente al grupo control. ¿Por qué hay que
+   decir siempre el plazo del NNT?
+3. Compara el riesgo a 7 años en el grupo control con los dos del ejercicio 2.1.
+4. ¿Qué tratamiento recomendarías? Explícaselo a un paciente con el NNT y su plazo.
+
+#+LATEX: \newpage
+* Plantillas para el ejemplo 1
+
+#+begin_export latex
+\newcommand{\titplantilla}[1]{\par\vspace{1mm}\textbf{#1}\par\vspace{-2mm}}
+{\small\setlength{\tabcolsep}{5pt}\renewcommand{\altohueco}{9pt}\renewcommand{\bajahueco}{-3.2mm}
+\titplantilla{Ejercicio 1.1. Ensayo ideal}
+\begin{center}\plantillaideal\\[4mm]
+\plantillamedidas{$RR$}{$RR_\lambda$}{$OR$}\hspace{12mm}\plantillamedidas{$RRR$}{$RRA$}{$NNT$}\end{center}
+\titplantilla{Ejercicio 1.2. Flujos balanceados}
+\begin{center}\plantillaensayo{50}{94}\end{center}
+\titplantilla{Ejercicio 1.3. Flujos desbalanceados}
+\begin{center}\plantillaensayo{55}{97}\end{center}
+\titplantilla{Ejercicio 1.4. Adherencia y pronóstico}
+\begin{center}\plantillagrupos\\[2mm]
+\plantillagraves\end{center}}
+#+end_export
+
+#+LATEX: \newpage
+* Plantillas para el ejemplo 2
+
+#+begin_export latex
+{\small\setlength{\tabcolsep}{4pt}\renewcommand{\altohueco}{8pt}
+\titplantilla{Ejercicio 2.1. Riesgo de morir, con y sin censurados}
+\begin{center}\plantillacensura\end{center}
+\titplantilla{Ejercicio 2.2. Tasas por 100 personas-año y riesgo de muerte}
+\begin{center}\plantillatasas\\[2mm]
+\plantillariesgos\\[2mm]
+$RR_\lambda = \lambda_2/\lambda_0 =$ \hueco{13mm}\qquad Antes de usar la fórmula, divide las tasas entre 100.\end{center}
+\titplantilla{Ejercicio 2.3. Supervivencia de Kaplan-Meier}
+\begin{center}\includegraphics[width=11.2cm]{./g/fig_colon_km.pdf}\\[1mm]
+\plantillacurva\end{center}}
+#+end_export
+
+[fn:1] Moertel CG et al. /N Engl J Med/ 1990;322:352-8. Cifras del levamisol: datos =colon= del
+paquete =survival= de R, con el seguimiento del informe final (/Ann Intern Med/ 1995;122:321-6).
